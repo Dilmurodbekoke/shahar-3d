@@ -4423,7 +4423,7 @@ const leafG=(()=>{const P=[],N=[],U=[],I=[];const quad=(ax,ay,az,bx,by,bz)=>{con
 const leafM=new THREE.MeshStandardMaterial({map:leafT,alphaTest:.5,side:THREE.DoubleSide,roughness:.85,envMapIntensity:.35});
 def('trunk',new THREE.CylinderGeometry(.13,.22,1,7),MT(0xffffff,.95),1);def('leaf',leafG,leafM,1);
 const GC=[0xffffff,0xf0f6e6,0xe6f0dc,0xfaf4e0,0xe8eee8];
-function tree(x,z,s,col){const pop=RS()<.35,h=pop?4+s*1.5:2.2+s*.45;put('trunk',[x,h/2,z,0,1,h,1,0,0x5a4632]);
+function tree(x,z,s,col){const pop=RS()<.35,h=pop?4+s*1.5:2.2+s*.45;treeAdd11(x,z,h-s*(pop?.3:.35),s*(pop?.6:1.25));put('trunk',[x,h/2,z,0,1,h,1,0,0x5a4632]);
  if(pop){for(let k=0;k<5;k++)put('leaf',[x+(RS()-.5)*.3,h-s*.3+k*s*.48,z+(RS()-.5)*.3,RS()*6,s*(.5-Math.abs(k-1.6)*.08),s*.62,s*(.5-Math.abs(k-1.6)*.08),0,GC[RS()*5|0]])}
  else for(let k=0;k<8;k++){const a=RS()*6.28,o=k?s*(.3+RS()*.35):0;put('leaf',[x+C(a)*o,h+s*.25+(k?RS()*.75:.45),z+S(a)*o,RS()*6,s*(.62+RS()*.25),s*(.55+RS()*.2),s*(.62+RS()*.25),0,GC[RS()*5|0]])}
  if(col!==false)colC(x,z,.45,h+s*1.2)}
@@ -4450,8 +4450,8 @@ BC.forEach((bx,i)=>BC.forEach((bz,j)=>{let t=SPB[i+','+j];const r=Math.max(Math.
  BLK.push({x:bx,z:bz,t,i,j});put('swk',[bx,.1,bz,0,48,.2,48]);
  const gc={park:'grass',pond:'grass',house:'grass',school:'grass',parking:'asph',gas:'asph',heli:'conc'}[t]||(t==='mosque'?'stone':'conc');put('gnd',[bx,.21,bz,0,42.4,.02,42.4,0,GCOL[gc]]);
  const side=(k,d)=>{for(let u=-16;u<=16;u+=11){const p=[[bx+u,bz-d],[bx+u,bz+d],[bx-d,bz+u],[bx+d,bz+u]][k];tree(p[0],p[1],2.2+RS())}};
- if(t==='down'){[[-11,-11],[11,-11],[-11,11],[11,11]].forEach(([ox,oz])=>{const c=RS()*3|0,x=bx+ox,z=bz+oz;put('T'+c,[x,TH[c]/2+.2,z]);put('roof',[x,TH[c]+.45,z,0,18.6,.5,18.6,0,0x3a3d42]);put('boxn',[x+(RS()-.5)*8,TH[c]+1.3,z+(RS()-.5)*8,0,4,2,3,0,0x8b9098]);colB(x-9,x+9,z-9,z+9,TH[c]+1.5)})}
- else if(t==='mid'){[[-11,-11],[11,-11],[-11,11],[11,11]].forEach(([ox,oz])=>{const c=RS()*3|0,x=bx+ox,z=bz+oz;put('M'+c,[x,MH[c]/2+.2,z]);put('shop',[x,1.95,z,0,1,1,1,0,[0xffffff,0xffe8d0,0xd8ecff,0xe8ffe0][RS()*4|0]]);put('roof',[x,MH[c]+.45,z,0,18.8,.5,18.8,0,0x4a4440]);colB(x-9.3,x+9.3,z-9.3,z+9.3,MH[c]+1)});for(let k=0;k<4;k++)side(k,22.4)}
+ if(t==='down'){[[-11,-11],[11,-11],[-11,11],[11,11]].forEach(([ox,oz])=>{const c=RS()*3|0,x=bx+ox,z=bz+oz;put('T'+c,[x,TH[c]/2+.2,z,0,1,1,1,0,[0xffffff,0xe6edf5,0xf3ede4,0xdde6ec,0xeef2f6,0xd6dde8][R()*6|0]]);put('roof',[x,TH[c]+.45,z,0,18.6,.5,18.6,0,0x3a3d42]);put('boxn',[x+(RS()-.5)*8,TH[c]+1.3,z+(RS()-.5)*8,0,4,2,3,0,0x8b9098]);colB(x-9,x+9,z-9,z+9,TH[c]+1.5)})}
+ else if(t==='mid'){[[-11,-11],[11,-11],[-11,11],[11,11]].forEach(([ox,oz])=>{const c=RS()*3|0,x=bx+ox,z=bz+oz;put('M'+c,[x,MH[c]/2+.2,z,0,1,1,1,0,[0xffffff,0xf2e6dc,0xe6e0d8,0xf5efe6,0xe0dcd6,0xece4da][R()*6|0]]);put('shop',[x,1.95,z,0,1,1,1,0,[0xffffff,0xffe8d0,0xd8ecff,0xe8ffe0][RS()*4|0]]);put('roof',[x,MH[c]+.45,z,0,18.8,.5,18.8,0,0x4a4440]);colB(x-9.3,x+9.3,z-9.3,z+9.3,MH[c]+1)});for(let k=0;k<4;k++)side(k,22.4)}
  else if(t==='house'){const W=[0xe7dcc4,0xd9c7a3,0xefe6d6,0xcdbb98,0xe3d2b5],RF=[0x7a3b2c,0x5d6670,0x8a4a32,0x4d5560,0x6d2f25];
   [[-10.5,-10.5],[10.5,-10.5],[-10.5,10.5],[10.5,10.5]].forEach(([ox,oz])=>{const x=bx+ox,z=bz+oz,ox2=x+Math.sign(ox)*2.5,oz2=z+Math.sign(oz)*2.5,hw=9+RS()*2,hd=7+RS()*1.5;
    put('box',[ox2,1.8,oz2,0,hw,3.4,hd,0,W[RS()*5|0]]);put('pyr',[ox2,4.6,oz2,0,hw+1.2,2.4,hd+1.2,0,RF[RS()*5|0]]);colB(ox2-hw/2,ox2+hw/2,oz2-hd/2,oz2+hd/2,5.8);put('boxn',[ox2,1.6,oz2-Math.sign(oz)*(hd/2+.02),0,1.2,2,.06,0,0x5a3a22]);
@@ -5287,9 +5287,9 @@ const tv=new THREE.Vector3();
 function camStep(dt){vlookStep11(dt);const v=P.veh;shake=Math.max(0,shake-dt);const sx=(R()-.5)*shake*.5,sy=(R()-.5)*shake*.5;
  if(v){const s=v.sp;P.cv+=angd(v.yaw,P.cv)*Math.min(1,dt*3.5);const f=FW(v.yaw),l=[C(v.yaw),-S(v.yaw)],by=v.t==='heli'?v.y:v.gy;
   if(camMode===2){const h=s.hood,fo=FW(v.yaw+P.co11);cam.position.set(v.x+l[0]*h[0]+f[0]*h[2]+sx,by+h[1]+v.sy+sy,v.z+l[1]*h[0]+f[1]*h[2]);cam.lookAt(v.x+l[0]*h[0]+fo[0]*30,by+h[1]-(v.t==='heli'?6.4:.2)-P.cp11*22,v.z+l[1]*h[0]+fo[1]*30)}
-  else{const d=s.cam*CFG.cam*(camMode===1?.62:1),c=FW(P.cv+P.co11),ck=Math.min(1,Math.abs(P.co11)/.7+Math.abs(P.cp11));tv.set(v.x-c[0]*d*(1-P.cp11*.25),by+(camMode===1?1.3:1.75)+d*(v.t==='heli'?.3:.13)+d*P.cp11*.6,v.z-c[1]*d*(1-P.cp11*.25));let clp=false;if(v.t!=='heli'){const gy=groundY(tv.x,tv.z)+.5;if(tv.y<gy)tv.y=gy;clp=camClip(v.x,by+1.3,v.z)}cam.position.lerp(tv,Math.min(1,dt*(clp?18:8)));cam.position.x+=sx;cam.position.y+=sy;cam.lookAt(v.x+f[0]*s.len*.8*(1-ck),by+1.1-ck*.3,v.z+f[1]*s.len*.8*(1-ck))}
+  else{const d=s.cam*CFG.cam*(camMode===1?.62:1),c=FW(P.cv+P.co11),ck=Math.min(1,Math.abs(P.co11)/.7+Math.abs(P.cp11));tv.set(v.x-c[0]*d*(1-P.cp11*.25),by+(camMode===1?1.3:1.75)+d*(v.t==='heli'?.3:.13)+d*P.cp11*.6,v.z-c[1]*d*(1-P.cp11*.25));let clp=false;if(v.t!=='heli'){const gy=groundY(tv.x,tv.z)+.5;if(tv.y<gy)tv.y=gy;treeCam11(tv,by+1.25);clp=camClip(v.x,by+1.3,v.z)}cam.position.lerp(tv,Math.min(1,dt*(clp?18:8)));cam.position.x+=sx;cam.position.y+=sy;cam.lookAt(v.x+f[0]*s.len*.8*(1-ck),by+1.1-ck*.3,v.z+f[1]*s.len*.8*(1-ck))}
   cam.fov=lerp(cam.fov,60+Math.min(14,Math.abs(v.v)*.3),dt*3)}
- else{const d=3.3*CFG.cam,c=FW(P.cy),l=[C(P.cy),-S(P.cy)],gy=groundY(P.x,P.z);tv.set(P.x-c[0]*d-l[0]*.45,gy+1.85,P.z-c[1]*d-l[1]*.45);const clp=camClip(P.x,gy+1.55,P.z);cam.position.lerp(tv,Math.min(1,dt*(clp?20:9)));cam.position.x+=sx;cam.position.y+=sy;cam.lookAt(P.x+c[0]*2-l[0]*.45,gy+1.4,P.z+c[1]*2-l[1]*.45);cam.fov=lerp(cam.fov,P.spd>3?66:60,dt*3)}
+ else{const d=3.3*CFG.cam,c=FW(P.cy),l=[C(P.cy),-S(P.cy)],gy=groundY(P.x,P.z);tv.set(P.x-c[0]*d-l[0]*.45,gy+1.85,P.z-c[1]*d-l[1]*.45);treeCam11(tv,gy+1.3);const clp=camClip(P.x,gy+1.55,P.z);cam.position.lerp(tv,Math.min(1,dt*(clp?20:9)));cam.position.x+=sx;cam.position.y+=sy;cam.lookAt(P.x+c[0]*2-l[0]*.45,gy+1.4,P.z+c[1]*2-l[1]*.45);cam.fov=lerp(cam.fov,P.spd>3?66:60,dt*3)}
  cam.updateProjectionMatrix()}
 // =================== v7: MISSIYALAR, DARAJA, GARAJ, KUNLIK ===================
 const eob=t=>{const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375};
@@ -5780,6 +5780,9 @@ let fpsC11=0,fpsT11=0;function fpsTick11(dt){const e=$('fpsC');if(!e)return;cons
 function yield11(v,a,dt){const pv=P.veh;let want=0;
  if(pv&&pv.t==='police'&&pv.sirOn){const pf=FW(pv.yaw),dx=v.x-pv.x,dz=v.z-pv.z,al=dx*pf[0]+dz*pf[1],lt=Math.abs(dx*pf[1]-dz*pf[0]),vf=FW(v.yaw);if(al>2&&al<38&&lt<7&&vf[0]*pf[0]+vf[1]*pf[1]>.6)want=1}
  a.yl=Math.max(0,Math.min(1,(a.yl||0)+(want?1.1:-.5)*dt))}
+// ---------- kamera daraxt barglari ichiga kirib qolmasin ----------
+var TREEG11;function treeAdd11(x,z,bot,r){if(!TREEG11)TREEG11=new Map();const k=Math.floor(x/12)+','+Math.floor(z/12);let a=TREEG11.get(k);if(!a)TREEG11.set(k,a=[]);a.push([x,z,bot,r])}
+function treeCam11(p,minY){if(!TREEG11)return;const cx=Math.floor(p.x/12),cz=Math.floor(p.z/12);let lim=1e9;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=TREEG11.get((cx+i)+','+(cz+j));if(!a)continue;for(const q of a){const d=Math.hypot(p.x-q[0],p.z-q[1]);if(d<q[3]&&p.y>q[2]-.35)lim=Math.min(lim,q[2]-.35-(1-d/q[3])*.3)}}if(lim<1e9)p.y=Math.max(minY,Math.min(p.y,lim))}
 
 // ---------- asosiy sikl ----------
 let mmT=0,relT=0;
