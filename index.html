@@ -4242,6 +4242,7 @@ small{color:#9aa4b2;font-size:11px;line-height:1.45;display:block}
 #gas:active,#gas.on{background:rgba(22,163,74,.95)}#brk:active,#brk.on{background:rgba(185,28,28,.95)}#hb.on{background:rgba(126,34,206,.95)}
 button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #v::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 58%,rgba(0,0,0,.32) 100%)}
+#vlook{left:0;top:13%;width:100%;height:58%;z-index:-1}#vlook{touch-action:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
@@ -4255,7 +4256,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <div class="p" id="spd"><b id="sv">0</b><small id="su">PIYODA</small><div id="fg">⛽<div id="fgw"><div id="fgb"></div></div></div><div id="cg">🔧<div id="cgw"><div id="cgb"></div></div></div></div>
  <div class="p pad" id="joy"><div id="knob"></div></div>
  <div id="foot"><div class="p pad" id="look"></div><button class="p" id="run"></button><button class="p" id="punch"></button><button class="p" id="shoot"></button></div>
- <div id="veh">
+ <div id="veh"><div class="p pad" id="vlook"></div>
   <button class="p" id="sl">◀</button><button class="p" id="sr">▶</button>
   <div class="p pad" id="wp"><div id="wg"></div></div>
   <button class="p" id="hn"></button><button class="p" id="hb" aria-label="Qo'l tormozi"></button>
@@ -4349,7 +4350,9 @@ function env10(){const c=sky10(),g=c.getContext('2d'),W=c.width,H=c.height;// uf
  for(let x=0;x<W;){const w=14+R()*40,h=20+R()*70;g.fillStyle=`rgb(${30+R()*30|0},${36+R()*30|0},${48+R()*30|0})`;g.fillRect(x,H*.5-h,w,h);g.fillStyle='rgba(255,220,160,.25)';for(let k=0;k<6;k++)g.fillRect(x+R()*w,H*.5-R()*h,2,2);x+=w+R()*6}
  g.fillStyle='#3a3c3f';g.fillRect(0,H*.5,W,H*.5);g.fillStyle='rgba(255,255,255,.05)';for(let i=0;i<30;i++)g.fillRect(R()*W,H*.5+R()*H*.5,40,2);return c}
 // mashina tagidagi yumshoq soya (soyalar o'chiq bo'lganda ham ko'rinadi)
-const blobT=(()=>{const[c,g]=cv(128,128),gr=g.createRadialGradient(64,64,4,64,64,62);gr.addColorStop(0,'rgba(0,0,0,.9)');gr.addColorStop(.6,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+const blobT=(()=>{const W=64,H=128,[c,g]=cv(W,H),im=g.createImageData&&g.createImageData(W,H),D=im&&im.data,hx=.66,hy=.8,r=.28,fo=.32;
+ if(D)for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=Math.abs((x+.5)/W*2-1),v=Math.abs((y+.5)/H*2-1),qx=Math.max(u-(hx-r),0),qy=Math.max(v-(hy-r),0),d=Math.max(0,Math.hypot(qx,qy)-r),t=Math.min(1,d/fo),a=.78*(1-t*t*(3-2*t))*(1-.25*Math.max(0,1-d*30));const k=(y*W+x)*4;D[k]=D[k+1]=D[k+2]=0;D[k+3]=Math.round(Math.max(0,a)*255)}
+ if(D)g.putImageData(im,0,0);return new THREE.CanvasTexture(c)})();
 const blobM=new THREE.MeshBasicMaterial({map:blobT,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
 
 const[sc,sg]=cv(1024,512);{const gr=sg.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#3c6496');gr.addColorStop(.38,'#9fbad6');gr.addColorStop(.49,'#e2e8ee');gr.addColorStop(.51,'#8b8c88');gr.addColorStop(.6,'#4a4b47');gr.addColorStop(1,'#2a2b29');sg.fillStyle=gr;sg.fillRect(0,0,1024,512);
@@ -4888,7 +4891,7 @@ function gunSnd(d){if(!AC)return;const g=.5*Math.max(.15,1-d/90);noise(g,3500,.1
 function click(f){if(AC)tone(f||180,AC.currentTime,.08,'square',.12,mg)}
 function doorSnd(open){if(!AC)return;door9(open);return;const n=AC.currentTime;if(open){tone(320,n,.06,'square',.07,mg);noise(.08,2000,.08)}else{tone(85,n,.18,'square',.2,mg);noise(.3,700,.15)}}
 let hornO=null;
-function hornOn(){snd();const v=P.veh;if(!AC||hornO||!v||v.t==='heli')return;const n=AC.currentTime;
+function hornOn(){snd();const v=P.veh;if(!AC||hornO||!v||v.t==='heli')return;if(v.t==='police'&&v.lbOn){kryak10();return}const n=AC.currentTime;
  if(v.t==='bike'){bikeBell();return}
  const g=AC.createGain(),f=AC.createBiquadFilter(),ws=AC.createWaveShaper(),cu=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;cu[i]=Math.tanh(x*3)}ws.curve=cu;
  f.type=v.t==='truck'?'lowpass':'peaking';f.frequency.value=v.t==='truck'?1300:2400;if(v.t!=='truck'){f.Q.value=1.2;f.gain.value=8}g.gain.value=v.t==='truck'?.18:.1;ws.connect(f);f.connect(g);g.connect(mg);
@@ -4951,14 +4954,14 @@ function procCar(kind,col){const g=new THREE.Group(),pv=new THREE.Group();pv.pos
  const bl=blinkers(B,{fx:.68,fy:kind==='damas'?.8:.6,fz:len+.02,rx:.7,ry:kind==='damas'?1.2:.72,rz:-len-.02});
  g.userData={wm,sp,body:pv,door:null,bl,...gl,tl:l=>tail.emissive.setHex(l==2?0xff2020:l==1?0x7a1010:0x200404),hl:o=>head.emissive.setHex(o?0xffffee:0)};return g}
 
-const PARKV_V=[],BLOBG=new THREE.PlaneGeometry(1,1);
+const PARKV_V=[],BLOBG=new THREE.PlaneGeometry(1,1),BLOBI=new THREE.InstancedMesh(BLOBG,blobM,200),blobFree=[],blobE=new THREE.Euler(0,0,0,'YXZ'),blobQ=new THREE.Quaternion(),blobP=new THREE.Vector3(),blobS=new THREE.Vector3(),blobMx=new THREE.Matrix4();let BLOBN=0;BLOBI.count=200;BLOBI.frustumCulled=false;BLOBI.renderOrder=1;for(let i=0;i<200;i++)BLOBI.setMatrixAt(i,blobMx.makeScale(0,0,0));scene.add(BLOBI);
 
 function mkV(t,x,z,yaw,col,o){o=o||{};const m=new THREE.Group();scene.add(m);let hi,lo=null,ck=null;
  if(t==='car'||t==='police'){ck=t==='police'?'police':o.kind&&PMD[o.kind]?o.kind:NPC_KINDS[R()*NPC_KINDS.length|0];if(o.npc&&ck!=='police')col=ck==='super'?[0xf59e0b,0xb91c1c,0xfacc15,0x16a34a][R()*4|0]:NPC_COL[R()*NPC_COL.length|0];hi=realCar(ck,col,{hero:!!o.kind});lo=realCarLo(ck,col)}else if(t==='truck'){hi=truck(col);lo=loTruck(col)}else if(t==='bike')hi=bike(col);else hi=heliModel(col);
  m.add(hi);if(lo){m.add(lo);lo.visible=false}
  const v={t,m,hi,lo,cur:hi,x,z,y:0,gy:groundY(x,z),yaw,v:0,sp:SPEC[t],ai:null,sv:0,sa:0,yr:0,pv:0,sy:0,sw:0,pitch:0,pw:0,roll:0,rw:0,br:0,cd:0,dr:0,dt:0,crk:0,hn:HNS[VH.length%5],fuel:o.fuel==null?.5+R()*.5:o.fuel,npc:!!o.npc,sig:0,vx:0,vz:0,vy:0,rpm:0,gr:'D',lat:0,kind:o.kind};
- if(ck){v.ck=ck;v.sp=Object.assign({},kindSpec(ck))}if(t!=='heli'){const dm=v.sp.dim||[1,2.3],bs=new THREE.Mesh(BLOBG,blobM);bs.rotation.x=-PI/2;bs.scale.set(dm[0]*2.7,dm[1]*2.35,1);bs.position.y=.035;bs.renderOrder=1;m.add(bs);v.blob=bs}m.position.set(x,v.gy,z);m.rotation.y=yaw;VH.push(v);return v}
-function rmV(v){scene.remove(v.m);const i=VH.indexOf(v);if(i>=0)VH.splice(i,1)}
+ if(ck){v.ck=ck;v.sp=Object.assign({},kindSpec(ck))}if(t!=='heli'){const dm=v.sp.dim||[1,2.3];v.bsx=dm[0]*2.94;v.bsz=dm[1]*2.42;v.bi=blobFree.length?blobFree.pop():BLOBN++}m.position.set(x,v.gy,z);m.rotation.y=yaw;VH.push(v);return v}
+function rmV(v){scene.remove(v.m);if(v.bi!=null){BLOBI.setMatrixAt(v.bi,blobMx.makeScale(0,0,0));BLOBI.instanceMatrix.needsUpdate=true;blobFree.push(v.bi);v.bi=null}const i=VH.indexOf(v);if(i>=0)VH.splice(i,1)}
 // ---------- yo'l grafi ----------
 const D4=[[0,1],[1,0],[0,-1],[-1,0]],inG=(i,j)=>i>=0&&j>=0&&i<NR&&j<NR,innerN=(i,j)=>i>0&&j>0&&i<NR-1&&j<NR-1;
 function segPos(a){const f=D4[a.d],x=RC[a.i]+f[0]*a.s-f[1]*a.lane,z=RC[a.j]+f[1]*a.s+f[0]*a.lane;return[x,z,Math.atan2(f[0],f[1])]}
@@ -5010,7 +5013,7 @@ const ring=$('joy');let jid=null;
 function jmove(e){const c=gcen(ring),q=gp(e),mx=c.s*.36;let dx=q.x-c.x,dy=q.y-c.y;const l=Math.hypot(dx,dy);if(l>mx){dx*=mx/l;dy*=mx/l}$('knob').style.transform=`translate(${dx}px,${dy}px)`;jx=dx/mx;jy=dy/mx}
 ring.addEventListener('pointerdown',e=>{jid=e.pointerId;ring.setPointerCapture(jid);snd();jmove(e)});ring.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e)});
 const jend=e=>{if(e.pointerId===jid){jid=null;jx=jy=0;$('knob').style.transform=''}};ring.addEventListener('pointerup',jend);ring.addEventListener('pointercancel',jend);
-const lk=$('look');let lid=null,lx=0;lk.addEventListener('pointerdown',e=>{snd();lid=e.pointerId;lk.setPointerCapture(lid);lx=gp(e).x});lk.addEventListener('pointermove',e=>{if(e.pointerId===lid){const x=gp(e).x;P.cy-=(x-lx)*.008;lx=x;P.lookT=2}});lk.addEventListener('pointerup',()=>lid=null);lk.addEventListener('pointercancel',()=>lid=null);
+const lk=$('look');let lid=null,lx=0;lk.addEventListener('pointerdown',e=>{snd();lid=e.pointerId;lk.setPointerCapture(lid);lx=gp(e).x});lk.addEventListener('pointermove',e=>{if(e.pointerId===lid){const x=gp(e).x;P.cy-=(x-lx)*.008;lx=x;P.lookT=2}});lk.addEventListener('pointerup',()=>lid=null);lk.addEventListener('pointercancel',()=>lid=null);vlookInit11();
 const wp=$('wp');let wid=null,wx0=0;wp.addEventListener('pointerdown',e=>{e.preventDefault();wid=e.pointerId;wp.setPointerCapture(wid);wx0=gp(e).x;snd()});
 wp.addEventListener('pointermove',e=>{if(e.pointerId===wid)padV=cl((gp(e).x-wx0)/80,-1,1)});['pointerup','pointercancel'].forEach(n=>wp.addEventListener(n,()=>{wid=null;padV=0}));
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(KB[k])return;KB[k]=1;kbT=3;snd();
@@ -5055,8 +5058,8 @@ function driveStep(v,dt,u){const s=v.sp,bike=v.t==='bike',gr=u.gr,dr=bike?1:gr==
  const farC=v.ms&&Math.hypot(v.x-cam.position.x,v.z-cam.position.z)>55;for(const o of VH){if(o===v||(o.t==='heli'&&o.y-o.gy>1.5))continue;if(Math.abs(o.x-v.x)>12||Math.abs(o.z-v.z)>12)continue;if(farC&&o.ai)continue;const h=obbHit(v,o);if(!h)continue;
   const rel=Math.abs(v.v-(o.v||0)*(FW(o.yaw)[0]*FW(v.yaw)[0]+FW(o.yaw)[1]*FW(v.yaw)[1]));const fix=o.ai||o.t==='heli'?1:.5;v.x-=h.n[0]*h.o*fix;v.z-=h.n[1]*h.o*fix;if(fix<1){o.x+=h.n[0]*h.o*.5;o.z+=h.n[1]*h.o*.5;o.v+=v.v*.15}
   if(rel>2.5)crash(v,rel);v.v*=v.ms&&o.ai?.85:.55;v.lat*=.5;if(o.ai&&!v.ms){o.v=0;o.ai.hold=2}}
- const a=(v.v-v.pv)/Math.max(dt,.001),tp=-cl(a*.0065,-.08,.08),tr=bike?cl(-yr*Math.abs(v.v)*.07,-.5,.5):cl(-yr*v.v*.002+v.lat*.014,-.11,.11),ty=S(performance.now()*.025)*.004*Math.min(1,Math.abs(v.v)/18)-cl(a*.0018,-.035,.035);
- v.pw+=((110*(tp-v.pitch))-12*v.pw)*dt;v.pitch+=v.pw*dt;v.rw+=((110*(tr-v.roll))-12*v.rw)*dt;v.roll+=v.rw*dt;v.sw+=((150*(ty-v.sy))-14*v.sw)*dt;v.sy+=v.sw*dt;
+ const a=(v.v-v.pv)/Math.max(dt,.001),tp=-cl(a*.0032,-.042,.042),tr=bike?cl(-yr*Math.abs(v.v)*.07,-.5,.5):cl(-yr*v.v*.002+v.lat*.014,-.11,.11),ty=S(performance.now()*.025)*.004*Math.min(1,Math.abs(v.v)/18)-cl(a*.001,-.02,.02);
+ v.pw+=((110*(tp-v.pitch))-17*v.pw)*dt;v.pitch+=v.pw*dt;v.rw+=((110*(tr-v.roll))-12*v.rw)*dt;v.roll+=v.rw*dt;v.sw+=((150*(ty-v.sy))-14*v.sw)*dt;v.sy+=v.sw*dt;
  v.br=(u.b&&Math.abs(v.v)>.2)||(u.b&&gr!=='R'&&!bike);const asp=Math.abs(v.v);v.skF=!!(u.b&&asp>7&&!hb);
  v.slip=bike?0:cl((u.b&&asp>7?.5+asp*.01:0)+(Math.abs(v.lat)>1.7?(Math.abs(v.lat)-1.7)*.28:0)+(hb&&asp>3?.6:0)+(u.g&&dr>0&&asp<6.5&&gr==='D'&&s.acc>9.5&&pl?.42:0),0,1)}
 function heliStep(v,dt,u){v.cd-=dt;v.rpm=Math.min(1,v.rpm+dt*.45);const f=FW(v.yaw),fs=-u.jy*28,lift=v.rpm>.85;
@@ -5114,7 +5117,7 @@ function wantedStep(dt){const tgt=P.veh||P;const want=Math.min(W.stars,4);let ne
  if(W.stars>0){if(POL.length<want&&R()<dt*.6)spawnPolice();if(near>80){W.esc+=dt;if(W.esc>12){W.stars--;W.esc=0;toast(W.stars?'Yulduz kamaydi':'Qochib qutuldingiz!')}}else W.esc=0}
  for(let i=POL.length-1;i>=0;i--){const p=POL[i];if(p===P.veh)continue;if(W.stars===0&&Math.hypot(p.x-tgt.x,p.z-tgt.z)>170){rmV(p);POL.splice(i,1)}}
  $('stars').textContent=W.stars?'★'.repeat(W.stars)+'☆'.repeat(5-W.stars):'';$('stars').classList.toggle('fl',W.stars>0&&W.esc>0);
- const anyChase=W.stars>0&&POL.some(p=>p!==P.veh);siren9(anyChase,near,performance.now()/1000,near<45?2:1);playerSiren(performance.now()/1000)}
+ const anyChase=W.stars>0&&POL.some(p=>p!==P.veh);sirenTick11(anyChase,dt)}
 // ---------- sog'liq va o'lim ----------
 function hurt(n,why){if(P.dead||P.inv>0)return;P.hp=Math.max(0,P.hp-n);shake=Math.max(shake,.25);if(P.hp<=0)die(why)}
 function die(why){if(MS){missionDeath(why);return}P.dead=true;state='dead';hornOff();engMute();$('dm').textContent=why||'';$('dead').classList.add('s');K.g=K.b=K.l=K.r=K.up=K.dn=0}
@@ -5128,12 +5131,12 @@ $('dRst').onclick=()=>{snd();restart()};$('mRst').onclick=()=>{snd();restart(tru
 const qd=new THREE.Quaternion();
 function visual(v,dt,tm){const cdx=v.x-cam.position.x,cdz=v.z-cam.position.z,cd2=cdx*cdx+cdz*cdz;if(v.lo){const HD=[55,46,34,26][QL],hi=cd2<HD*HD||v===P.veh;if(v.hi.visible!==hi){v.hi.visible=hi;v.lo.visible=!hi}v.cur=hi?v.hi:v.lo}
  if(v.t==='bike'){const bv=cd2<50*50||v===P.veh;if(v.hi.visible!==bv)v.hi.visible=bv;if(!bv)return}
- const m=v.m,u=v.cur.userData,bd=u.body;v.gy+=(groundY(v.x,v.z)-v.gy)*Math.min(1,dt*10);
+ const m=v.m,u=v.cur.userData,bd=u.body;if(v.t==='heli')v.gy+=(groundY(v.x,v.z)-v.gy)*Math.min(1,dt*10);else susp11(v,dt,u,bd,cd2>140*140&&v!==P.veh);
  if(v.t==='heli'){m.position.set(v.x,v.y,v.z);m.rotation.set(v.pitch,v.yaw,v.roll,'YXZ');u.rot.rotation.y+=v.rpm*dt*26;u.tr.rotation.x+=v.rpm*dt*40;u.disc.material.opacity=v.rpm*.22;u.bcn.opacity=(tm%1.2)<.15?1:0}
- else{m.position.set(v.x,v.gy,v.z);if(bd){m.rotation.set(0,v.yaw,0);bd.position.y=.45+v.sy*1.6;bd.rotation.set(v.pitch*1.7,0,v.roll*1.7)}else m.rotation.set(v.pitch,v.yaw,v.roll,'YXZ')}
+ else{m.position.set(v.x,v.gy,v.z);if(bd){m.rotation.set(0,v.yaw,0);bd.position.y=.45+cl(v.sy*1.2,-.05,.06);bd.rotation.set(v.tp11+cl(v.pitch*1.15,-.05,.05),0,v.tr11+cl(v.roll*1.3,-.09,.09))}else m.rotation.set((v.tp11||0)+cl(v.pitch,-.05,.05),v.yaw,(v.tr11||0)+v.roll,'YXZ')}
  if(u.door){v.dr+=((v.dt||0)-v.dr)*Math.min(1,dt*(v.dt?6:9));if(v.dr>.002||v.drw){qd.setFromAxisAngle(u.door.ax,-v.dr*1.05);u.door.p.quaternion.copy(u.door.q0).multiply(qd);v.drw=v.dr>.002}}
  if(cd2<150*150){u.wm.forEach(w=>w.rotation.x+=v.v*dt/v.sp.wr);const sa=-cl(v.sa,-.6,.6)*1.5;u.sp.forEach(p=>p.rotation.y=sa);if(u.cr){v.crk+=v.v*dt/.34*.4;u.cr.rotation.x=v.crk}}
- const pl=v===P.veh,on=pl?!!HL:night;if(u.tl){u.tl(v.br?2:on?1:0);u.hl(on);u.gb.opacity=v.br?.6:on?.25:0;u.gw.opacity=pl&&GR==='R'&&v.t!=='bike'?1:0;u.gh.opacity=on?.9:0}
+ if(v.bi!=null){blobE.set(-PI/2+(v.tp11||0),v.yaw,0);blobQ.setFromEuler(blobE);blobP.set(v.x,v.gy+.035,v.z);blobS.set(v.bsx,v.bsz,1);BLOBI.setMatrixAt(v.bi,blobMx.compose(blobP,blobQ,blobS));BLOBI.instanceMatrix.needsUpdate=true}const pl=v===P.veh,on=pl?!!HL:night;if(u.tl){u.tl(v.br?2:on?1:0);u.hl(on);u.gb.opacity=v.br?.6:on?.25:0;u.gw.opacity=pl&&GR==='R'&&v.t!=='bike'?1:0;u.gh.opacity=on?.9:0}
  if(u.bl){const bo=(tm%.7)<.36?1:0;u.bl.forEach(b=>{b.m.opacity=v.sig&&((v.sig<0&&b.side===-1)||(v.sig>0&&b.side===1))?bo:0})}
  if(u.pol){const on=v.lbOn||(POL.includes(v)&&W.stars>0&&v!==P.veh);if(on){const ph=(tm*2.6)%1<.5,fl=(tm*13)%1<.55;u.pol.r.color.setHex(ph&&fl?0xff2020:0x400000);u.pol.b.color.setHex(!ph&&fl?0x3070ff:0x000040);u.pol.hr.opacity=ph&&fl?.95:0;u.pol.hb.opacity=!ph&&fl?.95:0}else if(u.pol.hr.opacity||u.pol.hb.opacity||!v.lbIni){v.lbIni=1;u.pol.r.color.setHex(0x400000);u.pol.b.color.setHex(0x000040);u.pol.hr.opacity=u.pol.hb.opacity=0}u.pol.hr.visible=u.pol.hr.opacity>0;u.pol.hb.visible=u.pol.hb.opacity>0}
  if(u.gb){u.gb.visible=u.gb.opacity>0;u.gw.visible=u.gw.opacity>0;u.gh.visible=u.gh.opacity>0}if(u.bl&&u.bl.length)u.bl.forEach(b=>b.m.visible=b.m.opacity>0)}
@@ -5201,7 +5204,7 @@ function fleeNear(x,z,r){AMB.forEach(a=>{if(a.st==='walk'&&Math.abs(a.x-x)<r&&Ma
 function ambStep(dt){const cx=cam.position.x,cz=cam.position.z,pv=P.veh,tx=pv?pv.x:P.x,tz=pv?pv.z:P.z;
  for(const a of AMB){const dc=Math.max(Math.abs(a.bx-tx),Math.abs(a.bz-tz));if(dc>180){placePed(a);continue}
   if(a.st==='dead'||a.st==='down'){a.t-=dt;a.fall=Math.min(1,a.fall+dt*2.4);if(a.t<=0){if(a.st==='dead')placePed(a);else{a.st='flee';a.t=6}}}
-  else{let sp=a.sp;if(a.st==='flee'){sp=4.6;a.t-=dt;if(a.t<=0)a.st='walk'}else if(a.stand){sp=0}else if(a.stop>0){a.stop-=dt;sp=0}else if(R()<dt*.02)a.stop=2+R()*4;a.s+=a.dir*sp*dt;const p=pedPath(a);a.x=p[0];a.z=p[1];a.ry=p[2]+(a.stand&&a.st==='walk'?PI/2*a.dir:0);a.cs=sp}
+  else{let sp=a.sp;if(a.st==='flee'){sp=4.6;a.t-=dt;if(a.t<=0)a.st='walk'}else if(a.stand){sp=0}else if(a.stop>0){a.stop-=dt;sp=0}else if(R()<dt*.02)a.stop=2+R()*4;if(sp>0&&Math.abs(a.x-cx)<120&&Math.abs(a.z-cz)<120&&pedBlocked11(a)){a.blk=(a.blk||0)+dt;sp=0;if(a.blk>2.2){a.dir=-a.dir;a.blk=0}}else a.blk=0;a.s+=a.dir*sp*dt;const p=pedPath(a);a.x=p[0];a.z=p[1];a.ry=p[2]+(a.stand&&a.st==='walk'?PI/2*a.dir:0);a.cs=sp}
   const d2=(a.x-cx)**2+(a.z-cz)**2,vis=d2<150*150;a.px.visible=vis&&!a.rig;
   if(pv&&pv.t!=='heli'&&a.st!=='dead'&&Math.abs(a.x-pv.x)<6&&Math.abs(a.z-pv.z)<6){const p=pedVsV(a.x,a.z,pv,.3);if(p){const sv=Math.abs(pv.v);if(sv>9){knock(a,'dead',pv.yaw);boom(.5);addStar(1,'Odamni urib yubordingiz!')}else if(sv>4&&a.st!=='down'){knock(a,'down',pv.yaw);noise(.2,700,.15)}else if(a.st!=='down'){a.s+=a.dir*1.2}}}
   if(a.rig){const h=a.rig,r=h.root;r.position.set(a.x,.21,a.z);if(a.st==='dead'||a.st==='down'){{const k=eob(a.fall);r.rotation.set(-PI/2*k,a.fy,0,'YXZ');r.position.y=.21+.15*k}humAnim(h,0,0)}else{r.rotation.set(0,a.ry,0);humAnim(h,dt,a.cs)}}
@@ -5270,10 +5273,10 @@ $('sFile').onchange=e=>{const f=e.target.files[0];if(!f)return;fileURL=URL.creat
 app.addEventListener('pointerdown',()=>snd());
 // ---------- kamera ----------
 const tv=new THREE.Vector3();
-function camStep(dt){const v=P.veh;shake=Math.max(0,shake-dt);const sx=(R()-.5)*shake*.5,sy=(R()-.5)*shake*.5;
+function camStep(dt){vlookStep11(dt);const v=P.veh;shake=Math.max(0,shake-dt);const sx=(R()-.5)*shake*.5,sy=(R()-.5)*shake*.5;
  if(v){const s=v.sp;P.cv+=angd(v.yaw,P.cv)*Math.min(1,dt*3.5);const f=FW(v.yaw),l=[C(v.yaw),-S(v.yaw)],by=v.t==='heli'?v.y:v.gy;
-  if(camMode===2){const h=s.hood;cam.position.set(v.x+l[0]*h[0]+f[0]*h[2]+sx,by+h[1]+v.sy+sy,v.z+l[1]*h[0]+f[1]*h[2]);cam.lookAt(v.x+l[0]*h[0]+f[0]*30,by+h[1]-.4-(v.t==='heli'?6:0),v.z+l[1]*h[0]+f[1]*30)}
-  else{const d=s.cam*CFG.cam*(camMode===1?.62:1),c=FW(P.cv);tv.set(v.x-c[0]*d,by+(camMode===1?1.3:1.75)+d*(v.t==='heli'?.3:.13),v.z-c[1]*d);let clp=false;if(v.t!=='heli'){const gy=groundY(tv.x,tv.z)+.5;if(tv.y<gy)tv.y=gy;clp=camClip(v.x,by+1.3,v.z)}cam.position.lerp(tv,Math.min(1,dt*(clp?18:8)));cam.position.x+=sx;cam.position.y+=sy;cam.lookAt(v.x+f[0]*s.len*.8,by+1.1,v.z+f[1]*s.len*.8)}
+  if(camMode===2){const h=s.hood,fo=FW(v.yaw+P.co11);cam.position.set(v.x+l[0]*h[0]+f[0]*h[2]+sx,by+h[1]+v.sy+sy,v.z+l[1]*h[0]+f[1]*h[2]);cam.lookAt(v.x+l[0]*h[0]+fo[0]*30,by+h[1]-.4-(v.t==='heli'?6:0)-P.cp11*22,v.z+l[1]*h[0]+fo[1]*30)}
+  else{const d=s.cam*CFG.cam*(camMode===1?.62:1),c=FW(P.cv+P.co11),ck=Math.min(1,Math.abs(P.co11)/.7+Math.abs(P.cp11));tv.set(v.x-c[0]*d*(1-P.cp11*.25),by+(camMode===1?1.3:1.75)+d*(v.t==='heli'?.3:.13)+d*P.cp11*.6,v.z-c[1]*d*(1-P.cp11*.25));let clp=false;if(v.t!=='heli'){const gy=groundY(tv.x,tv.z)+.5;if(tv.y<gy)tv.y=gy;clp=camClip(v.x,by+1.3,v.z)}cam.position.lerp(tv,Math.min(1,dt*(clp?18:8)));cam.position.x+=sx;cam.position.y+=sy;cam.lookAt(v.x+f[0]*s.len*.8*(1-ck),by+1.1-ck*.3,v.z+f[1]*s.len*.8*(1-ck))}
   cam.fov=lerp(cam.fov,60+Math.min(14,Math.abs(v.v)*.3),dt*3)}
  else{const d=3.3*CFG.cam,c=FW(P.cy),l=[C(P.cy),-S(P.cy)],gy=groundY(P.x,P.z);tv.set(P.x-c[0]*d-l[0]*.45,gy+1.85,P.z-c[1]*d-l[1]*.45);const clp=camClip(P.x,gy+1.55,P.z);cam.position.lerp(tv,Math.min(1,dt*(clp?20:9)));cam.position.x+=sx;cam.position.y+=sy;cam.lookAt(P.x+c[0]*2-l[0]*.45,gy+1.4,P.z+c[1]*2-l[1]*.45);cam.fov=lerp(cam.fov,P.spd>3?66:60,dt*3)}
  cam.updateProjectionMatrix()}
@@ -5642,7 +5645,7 @@ SV.hbk='<circle cx="12" cy="12" r="6.2"/><path d="M12 8.6v4.2M12 15.3v.3"/><path
 SV.up='<path d="M12 4l7 8h-4v8H9v-8H5z"/>';SV.dn='<path d="M12 20l7-8h-4V4H9v8H5z"/>';
 $('gas').innerHTML=svg('gasP');$('brk').innerHTML=svg('brkP');$('hb').innerHTML=svg('hbk');$('hup').innerHTML=svg('up');$('hdn').innerHTML=svg('dn');$('bSir').innerHTML=svg('siren');$('bPl').innerHTML=svg('pl');
 function polBtns(){const v=P.veh;$('bSir').classList.toggle('on',!!(v&&v.sirOn));$('bPl').classList.toggle('on',!!(v&&v.lbOn))}
-$('bSir').addEventListener('pointerdown',e=>{e.preventDefault();snd();const v=P.veh;if(!v||v.t!=='police')return;v.sirMode=((v.sirMode||0)+1)%3;v.sirOn=v.sirMode>0;if(v.sirOn)v.lbOn=true;click(v.sirOn?700:300);if(v.sirMode)toast(v.sirMode===1?'Sirena: uzun (wail)':'Sirena: tez (yelp)',1200);polBtns()});
+$('bSir').addEventListener('pointerdown',e=>{e.preventDefault();snd();const v=P.veh;if(!v||v.t!=='police')return;v.sirMode=((v.sirMode||0)+1)%3;v.sirOn=v.sirMode>0;if(v.sirOn)v.lbOn=true;click(v.sirOn?700:300);if(v.sirMode)toast(v.sirMode===1?'Sirena: uzun (wail)':'Sirena: tez (yelp)',1200);if(v.sirMode===1&&!v.kTip){v.kTip=1;setTimeout(()=>toast('Chiroqlar yonganda signal tugmasi: politsiya kryak',2200),1400)};polBtns()});
 $('bPl').addEventListener('pointerdown',e=>{e.preventDefault();snd();const v=P.veh;if(!v||v.t!=='police')return;v.lbOn=!v.lbOn;if(!v.lbOn){v.sirOn=false;v.sirMode=0}click(v.lbOn?650:320);polBtns()});
 function playerSiren(tm){const v=P.veh;if(!AC||!v||v.t!=='police'||!v.sirOn)return;siren9(true,0,tm,v.sirMode||1)}
 // ---------- kamera binolardan o'tib ketmasin ----------
@@ -5680,6 +5683,83 @@ function starter(v){if(!AC||v.t==='bike'||v.t==='heli')return;const n=AC.current
 let stepD=0;function footStep(sp,dt){if(!AC)return;stepD+=sp*dt;const L=sp>4?1.05:.72;if(stepD>L){stepD=0;noiseHP(sp>4?.07:.045,sp>4?500:700,.06,0,'lowpass')}}
 // ---------- yuklanish chizig'i ----------
 function ldp(p){const b=document.querySelector('#loading i b');if(b)b.style.width=p+'%'}
+
+// =================== v11: haqiqiy sirena, kryak, amortizator, kamerani barmoq bilan aylantirish ===================
+// ---------- sirena: karnay (horn speaker) ovozi, shahar aks-sadosi, Doppler, chap/o'ng ----------
+let S10=null;
+function sirImp10(){const a=AC,sr=a.sampleRate,n=Math.floor(sr*1.5),b=a.createBuffer(2,n,sr);
+ for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let lp=0;
+  for(let i=0;i<n;i++){const t=i/sr,w=(Math.random()*2-1)*Math.exp(-t*5.2);lp+=(w-lp)*.22;d[i]=t<.03?0:lp*.55}
+  [[.019,.62],[.033,.5],[.052,.42],[.071,.34],[.097,.3],[.131,.24],[.168,.19],[.214,.14],[.29,.1]].forEach(([t,g],k)=>{const i=Math.floor((t+(ch?.004*(k%3):0))*sr);if(i<n)d[i]+=g*(ch===k%2?1:.7)})}
+ return b}
+function sirenInit10(){const a=AC,mk=()=>{const o=a.createOscillator();
+  if(a.createPeriodicWave){const N=28,re=new Float32Array(N+1),im=new Float32Array(N+1);for(let k=1;k<=N;k++)im[k]=(k%2?1:.2)/k*Math.exp(-k/12);o.setPeriodicWave(a.createPeriodicWave(re,im))}else o.type='square';return o};
+ const o1=mk(),o2=mk(),g2=a.createGain();g2.gain.value=.32;
+ const ws=a.createWaveShaper(),cu=new Float32Array(512);for(let i=0;i<512;i++){const x=i/256-1;cu[i]=Math.tanh(x*1.7)/Math.tanh(1.7)}ws.curve=cu;
+ const pre=a.createGain();pre.gain.value=.8;
+ const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=390;hp.Q.value=.7;
+ const p1=a.createBiquadFilter();p1.type='peaking';p1.frequency.value=1250;p1.Q.value=1.1;p1.gain.value=6;
+ const p2=a.createBiquadFilter();p2.type='peaking';p2.frequency.value=2900;p2.Q.value=2;p2.gain.value=4;
+ const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9000;lp.Q.value=.5;
+ const g=a.createGain();g.gain.value=0;
+ const pan=a.createStereoPanner?a.createStereoPanner():null;
+ o1.connect(pre);o2.connect(g2);g2.connect(pre);pre.connect(ws);ws.connect(hp);hp.connect(p1);p1.connect(p2);p2.connect(lp);lp.connect(g);
+ if(pan){g.connect(pan);pan.connect(mg)}else g.connect(mg);
+ let wet=null;if(a.createConvolver){try{const cv=a.createConvolver();cv.buffer=sirImp10();wet=a.createGain();wet.gain.value=0;g.connect(wet);wet.connect(cv);cv.connect(mg)}catch(e){wet=null}}
+ o1.start();o2.start();S10={o1,o2,g,lp,pan,wet,dop:1,pd:null,last:0}}
+// tovush shakli: haqiqiy elektron sirena kabi tez ko'tarilib, sekin pasayadi
+function sweep10(ph,rise,k1,k2){if(ph<rise){const u=ph/rise;return 1-Math.pow(1-u,k1)}const u=(ph-rise)/(1-rise),e=Math.exp(-k2);return (Math.exp(-k2*u)-e)/(1-e)}
+function siren10(on,d,t,mode,dop,pan,muf){if(!AC)return;if(!S10)sirenInit10();const n=AC.currentTime,s=S10;
+ const vol=on?.15/(1+d/22)*(d>230?0:1):0;s.g.gain.setTargetAtTime(vol,n,on?.04:.12);if(s.wet)s.wet.gain.setTargetAtTime(on?Math.min(.75,.18+d/110):0,n,.1);
+ if(!on)return;let fq;
+ if(mode===2){const ph=(t/.29)%1;fq=640+820*sweep10(ph,.52,2.2,2.4)}
+ else{const ph=(t/3.9)%1;fq=570+860*sweep10(ph,.44,2.4,2.7)}
+ s.dop+=((dop||1)-s.dop)*.15;fq*=s.dop;
+ s.o1.frequency.setTargetAtTime(fq,n,.006);s.o2.frequency.setTargetAtTime(fq*1.0042,n,.006);
+ s.lp.frequency.setTargetAtTime(muf?2300:Math.max(2200,9500-d*45),n,.05);if(s.pan)s.pan.pan.setTargetAtTime(cl(pan||0,-.85,.85),n,.05)}
+// eng yaqin politsiya mashinasi: masofa, yaqinlashish tezligi (Doppler), chap yoki o'ngda
+function sirenTick11(anyChase,dt){const t=performance.now()/1000,v=P.veh;
+ if(v&&v.t==='police'&&v.sirOn){siren10(true,1.5,t,v.sirMode||1,1,0,camMode===2);return}
+ if(!anyChase){siren10(false,0,t);if(S10)S10.pd=null;return}
+ let best=null,bd=1e9;POL.forEach(p=>{if(p===v)return;const d=Math.hypot(p.x-cam.position.x,p.z-cam.position.z);if(d<bd){bd=d;best=p}});
+ if(!best){siren10(false,0,t);return}
+ const s=S10;let dop=1;if(s&&s.pd!=null&&dt>0){const vr=cl((bd-s.pd)/dt,-60,60);dop=343/(343+vr)}if(s)s.pd=bd;
+ const dx=best.x-cam.position.x,dz=best.z-cam.position.z,fwd=new THREE.Vector3();cam.getWorldDirection(fwd);
+ const ang=Math.atan2(dx,dz)-Math.atan2(fwd.x,fwd.z),pan=-Math.sin(ang);
+ siren10(true,bd,t,bd<45?2:1,dop,pan,false)}
+// politsiya "kryak" signali (chiroqlar yoniq bo'lsa signal tugmasi)
+function kryak10(){if(!AC)return;const a=AC,n=a.currentTime,o=a.createOscillator(),o2=a.createOscillator(),lfo=a.createOscillator(),lg=a.createGain(),ws=a.createWaveShaper(),bp=a.createBiquadFilter(),hp=a.createBiquadFilter(),g=a.createGain(),g2=a.createGain();
+ o.type='sawtooth';o2.type='square';g2.gain.value=.5;o.frequency.setValueAtTime(300,n);o.frequency.exponentialRampToValueAtTime(690,n+.09);o.frequency.setValueAtTime(690,n+.3);o.frequency.exponentialRampToValueAtTime(560,n+.42);
+ o2.frequency.setValueAtTime(302,n);o2.frequency.exponentialRampToValueAtTime(694,n+.09);o2.frequency.setValueAtTime(694,n+.3);o2.frequency.exponentialRampToValueAtTime(563,n+.42);
+ lfo.type='square';lfo.frequency.value=34;lg.gain.value=55;lfo.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);
+ const cu=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;cu[i]=Math.tanh(x*3)}ws.curve=cu;
+ hp.type='highpass';hp.frequency.value=380;bp.type='peaking';bp.frequency.value=1300;bp.Q.value=1;bp.gain.value=7;
+ g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.17,n+.012);g.gain.setValueAtTime(.17,n+.36);g.gain.exponentialRampToValueAtTime(.001,n+.46);
+ o.connect(ws);o2.connect(g2);g2.connect(ws);ws.connect(hp);hp.connect(bp);bp.connect(g);g.connect(mg);
+ [o,o2,lfo].forEach(x=>{x.start(n);x.stop(n+.5)})}
+// ---------- amortizator: har bir g'ildirak yerga tegib turadi, kuzov qiyshayadi ----------
+function susp11(v,dt,u,bd,far){const s=v.sp,y0=v.yaw,cy=C(y0),sy=S(y0),k=0;
+ if(!v.wg11){const g=groundY(v.x,v.z);v.wg11=[g,g,g,g];v.tg11=[g,g,g,g];v.tp11=0;v.tr11=0}
+ if(far){const g=groundY(v.x,v.z);v.gy+=(g-v.gy)*Math.min(1,dt*10);v.tp11*=.9;v.tr11*=.9;for(let i=0;i<4;i++)v.wg11[i]=v.gy;return}
+ const wx=s.wx||((s.dim?s.dim[0]:.9)-.16),zf=s.wzF!=null?s.wzF:(s.wb||2.6)/2,zr=s.wzR!=null?s.wzR:-(s.wb||2.6)/2;
+ const P4=[[-wx,zf],[wx,zf],[-wx,zr],[wx,zr]];let bump=0;
+ for(let i=0;i<4;i++){const lx=P4[i][0],lz=P4[i][1],g=groundY(v.x+lx*cy+lz*sy,v.z-lx*sy+lz*cy);const jump=g-v.tg11[i];if(Math.abs(jump)>.05)bump+=jump*(i<2?1:.7);v.tg11[i]=g;if(g>v.wg11[i])v.wg11[i]=Math.max(g-.025,v.wg11[i]+(g-v.wg11[i])*Math.min(1,dt*70));else v.wg11[i]+=(g-v.wg11[i])*Math.min(1,dt*34)}
+ const w=v.wg11,fr=(w[0]+w[1])/2,re=(w[2]+w[3])/2,lf=(w[0]+w[2])/2,rt=(w[1]+w[3])/2;
+ const kb=Math.min(1,dt*26);v.gy+=((fr+re)/2-v.gy)*Math.min(1,dt*40);v.tp11+=(-Math.atan2(fr-re,zf-zr)-v.tp11)*kb;v.tr11+=(Math.atan2(rt-lf,2*wx)-v.tr11)*kb;
+ if(bump&&v.t!=='bike'){v.sw=(v.sw||0)+bump*Math.min(1.4,.5+Math.abs(v.v)*.05)*3.2}
+ if(bd&&u){if(!u.wp11){u.wp11=[];(u.wm||[]).forEach(q=>{const o=q&&q.parent;if(o&&o.isObject3D&&o!==bd&&o.parent&&o.parent!==bd){const lx=o.position.x,lz=o.position.z;let best=0,bdd=1e9;P4.forEach((p,j)=>{const dd=Math.hypot(p[0]-lx,p[1]-lz);if(dd<bdd){bdd=dd;best=j}});u.wp11.push({o,y0:o.position.y,j:best})}})}
+  u.wp11.forEach(q=>{q.o.position.y=q.y0+cl(w[q.j]-v.gy,-.25,.25)})}}
+// ---------- kamera: haydayotganda barmoq bilan atrofga qarash, qo'yib yuborilgach 3 soniyada qaytadi ----------
+let vlid=null,vlx=0,vly=0,vlT=9;
+function vlookInit11(){const e=$('vlook');if(!e)return;P.co11=0;P.cp11=0;
+ e.addEventListener('pointerdown',ev=>{snd();vlid=ev.pointerId;try{e.setPointerCapture(vlid)}catch(_){}const p=gp(ev);vlx=p.x;vly=p.y;vlT=0});
+ e.addEventListener('pointermove',ev=>{if(ev.pointerId!==vlid)return;const p=gp(ev);P.co11-=(p.x-vlx)*.0075;P.cp11=cl(P.cp11+(p.y-vly)*.004,-.3,.95);
+  if(P.co11>PI)P.co11-=2*PI;if(P.co11<-PI)P.co11+=2*PI;vlx=p.x;vly=p.y;vlT=0});
+ const up=ev=>{if(ev.pointerId===vlid){vlid=null;vlT=0}};e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);e.addEventListener('lostpointercapture',up)}
+function vlookStep11(dt){if(P.co11==null){P.co11=0;P.cp11=0}if(!P.veh){P.co11=0;P.cp11=0;vlid=null;return}
+ if(vlid!=null)return;vlT+=dt;if(vlT>.6){const k=Math.min(1,dt*2.4);P.co11+=(0-P.co11)*k;P.cp11+=(0-P.cp11)*k;if(Math.abs(P.co11)<.002)P.co11=0;if(Math.abs(P.cp11)<.002)P.cp11=0}}
+// ---------- piyodalar mashina ichidan o'tib ketmasin: oldida mashina bo'lsa to'xtab kutadi, keyin orqaga buriladi ----------
+function pedBlocked11(a){const s0=a.s;a.s=s0+a.dir*1.15;const p=pedPath(a);a.s=s0;for(const v of VH){if(v.t==='heli')continue;if(Math.abs(v.x-p[0])>7||Math.abs(v.z-p[1])>7)continue;if(pedVsV(p[0],p[1],v,.35))return true}return false}
 
 // ---------- asosiy sikl ----------
 let mmT=0,relT=0;
