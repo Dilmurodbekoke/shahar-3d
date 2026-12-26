@@ -5757,7 +5757,7 @@ function susp11(v,dt,u,bd,far){const s=v.sp,y0=v.yaw,cy=C(y0),sy=S(y0),k=0;
  for(let i=0;i<4;i++){const lx=P4[i][0],lz=P4[i][1],g=groundY(v.x+lx*cy+lz*sy,v.z-lx*sy+lz*cy);const jump=g-v.tg11[i];if(Math.abs(jump)>.05)bump+=jump*(i<2?1:.7);v.tg11[i]=g;if(g>v.wg11[i])v.wg11[i]=Math.max(g-.025,v.wg11[i]+(g-v.wg11[i])*Math.min(1,dt*70));else v.wg11[i]+=(g-v.wg11[i])*Math.min(1,dt*34)}
  const w=v.wg11,fr=(w[0]+w[1])/2,re=(w[2]+w[3])/2,lf=(w[0]+w[2])/2,rt=(w[1]+w[3])/2;
  const kb=Math.min(1,dt*26);v.gy+=((fr+re)/2-v.gy)*Math.min(1,dt*40);v.tp11+=(-Math.atan2(fr-re,zf-zr)-v.tp11)*kb;v.tr11+=(Math.atan2(rt-lf,2*wx)-v.tr11)*kb;
- if(bump&&v.t!=='bike'){v.sw=(v.sw||0)+bump*Math.min(1.4,.5+Math.abs(v.v)*.05)*3.2}
+ if(bump&&v.t!=='bike'){v.sw=(v.sw||0)+bump*Math.min(1.4,.5+Math.abs(v.v)*.05)*3.2}if(bump&&v===P.veh&&Math.abs(v.v)>3){shake=Math.max(shake,Math.min(.22,Math.abs(bump)*(.3+Math.abs(v.v)*.025)));if(AC&&noiseB)noiseHP(Math.min(.25,.08+Math.abs(v.v)*.006),180,.12,0,'lowpass')}
  if(bd&&u){if(!u.wp11){u.wp11=[];(u.wm||[]).forEach(q=>{const o=q&&q.parent;if(o&&o.isObject3D&&o!==bd&&o.parent&&o.parent!==bd){const lx=o.position.x,lz=o.position.z;let best=0,bdd=1e9;P4.forEach((p,j)=>{const dd=Math.hypot(p[0]-lx,p[1]-lz);if(dd<bdd){bdd=dd;best=j}});u.wp11.push({o,y0:o.position.y,j:best})}})}
   u.wp11.forEach(q=>{q.o.position.y=q.y0+cl(w[q.j]-v.gy,-.25,.25)})}}
 // ---------- kamera: haydayotganda barmoq bilan atrofga qarash, qo'yib yuborilgach 3 soniyada qaytadi ----------
