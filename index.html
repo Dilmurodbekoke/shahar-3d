@@ -4739,8 +4739,8 @@ function carDetail(kind,p,m){if(DCACHE[kind])return DCACHE[kind];const T=[],C=[]
  const ix=m.hw*2-.24,iz0=m.wsZ-.32;add(I,new THREE.BoxGeometry(ix,.2,.36),MX4(0,m.belt-.06,iz0+.02));add(I,new THREE.BoxGeometry(m.hw*2-.62,.04,p.L*.5),MX4(0,p.sill+.12,(m.zF+m.zR)/2));
  add(I,new THREE.BoxGeometry(.42,.09,.16),MX4(.36,m.belt+.06,iz0-.1,-.25,0,0));add(DS,new THREE.BoxGeometry(ix-.02,.012,.34),MX4(0,m.belt+.045,iz0+.03,.08,0,0));
  const sw=new THREE.TorusGeometry(.165,.017,8,22);add(SWH,sw,MX4(0,0,0));add(SWH,new THREE.BoxGeometry(.3,.03,.02),MX4(0,-.02,.005));add(SWH,new THREE.BoxGeometry(.03,.15,.02),MX4(0,-.08,.005));add(I,new THREE.CylinderGeometry(.04,.04,.05,12),MX4(.36,m.belt+.065,iz0-.26,PI/2-.42,0,0));
- if(!p.van){const rfz=m.rfZ,rrz=p.tRr*L-L/2,ry=m.roofY-.045;add(HL,new THREE.BoxGeometry(m.hw*1.5,.02,Math.max(.3,rfz-rrz-.1)),MX4(0,ry,(rfz+rrz)/2));
-  const hz0=m.wsZ,y0=m.belt+.04,dz=rfz-hz0,dy=ry-y0,len=Math.hypot(dz,dy),ang=Math.atan2(dz,dy);[-1,1].forEach(s2=>add(HL,new THREE.BoxGeometry(.04,len,.06),MX4(s2*(m.hw*.86),y0+dy/2,hz0+dz/2,ang,0,0)))}
+ if(!p.van){const rfz=m.rfZ,rrz=p.tRr*L-L/2,ry=m.roofY-.045;add(HL,new THREE.BoxGeometry(m.hw*1.15,.015,Math.max(.3,rfz-rrz-.3)),MX4(0,ry-.02,(rfz+rrz)/2));
+  const hz0=m.wsZ-.04,y0=m.belt+.05,yt=ry-.05,zt=rfz-.06,tw=m.hwf((zt+L/2)/L)*p.tum*.9;[-1,1].forEach(s2=>{const a=new THREE.Vector3(s2*m.hwf((hz0+L/2)/L)*.84,y0,hz0),b=new THREE.Vector3(s2*tw,yt,zt),d=b.clone().sub(a),len=d.length(),mx=new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()),new THREE.Vector3(1,1,1));add(HL,new THREE.BoxGeometry(.04,len,.05),mx)})}
  const sz=m.hinge[1]-.85;[-1,1].forEach(s=>{add(S,new THREE.BoxGeometry(.48,.14,.5),MX4(s*.36,p.sill+.25,sz));add(S,new THREE.BoxGeometry(.48,.6,.12),MX4(s*.36,p.sill+.55,sz-.27,-.12,0,0))});
  if(!p.van){add(S,new THREE.BoxGeometry(ix,.14,.48),MX4(0,p.sill+.25,sz-.95));add(S,new THREE.BoxGeometry(ix,.55,.12),MX4(0,p.sill+.52,sz-1.2,-.15,0,0))}
  // g'ildirak uyalari (qora)
