@@ -4242,6 +4242,7 @@ small{color:#9aa4b2;font-size:11px;line-height:1.45;display:block}
 #gas:active,#gas.on{background:rgba(22,163,74,.95)}#brk:active,#brk.on{background:rgba(185,28,28,.95)}#hb.on{background:rgba(126,34,206,.95)}
 button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #v::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 58%,rgba(0,0,0,.32) 100%)}
+#fpsC{left:50%;top:6px;transform:translateX(-50%);display:none;font:600 12px system-ui;color:#a7f3d0;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:8px;pointer-events:none}
 #vlook{left:0;top:13%;width:100%;height:58%;z-index:-1}#vlook{touch-action:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
@@ -4256,7 +4257,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <div class="p" id="spd"><b id="sv">0</b><small id="su">PIYODA</small><div id="fg">⛽<div id="fgw"><div id="fgb"></div></div></div><div id="cg">🔧<div id="cgw"><div id="cgb"></div></div></div></div>
  <div class="p pad" id="joy"><div id="knob"></div></div>
  <div id="foot"><div class="p pad" id="look"></div><button class="p" id="run"></button><button class="p" id="punch"></button><button class="p" id="shoot"></button></div>
- <div id="veh"><div class="p pad" id="vlook"></div>
+ <div class="p" id="fpsC"></div><div id="veh"><div class="p pad" id="vlook"></div>
   <button class="p" id="sl">◀</button><button class="p" id="sr">▶</button>
   <div class="p pad" id="wp"><div id="wg"></div></div>
   <button class="p" id="hn"></button><button class="p" id="hb" aria-label="Qo'l tormozi"></button>
@@ -4284,6 +4285,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <div class="row">Chap/o'ng muvozanat<input type="range" id="sBal" min="-.5" max=".5" step=".05"></div>
  <div class="row">Boshqaruv<select id="sMode"><option value="btn">Tugmalar ◀ ▶</option><option value="pad">Rul (surish)</option></select></div>
  <div class="row">Kamera masofasi<input type="range" id="sCam" min=".6" max="1.6" step=".05"></div>
+ <div class="row">FPS ko'rsatish<select id="sFps"><option value="off">O'chiq</option><option value="on">Yoqiq</option></select></div>
  <div class="row">Transport soni<input type="range" id="sTraf" min="20" max="60" step="5"></div>
  <small>Rul burilish kuchi: kichik son — sekinroq buriladi. Javob tezligi: katta son — rul tezroq aylanadi. Muvozanat: manfiy — chapga kuchliroq, musbat — o'ngga. Telefon qotsa grafikani "Past" qiling.<br>Kompyuter: W/S yoki ↑/↓ — gaz/tormoz (orqaga avtomatik), A/D — rul, E — minish/tushish, H — signal, L — fara, F — yoqilg'i, Space/Shift — vertolyotda yuqori/past, Shift — yugurish, Q — musht, X — otish, Space — qo'l tormozi (mashinada), M — xarita, Esc — menyu.</small>
  <button class="big" id="sClose">YOPISH</button></div></div>
@@ -4897,7 +4899,7 @@ function gunSnd(d){if(!AC)return;const g=.5*Math.max(.15,1-d/90);noise(g,3500,.1
 function click(f){if(AC)tone(f||180,AC.currentTime,.08,'square',.12,mg)}
 function doorSnd(open){if(!AC)return;door9(open);return;const n=AC.currentTime;if(open){tone(320,n,.06,'square',.07,mg);noise(.08,2000,.08)}else{tone(85,n,.18,'square',.2,mg);noise(.3,700,.15)}}
 let hornO=null;
-function hornOn(){snd();const v=P.veh;if(!AC||hornO||!v||v.t==='heli')return;if(v.t==='police'&&v.lbOn){kryak10();return}const n=AC.currentTime;
+function hornOn(){snd();const v=P.veh;if(!AC||hornO||!v||v.t==='heli')return;if(v.t==='police'&&v.lbOn){kryak10();return}{const f=FW(v.yaw);AMB.forEach(a=>{if(a.st==='walk'&&Math.hypot(a.x-v.x-f[0]*5,a.z-v.z-f[1]*5)<7&&R()<.7){a.st='flee';a.t=2+R()*2}})}const n=AC.currentTime;
  if(v.t==='bike'){bikeBell();return}
  const g=AC.createGain(),f=AC.createBiquadFilter(),ws=AC.createWaveShaper(),cu=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;cu[i]=Math.tanh(x*3)}ws.curve=cu;
  f.type=v.t==='truck'?'lowpass':'peaking';f.frequency.value=v.t==='truck'?1300:2400;if(v.t!=='truck'){f.Q.value=1.2;f.gain.value=8}g.gain.value=v.t==='truck'?.18:.1;ws.connect(f);f.connect(g);g.connect(mg);
@@ -5077,20 +5079,20 @@ function heliStep(v,dt,u){v.cd-=dt;v.rpm=Math.min(1,v.rpm+dt*.45);const f=FW(v.y
  if(hit(v.x,v.z,2.4,ny,3.2)&&ny<v.y)v.vy=0;else v.y=ny;
  const sp=v.vx*f[0]+v.vz*f[1];v.v=Math.hypot(v.vx,v.vz);v.pitch+=(cl(sp*.009+(fs-sp)*.006,-.3,.3)-v.pitch)*Math.min(1,dt*3);v.roll+=(cl(-yr*sp*.025,-.45,.45)-v.roll)*Math.min(1,dt*3)}
 // ---------- NPC haydovchilar ----------
-function npcStep(v,dt){const a=v.ai,hl=v.sp.dim[1];let tg=a.cr,why=0;if(a.hold>0){a.hold-=dt;tg=0}a.ign-=dt;const f=FW(v.yaw);
+function npcStep(v,dt){const a=v.ai,hl=v.sp.dim[1];let tg=a.cr,why=0;if(a.hold>0){a.hold-=dt;tg=0}a.ign-=dt;const f=FW(v.yaw);yield11(v,a,dt);
  if(a.ign<=0){const chk=(x,z,r,pl)=>{const dx=x-v.x,dz=z-v.z,d=dx*f[0]+dz*f[1],l=Math.abs(dx*f[1]-dz*f[0]);if(d>0&&d<20+hl&&l<2.1+r){const w=Math.max(0,(d-4.5-r-hl)*1.1);if(w<tg){tg=w;why=pl?2:1}}};
   for(const o of VH){if(o===v||Math.abs(o.x-v.x)>30||Math.abs(o.z-v.z)>30||(o.t==='heli'&&o.y-o.gy>2))continue;chk(o.x,o.z,o.sp.dim[0],o===P.veh)}if(!P.veh&&!P.dead)chk(P.x,P.z,.5,true)}
  if(a.mode==='seg'){const bi=a.i+D4[a.d][0],bj=a.j+D4[a.d][1];if(innerN(bi,bj)){const st=tlState()[a.d%2===0?'ns':'ew'],dd=SPC-8-hl-a.s;if(st!=='g'&&dd>-1.5&&!(st==='y'&&dd<6)){const w=Math.max(0,dd*.7);if(w<tg){tg=w;why=3}}}}
  if(why===1||why===2){if(v.v<.3){a.stuck+=dt;if(a.stuck>5){a.ign=2;a.stuck=0}}}else a.stuck=0;
  if(why===2&&v.v<.5){a.blk+=dt;if(a.blk>2.5){a.blk=-5;npcHorn(v,Math.hypot(v.x-P.x,v.z-P.z))}}else if(a.blk>0)a.blk=0;else a.blk=Math.min(0,a.blk+dt);
  if(a.mode==='pump'){tg=0;v.v=0;a.pt-=dt;if(a.pt<=0){v.fuel=1;a.want=false;a.gn=null;const sl=a.slot,zl=RC[a.st.j]+a.lane,xe=Math.min(sl.x+12,RC[a.st.i]+49);a.cv=cubic([sl.x,sl.z],[sl.x+3,sl.z+(zl-sl.z)*.6],[sl.x+7,zl],[xe,zl]);a.mode='out';a.d=1;a.i=a.st.i;a.j=a.st.j}}
- const dv=tg-v.v;v.br=dv<-.6||(tg<.3&&v.v<1);v.v+=cl(dv,-v.sp.brk*dt,3.2*dt);if(v.v<0)v.v=0;
+ if(a.yl>.15&&a.mode==='seg')tg=Math.min(tg,a.cr*(1-.7*a.yl));const dv=tg-v.v;v.br=dv<-.6||(tg<.3&&v.v<1);v.v+=cl(dv,-v.sp.brk*dt,3.2*dt);if(v.v<0)v.v=0;
  if(v.t==='car')v.fuel-=dt*.0022;if(v.t==='car'&&v.fuel<.18&&!a.want&&STATIONS.length){let b=null,bd=1e9;STATIONS.forEach(s=>{const d=Math.hypot(s.x-v.x,s.z-v.z);if(d<bd){bd=d;b=s}});a.want=true;a.st=b;a.gn=[b.i,b.j];a.gd=1}
  if(a.mode==='seg'){a.s+=v.v*dt;
   if(a.want&&a.st&&a.i===a.st.i&&a.j===a.st.j&&a.d===1&&a.s>=9&&a.s<13){const x0=RC[a.i]+a.s,zl=RC[a.j]+a.lane;let sl=null;for(let k=a.st.slots.length-1;k>=0;k--){const q=a.st.slots[k];if(!q.occ&&q.x-x0>=8&&!VH.some(o=>o!==v&&Math.hypot(o.x-q.x,o.z-q.z)<3.6)){sl=q;break}}
    if(sl){sl.occ=v;a.slot=sl;const Dx=sl.x-x0;a.cv=cubic([x0,zl],[x0+Dx*.45,zl],[sl.x-Dx*.3,zl+(sl.z-zl)*.75],[sl.x,sl.z]);a.mode='in';v.sig=-1}}
   if(a.mode==='seg'){if(a.nd===null&&a.s>SPC-32){const bi=a.i+D4[a.d][0],bj=a.j+D4[a.d][1];a.nd=chooseDir(a,bi,bj);v.sig=a.nd===a.d?0:a.nd===(a.d+3)%4?-1:1}
-   if(a.s>=SPC-10){a.cv=turnCurve(a);a.mode='curve'}else{const p=segPos(a);v.x=p[0];v.z=p[1];v.yaw=p[2]}}}
+   if(a.s>=SPC-10){a.cv=turnCurve(a);a.mode='curve'}else{const l0=a.lane,le=a.yl?l0+(5-l0)*a.yl*Math.max(0,Math.min(1,a.s/12,(SPC-10-a.s)/10)):l0;a.lane=le;const p=segPos(a);a.lane=l0;const dl=le-(a.le==null?le:a.le);a.le=le;a.yo=(a.yo||0)+(Math.atan2(dl,Math.max(.25,v.v*dt))-(a.yo||0))*.15;if(Math.abs(a.yo)<1e-4)a.yo=0;v.x=p[0];v.z=p[1];v.yaw=p[2]-a.yo}}}
  if(a.mode==='curve'||a.mode==='in'||a.mode==='out'){a.cv.t+=v.v*dt/a.cv.len;const t=Math.min(1,a.cv.t),p=bez(a.cv,t);v.x=p[0];v.z=p[1];v.yaw=bezYaw(a.cv,Math.min(.999,t));
   if(a.cv.t>=1){if(a.mode==='curve'){a.i+=D4[a.d][0];a.j+=D4[a.d][1];a.d=a.nd;a.nd=null;a.s=10;a.mode='seg';v.sig=0}else if(a.mode==='in'){a.mode='pump';a.pt=7;v.v=0;v.sig=0}else{a.slot.occ=null;a.slot=null;a.st=null;a.s=v.x-RC[a.i];a.mode='seg';a.nd=null;v.sig=0}}}}
 function parkStep(v,dt){if(v.t==='heli'){v.rpm=Math.max(0,v.rpm-dt*.25);v.vy=-3;v.y=Math.max(v.gy,v.y-3*dt);v.vx*=.9;v.vz*=.9;v.x+=v.vx*dt;v.z+=v.vz*dt;return}
@@ -5273,7 +5275,7 @@ $('bS').onclick=()=>{snd();if(state==='play')openMenu()};
 $('mSet').onclick=()=>$('set').classList.add('s');$('sClose').onclick=()=>$('set').classList.remove('s');
 const bindS=(id,k,f)=>{const e=$(id);if(e.type==='checkbox')e.checked=!!CFG[k];else e.value=CFG[k];e.oninput=e.onchange=()=>{CFG[k]=e.type==='checkbox'?e.checked:e.type==='range'?+e.value:e.value;saveC();f&&f()}};
 bindS('sVol','vol',()=>{if(mg)mg.gain.value=CFG.vol;if(aud)aud.volume=cl(CFG.mus*CFG.vol,0,1)});bindS('sMus','mus',()=>{if(mu)mu.gain.value=CFG.mus*.6;if(aud)aud.volume=cl(CFG.mus*CFG.vol,0,1)});
-bindS('sMusT','music',()=>{snd();startMusic()});bindS('sSens','sens');bindS('sSpd','spd');bindS('sBal','bal');bindS('sMode','mode',ui);bindS('sCam','cam');bindS('sTraf','traf',()=>toast('Keyingi ochilishda qo\'llanadi'));
+bindS('sMusT','music',()=>{snd();startMusic()});bindS('sSens','sens');bindS('sSpd','spd');bindS('sBal','bal');bindS('sMode','mode',ui);bindS('sCam','cam');bindS('sTraf','traf',()=>toast('Keyingi ochilishda qo\'llanadi'));bindS('sFps','fps');
 bindS('sQ','q',()=>{QL=CFG.q==='low'?3:CFG.q==='mid'?1:CFG.q==='high'?0:(MOB?2:0);applyQ()});
 $('sFile').onchange=e=>{const f=e.target.files[0];if(!f)return;fileURL=URL.createObjectURL(f);CFG.music='file';$('sMusT').value='file';saveC();snd();startMusic();toast('Musiqa: '+f.name)};
 app.addEventListener('pointerdown',()=>snd());
@@ -5769,6 +5771,12 @@ function pedBlocked11(a){const s0=a.s;a.s=s0+a.dir*1.15;const p=pedPath(a);a.s=s
 // ---------- keskin tormozda shinadan tutun ----------
 function tireSmoke11(v,dt){if(v.t==='bike'||v.t==='heli'||!v.skF||Math.abs(v.v)<10)return;v.smk11=(v.smk11||0)-dt;if(v.smk11>0)return;v.smk11=.07;const f=FW(v.yaw),l=[f[1],-f[0]],s=v.sp,zr=s.wzR!=null?s.wzR:-(s.wb||2.6)/2,wx=s.wx||.75;
  [-1,1].forEach(k=>puff(v.x+f[0]*zr+l[0]*k*wx,v.gy+.25,v.z+f[1]*zr+l[1]*k*wx,0xd8d8d8,.55,1.1,.5,.32))}
+// ---------- FPS hisoblagich (sozlamalarda yoqiladi) ----------
+let fpsC11=0,fpsT11=0;function fpsTick11(dt){const e=$('fpsC');if(!e)return;const on=CFG.fps==='on';if(e.style.display!==(on?'block':'none'))e.style.display=on?'block':'none';if(!on)return;fpsC11++;fpsT11+=dt;if(fpsT11>=.5){e.textContent=Math.round(fpsC11/fpsT11)+' FPS';fpsC11=0;fpsT11=0}}
+// ---------- sirena chalayotgan politsiyaga yo'l berish: oldidagi mashinalar sekinlab o'ng chetga o'tadi ----------
+function yield11(v,a,dt){const pv=P.veh;let want=0;
+ if(pv&&pv.t==='police'&&pv.sirOn){const pf=FW(pv.yaw),dx=v.x-pv.x,dz=v.z-pv.z,al=dx*pf[0]+dz*pf[1],lt=Math.abs(dx*pf[1]-dz*pf[0]),vf=FW(v.yaw);if(al>2&&al<38&&lt<7&&vf[0]*pf[0]+vf[1]*pf[1]>.6)want=1}
+ a.yl=Math.max(0,Math.min(1,(a.yl||0)+(want?1.1:-.5)*dt))}
 
 // ---------- asosiy sikl ----------
 let mmT=0,relT=0;
@@ -5794,7 +5802,7 @@ function update(dt){const tm=performance.now()/1000;tlUpdate(dt);if(P.inv>0)P.in
 let last=performance.now();
 function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-last)/1000);last=ts;
  if(state==='play')update(dt);else if(state==='title'||state==='garage')idleTick(dt);
- ren.render(scene,cam);
+ ren.render(scene,cam);fpsTick11(dt);
  if(CFG.q==='auto'&&state==='play'){fpsN++;fpsT+=dt;if(fpsT>=1.5){const fps=fpsN/fpsT;fpsN=0;fpsT=0;let nd=DRS;if(fps<46)nd=Math.max(.6,DRS-(fps<32?.15:.08));else if(fps>58)nd=Math.min(1,DRS+.05);if(nd!==DRS){DRS=nd;ren.setPixelRatio(PRB*DRS);ren.setSize(GW,GH)}if(fps<30&&DRS<=.6&&QL<3){QL++;DRS=.85;applyQ()}}}}
 // ---------- boshlash ----------
 setTL(tlState());{const hr=new Date().getHours();if(hr>=19||hr<6)setNight(1,1)}ui();gUI();
