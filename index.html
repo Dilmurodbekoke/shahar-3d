@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<title>SHAHAR 3D</title><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><script>(function(){var V="12.4";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0){location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}})()</script>
+<title>SHAHAR 3D</title><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><script>(function(){var V="13";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0){location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}})()</script>
 <meta name="claude:search" content="Mobil va kompyuter uchun 3D ochiq dunyo shahar o'yini. Katta shahar, svetoforlar, burilib yuradigan transport, zapravkalar va yoqilg'i, politsiya quvishi, vertolyot, mashina, yuk mashinasi va velosiped, taksi, yuk va kuryer ishlari.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="screen-orientation" content="landscape"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -4277,7 +4277,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <button class="big" id="mFree">DAVOM ETISH</button>
  <div class="grid"><button class="big g" id="jTaxi">🚕 TAKSI</button><button class="big g" id="jCargo">🚚 YUK</button><button class="big g" id="jCour">🚲 KURYER</button><button class="big g" id="mMis">🎯 MISSIYALAR</button><button class="big g" id="mGar">🚗 GARAJ</button><button class="big g" id="mDay">🎁 KUNLIK</button><button class="big g" id="mSet">⚙ SOZLAMA</button><button class="big g" id="mHome">🏠 BOSH MENYU</button></div>
  <button class="big g" id="mEnd" style="display:none">ISHNI TUGATISH</button><button class="big g" id="mRst" style="background:#3f1d1d">↻ QAYTA BOSHLASH</button></div></div>
-<div class="ps" id="set"><div class="card"><h1>SOZLAMALAR <small style="font-size:11px;color:#9ca3af">v12.4</small></h1>
+<div class="ps" id="set"><div class="card"><h1>SOZLAMALAR <small style="font-size:11px;color:#9ca3af">v13</small></h1>
  <div class="row">Grafika sifati<select id="sQ"><option value="auto">Avto</option><option value="low">Past (tez)</option><option value="mid">O'rta</option><option value="high">Yuqori</option></select></div>
  <div class="row">Umumiy ovoz<input type="range" id="sVol" min="0" max="1" step=".05"></div>
  <div class="row">Musiqa ovozi<input type="range" id="sMus" min="0" max="1" step=".05"></div>
@@ -4293,7 +4293,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <small>Rul burilish kuchi: kichik son — sekinroq buriladi. Javob tezligi: katta son — rul tezroq aylanadi. Muvozanat: manfiy — chapga kuchliroq, musbat — o'ngga. Telefon qotsa grafikani "Past" qiling.<br>Kompyuter: W/S yoki ↑/↓ — gaz/tormoz (orqaga avtomatik), A/D — rul, E — minish/tushish, H — signal, L — fara, F — yoqilg'i, Space/Shift — vertolyotda yuqori/past, Shift — yugurish, Q — musht, X — otish, Space — qo'l tormozi (mashinada), M — xarita, Esc — menyu.</small>
  <button class="big" id="sClose">YOPISH</button></div></div>
 <div class="ps" id="res"><div class="card" id="resc" style="text-align:center"></div></div>
-<div class="ps" id="title"><div class="tbox"><div class="logo">SHAHAR <span>3D</span></div><div class="tsub">Ochiq dunyo • 11 xil mashina • 18 missiya • Garaj • v12.4</div><div class="tinfo"><span id="tlv">Daraja 1</span><span id="tcash">$0</span><span id="tcoin">🪙 0/40</span></div>
+<div class="ps" id="title"><div class="tbox"><div class="logo">SHAHAR <span>3D</span></div><div class="tsub">Ochiq dunyo • 11 xil mashina • 18 missiya • Garaj • v13</div><div class="tinfo"><span id="tlv">Daraja 1</span><span id="tcash">$0</span><span id="tcoin">🪙 0/40</span></div>
  <button class="big" id="tPlay" style="font-size:16px;padding:13px">▶ O'YNASH</button><div class="grid2"><button class="big g" id="tMis">🎯 MISSIYALAR</button><button class="big g" id="tGar">🚗 GARAJ</button><button class="big g" id="tDay">🎁 KUNLIK</button><button class="big g" id="tSet">⚙ SOZLAMA</button></div></div></div>
 <div class="ps" id="mlist"><div class="card wide"><h1>MISSIYALAR <small id="mlinfo" style="display:inline;font-size:11px"></small></h1><div class="mgrid" id="mlg"></div><button class="big g" id="mlClose">YOPISH</button></div></div>
 <div class="ps" id="brief"><div class="card" id="briefc"></div></div>
@@ -4546,13 +4546,13 @@ function heliModel(col){const g=new THREE.Group(),bm=new THREE.MeshPhysicalMater
  const boom=new THREE.Mesh(new THREE.CylinderGeometry(.16,.4,5.4,14),bm);boom.rotation.x=PI/2-.06;boom.position.set(0,2.0,-4.1);boom.castShadow=true;g.add(boom);
  bx(g,.12,1.5,1.0,bm,0,2.75,-6.6).rotation.x=-.35;bx(g,1.9,.07,.55,bm,0,2.05,-6.0);bx(g,1.2,.55,1.8,bm,0,2.95,-.5);const mast=new THREE.Mesh(new THREE.CylinderGeometry(.11,.13,.55,10),M.dark);mast.position.set(0,3.4,.1);g.add(mast);
  const rot=new THREE.Group();rot.position.set(0,3.7,.1);g.add(rot);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.18,12),M.dark);rot.add(hub);
- for(let k=0;k<4;k++){const bl=new THREE.Mesh(new THREE.BoxGeometry(.32,.05,5.4),M.blk);bl.position.z=2.75;const a=new THREE.Group();a.rotation.y=k*PI/2;a.add(bl);bl.castShadow=true;rot.add(a)}
+ const blM=M.blk.clone();blM.transparent=true;for(let k=0;k<4;k++){const bl=new THREE.Mesh(new THREE.BoxGeometry(.32,.05,5.4),blM);bl.position.z=2.75;const a=new THREE.Group();a.rotation.y=k*PI/2;a.add(bl);bl.castShadow=true;rot.add(a)}
  const disc=new THREE.Mesh(new THREE.CircleGeometry(5.6,40),new THREE.MeshBasicMaterial({color:0x111111,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));disc.rotation.x=-PI/2;disc.position.set(0,3.72,.1);g.add(disc);
  const tr=new THREE.Group();tr.position.set(.22,2.85,-6.7);g.add(tr);for(let k=0;k<2;k++){const b=new THREE.Mesh(new THREE.BoxGeometry(.04,1.3,.14),M.blk);b.rotation.x=k*PI/2;tr.add(b)}
  [-1,1].forEach(s=>{const sk=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,3.8,8),M.chr);sk.rotation.x=PI/2;sk.position.set(s*1.05,.08,.3);g.add(sk);[-.7,1.2].forEach(z=>{const st=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.95,6),M.chr);st.position.set(s*.85,.5,z);st.rotation.z=s*.35;g.add(st)})});
  const bcn=ad(0xff2020),bq=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.2),bcn);bq.position.set(0,3.35,-6.9);bq.rotation.y=PI;g.add(bq);const bq2=bq.clone();bq2.rotation.y=0;g.add(bq2);
  const dp=new THREE.Group();dp.position.set(1.48,0,1.3);bx(dp,.06,1.3,1.4,bm,0,1.8,-.7);g.add(dp);
- g.userData={wm:[],sp:[],rot,tr,disc,bcn,door:{p:dp,ax:new THREE.Vector3(0,1,0),q0:new THREE.Quaternion()},tl:()=>{},hl:()=>{},gb:ad(0),gw:ad(0),gh:ad(0)};return g}
+ g.userData={wm:[],sp:[],rot,tr,disc,bcn,blM,door:{p:dp,ax:new THREE.Vector3(0,1,0),q0:new THREE.Quaternion()},tl:()=>{},hl:()=>{},gb:ad(0),gw:ad(0),gh:ad(0)};return g}
 function glbCar(col,pol){const root=new THREE.Group(),inner=FER.clone(true);inner.rotation.y=PI;root.add(inner);root.updateMatrixWorld(true);
  const bm=new THREE.MeshPhysicalMaterial({color:LC(col),metalness:.62,roughness:.28,clearcoat:1,clearcoatRoughness:.04}),bmD=bm.clone();bmD.side=THREE.DoubleSide;let tlm=null,lm=null;
  inner.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;if(o.name==='body'){o.material=bm;return}if(o.name==='door_body'){o.material=bmD;return}o.material=o.material.clone();const n=o.material.name;
@@ -4906,12 +4906,13 @@ function click(f){if(AC)tone(f||180,AC.currentTime,.08,'square',.12,mg)}
 function doorSnd(open){if(!AC)return;door9(open);return;const n=AC.currentTime;if(open){tone(320,n,.06,'square',.07,mg);noise(.08,2000,.08)}else{tone(85,n,.18,'square',.2,mg);noise(.3,700,.15)}}
 let hornO=null;
 function hornOn(){snd();const v=P.veh;if(!AC||hornO||!v||v.t==='heli')return;if(v.t==='police'&&v.lbOn){kryak10();return}{const f=FW(v.yaw);AMB.forEach(a=>{if(a.st==='walk'&&Math.hypot(a.x-v.x-f[0]*5,a.z-v.z-f[1]*5)<7&&R()<.7){a.st='flee';a.t=2+R()*2}})}const n=AC.currentTime;
- if(v.t==='bike'){bikeBell();return}
+ if(v.t==='bike'){bell13();return}
+ hornO=horn13(v,1);return;
  const g=AC.createGain(),f=AC.createBiquadFilter(),ws=AC.createWaveShaper(),cu=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;cu[i]=Math.tanh(x*3)}ws.curve=cu;
  f.type=v.t==='truck'?'lowpass':'peaking';f.frequency.value=v.t==='truck'?1300:2400;if(v.t!=='truck'){f.Q.value=1.2;f.gain.value=8}g.gain.value=v.t==='truck'?.18:.1;ws.connect(f);f.connect(g);g.connect(mg);
  hornO=(v.t==='truck'?[147,185,220]:v.hn||[415,523]).map(fr=>{const o=AC.createOscillator();o.type=v.t==='truck'?'sawtooth':'square';o.frequency.value=fr;o.connect(ws);o.start();return o})}
-function hornOff(){if(hornO){hornO.forEach(o=>{try{o.stop()}catch(e){}});hornO=null}}
-function npcHorn(v,d){if(!AC||d>70)return;const n=AC.currentTime,g=.09*(1-d/70);(v.t==='truck'?[150,188]:v.hn).forEach(f=>tone(f,n,.4,'square',g,mg))}
+function hornOff(){if(hornO){if(hornO.stop13)hornO.stop13();else hornO.forEach(o=>{try{o.stop()}catch(e){}});hornO=null}}
+function npcHorn(v,d){if(!AC||d>70)return;horn13(v,.9*(1-d/70),.32+R()*.25);return;const n=AC.currentTime,g=.09*(1-d/70);(v.t==='truck'?[150,188]:v.hn).forEach(f=>tone(f,n,.4,'square',g,mg))}
 function siren(on,d,t,own){if(!AC)return;if(!sirO){sirO=AC.createOscillator();sirO.type='triangle';sirO2=AC.createOscillator();sirO2.type='square';sirG=AC.createGain();sirG.gain.value=0;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1100;f.Q.value=.8;const g2=AC.createGain();g2.gain.value=.25;sirO.connect(f);sirO2.connect(g2);g2.connect(f);f.connect(sirG);sirG.connect(mg);sirO.start();sirO2.start()}
  sirG.gain.value=on?(own?.12:.11*Math.max(0,1-d/170)):0;const ph=(t*.45)%1,wl=ph<.55?ph/.55:1-(ph-.55)/.45,yelp=!own&&(t%8)>5,fq=yelp?700+700*Math.abs(((t*3.2)%2)-1):680+780*wl*wl*(3-2*wl);sirO.frequency.value=fq;sirO2.frequency.value=fq*.5}
 // ---------- transport turlari ----------
@@ -5131,7 +5132,7 @@ function wantedStep(dt){const tgt=P.veh||P;const want=Math.min(W.stars,4);let ne
  if(W.stars>0){if(POL.length<want&&R()<dt*.6)spawnPolice();if(near>80){W.esc+=dt;if(W.esc>12){W.stars--;W.esc=0;toast(W.stars?'Yulduz kamaydi':'Qochib qutuldingiz!')}}else W.esc=0}
  for(let i=POL.length-1;i>=0;i--){const p=POL[i];if(p===P.veh)continue;if(W.stars===0&&Math.hypot(p.x-tgt.x,p.z-tgt.z)>170){rmV(p);POL.splice(i,1)}}
  $('stars').textContent=W.stars?'★'.repeat(W.stars)+'☆'.repeat(5-W.stars):'';$('stars').classList.toggle('fl',W.stars>0&&W.esc>0);
- const anyChase=W.stars>0&&POL.some(p=>p!==P.veh);sirenTick11(anyChase,dt)}
+ const anyChase=W.stars>0&&POL.some(p=>p!==P.veh);sirenTick11(anyChase,dt);if(!P.veh||P.veh.t!=='heli')heliSnd13(0)}
 // ---------- sog'liq va o'lim ----------
 function hurt(n,why){if(P.dead||P.inv>0)return;P.hp=Math.max(0,P.hp-n);shake=Math.max(shake,.25);if(P.hp<=0)die(why)}
 function die(why){if(MS){missionDeath(why);return}P.dead=true;state='dead';hornOff();engMute();$('dm').textContent=why||'';$('dead').classList.add('s');K.g=K.b=K.l=K.r=K.up=K.dn=0}
@@ -5146,7 +5147,7 @@ const qd=new THREE.Quaternion();
 function visual(v,dt,tm){const cdx=v.x-cam.position.x,cdz=v.z-cam.position.z,cd2=cdx*cdx+cdz*cdz;if(v.lo){const HD=[85,70,44,34][QL],hi=cd2<HD*HD||v===P.veh;if(v.hi.visible!==hi){v.hi.visible=hi;v.lo.visible=!hi}v.cur=hi?v.hi:v.lo}
  if(v.t==='bike'){const bv=cd2<75*75||v===P.veh;if(v.hi.visible!==bv)v.hi.visible=bv;if(!bv)return}
  const m=v.m,u=v.cur.userData,bd=u.body;if(v.t==='heli')v.gy+=(groundY(v.x,v.z)-v.gy)*Math.min(1,dt*10);else susp11(v,dt,u,bd,cd2>140*140&&v!==P.veh);
- if(v.t==='heli'){m.position.set(v.x,v.y,v.z);m.rotation.set(v.pitch,v.yaw,v.roll,'YXZ');u.rot.rotation.y+=v.rpm*dt*26;u.tr.rotation.x+=v.rpm*dt*40;u.disc.material.opacity=v.rpm*.22;u.bcn.opacity=(tm%1.2)<.15?1:0}
+ if(v.t==='heli'){m.position.set(v.x,v.y,v.z);m.rotation.set(v.pitch,v.yaw,v.roll,'YXZ');u.rot.rotation.y+=v.rpm*dt*44;u.tr.rotation.x+=v.rpm*dt*90;u.disc.material.opacity=v.rpm*.34;if(u.blM){u.blM.opacity=1-.72*v.rpm}u.bcn.opacity=(tm%1.2)<.15?1:0}
  else{m.position.set(v.x,v.gy,v.z);if(bd){m.rotation.set(0,v.yaw,0);bd.position.y=.45+cl(v.sy*1.2,-.05,.06);bd.rotation.set(v.tp11+cl(v.pitch*1.15,-.05,.05),0,v.tr11+cl(v.roll*1.3,-.09,.09))}else m.rotation.set((v.tp11||0)+cl(v.pitch,-.05,.05),v.yaw,(v.tr11||0)+v.roll,'YXZ')}
  if(u.door){v.dr+=((v.dt||0)-v.dr)*Math.min(1,dt*(v.dt?6:9));if(v.dr>.002||v.drw){qd.setFromAxisAngle(u.door.ax,-v.dr*1.05);u.door.p.quaternion.copy(u.door.q0).multiply(qd);v.drw=v.dr>.002}}
  if(cd2<150*150){u.wm.forEach(w=>w.rotation.x+=v.v*dt/v.sp.wr);const sa=-cl(v.sa,-.6,.6)*1.5;u.sp.forEach(p=>p.rotation.y=sa);if(u.cr){v.crk+=v.v*dt/.34*.4;u.cr.rotation.x=v.crk}}
@@ -5790,6 +5791,55 @@ function treeCam11(p,minY){if(!TREEG11)return;const cx=Math.floor(p.x/12),cz=Mat
 function closeX12(){['set','mlist','gar','daily','menu'].forEach(id=>{const p=$(id);if(!p||p.querySelector('.cx'))return;const b=document.createElement('button');b.className='cx';b.setAttribute('aria-label','Yopish');b.textContent='✕';
  b.addEventListener('click',ev=>{ev.stopPropagation();snd();const bs=[...p.querySelectorAll('.card button')];const f=t=>bs.find(x=>x.textContent.trim().toUpperCase().indexOf(t)===0);const c=f('YOPISH')||f('ORQAGA')||f('DAVOM');if(c)c.click();else p.classList.remove('s')});p.appendChild(b)})}
 
+// ---------- v13: haqiqiyroq klaksonlar, velosiped qo'ng'irog'i, vertolyot ovozi ----------
+// har bir mashina turi o'z klaksoniga ega (ikki diskli klakson, eski sovet klaksoni, yuk mashinasi havo klaksoni)
+const HORN13={
+ jiguli:{f:[318,402],w:'sawtooth',fc:1700,q:.9,g:.11,bz:1.6},
+ nexia:{f:[410,502],w:'sawtooth',fc:2300,q:1.1,g:.09,bz:1.2},
+ cobalt:{f:[420,512],w:'sawtooth',fc:2400,q:1.1,g:.09,bz:1.1},
+ lacetti:{f:[400,494],w:'sawtooth',fc:2200,q:1.1,g:.09,bz:1.1},
+ damas:{f:[528],w:'square',fc:2600,q:1.6,g:.08,bz:1.4},
+ onix:{f:[432,520],w:'sawtooth',fc:2500,q:1.2,g:.09,bz:1},
+ malibu:{f:[392,494],w:'sawtooth',fc:1900,q:.8,g:.085,bz:.8},
+ tracker:{f:[380,470],w:'sawtooth',fc:2100,q:1,g:.095,bz:1},
+ taxi:{f:[440,530],w:'sawtooth',fc:2400,q:1.2,g:.09,bz:1.2},
+ super:{f:[370,466],w:'sawtooth',fc:2800,q:1.3,g:.1,bz:1.3},
+ police:{f:[466,587],w:'sawtooth',fc:2400,q:1.2,g:.095,bz:1.2},
+ truck:{f:[139,175,208],w:'sawtooth',fc:1100,q:.7,g:.12,bz:1.8,air:1}};
+let HCURVE13=null;
+function hornCurve13(){if(HCURVE13)return HCURVE13;const c=new Float32Array(512);for(let i=0;i<512;i++){const x=i/256-1;c[i]=Math.tanh(x*2.2+.25)-Math.tanh(.25)}return HCURVE13=c}
+function hornProf13(v){if(v.t==='truck')return HORN13.truck;if(v.t==='police')return HORN13.police;return HORN13[v.kind]||(v.hn?{f:v.hn,w:'sawtooth',fc:2300,q:1.1,g:.09,bz:1.1}:HORN13.nexia)}
+// vol: 1 = o'yinchi mashinasi; dur: berilsa o'zi o'chadi
+function horn13(v,vol,dur){if(!AC)return null;const p=hornProf13(v),n=AC.currentTime,out=AC.createGain(),ws=AC.createWaveShaper(),hp=AC.createBiquadFilter(),bp=AC.createBiquadFilter(),lp=AC.createBiquadFilter();
+ ws.curve=hornCurve13();hp.type='highpass';hp.frequency.value=p.air?90:240;bp.type='peaking';bp.frequency.value=p.fc;bp.Q.value=p.q;bp.gain.value=9;lp.type='lowpass';lp.frequency.value=p.air?3200:5200;
+ const pre=AC.createGain();pre.gain.value=p.bz;pre.connect(ws);ws.connect(hp);hp.connect(bp);bp.connect(lp);lp.connect(out);out.connect(mg);
+ const G=p.g*(vol==null?1:vol);out.gain.setValueAtTime(0,n);out.gain.linearRampToValueAtTime(G,n+(p.air?.05:.012));
+ const os=p.f.map((f,i)=>{const o=AC.createOscillator(),og=AC.createGain();o.type=p.w;o.frequency.setValueAtTime(f*(p.air?.9:.94),n);o.frequency.exponentialRampToValueAtTime(f,n+(p.air?.12:.03));o.detune.value=(i%2?4:-3);og.gain.value=1/p.f.length;o.connect(og);og.connect(pre);o.start(n);return o});
+ // membrananing titrashi (kichik tebranish)
+ const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=p.air?6:34;lg.gain.value=p.air?1.5:2.2;lfo.connect(lg);os.forEach(o=>lg.connect(o.frequency));lfo.start(n);
+ const h={stop13(){const t=AC.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(0,t+(p.air?.12:.05));os.concat([lfo]).forEach(o=>{try{o.stop(t+.2)}catch(e){}})}};
+ if(dur)setTimeout(()=>h.stop13(),dur*1000);return h}
+// haqiqiy velosiped qo'ng'irog'i: metall gumbazga ikki marta urilish (dzin-dzin)
+function bell13(){if(!AC)return;const n=AC.currentTime,out=AC.createGain(),hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;out.gain.value=.55;out.connect(hp);hp.connect(mg);
+ const f0=2680,P13=[[1,1,1.5],[2.32,.55,1.0],[4.25,.32,.55],[6.63,.16,.32],[9.4,.07,.18]];
+ const strike=(t,a)=>{P13.forEach(([r,amp,dec])=>{[-2.5,2.5].forEach(dt=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f0*r+dt*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*amp*.07,t+.0015);g.gain.exponentialRampToValueAtTime(.0004,t+dec);o.connect(g);g.connect(out);o.start(t);o.stop(t+dec+.05)})});
+  if(noiseB){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseB;f.type='bandpass';f.frequency.value=5200;f.Q.value=1.2;g.gain.setValueAtTime(a*.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.025);s.connect(f);f.connect(g);g.connect(out);s.start(t);s.stop(t+.05)}};
+ strike(n,1);strike(n+.32,.85)}
+// vertolyot: parrak zarbalari (vop-vop), turbina chiyillashi, dum parragi g'uvillashi
+let HELI13=null;
+function heliInit13(){const a=AC,mgain=a.createGain();mgain.gain.value=0;mgain.connect(mg);
+ const lfo=a.createOscillator();lfo.type='sawtooth';lfo.frequency.value=20;const sh=a.createWaveShaper(),c=new Float32Array(256);for(let i=0;i<256;i++){const ph=1-i/255;c[i]=Math.pow(ph,5)}sh.curve=c;lfo.connect(sh);
+ const nz=a.createBufferSource();nz.buffer=noiseB;nz.loop=true;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=520;bp.Q.value=.9;const am=a.createGain();am.gain.value=.08;sh.connect(am.gain);nz.connect(bp);bp.connect(am);am.connect(mgain);
+ const th=a.createOscillator();th.type='sine';th.frequency.value=64;const am2=a.createGain();am2.gain.value=0;sh.connect(am2.gain);th.connect(am2);const tg=a.createGain();tg.gain.value=.9;am2.connect(tg);tg.connect(mgain);
+ const nz2=a.createBufferSource();nz2.buffer=noiseB;nz2.loop=true;const lp2=a.createBiquadFilter();lp2.type='lowpass';lp2.frequency.value=260;const wg=a.createGain();wg.gain.value=.35;nz2.connect(lp2);lp2.connect(wg);wg.connect(mgain);
+ const tu=a.createOscillator();tu.type='sine';tu.frequency.value=3400;const tu2=a.createOscillator();tu2.type='sine';tu2.frequency.value=5150;const tug=a.createGain();tug.gain.value=0;tu.connect(tug);tu2.connect(tug);tug.connect(mgain);
+ const tr=a.createOscillator();tr.type='sawtooth';tr.frequency.value=90;const trf=a.createBiquadFilter();trf.type='lowpass';trf.frequency.value=420;const trg=a.createGain();trg.gain.value=.05;tr.connect(trf);trf.connect(trg);trg.connect(mgain);
+ [lfo,nz,th,nz2,tu,tu2,tr].forEach(o=>o.start());HELI13={mgain,lfo,bp,tu,tu2,tug,tr,on:0}}
+function heliSnd13(rpm,inside){if(!AC||!noiseB)return;if(rpm<=.01&&!HELI13)return;if(!HELI13)heliInit13();const h=HELI13,n=AC.currentTime;
+ const r=Math.max(0,rpm);h.mgain.gain.setTargetAtTime(r>.01?(.1+.32*r)*(inside?.75:1):0,n,.15);
+ h.lfo.frequency.setTargetAtTime(4+19*r,n,.2);h.bp.frequency.setTargetAtTime(380+260*r,n,.2);
+ h.tu.frequency.setTargetAtTime(1800+1900*r,n,.3);h.tu2.frequency.setTargetAtTime(2700+2600*r,n,.3);h.tug.gain.setTargetAtTime(.022*r,n,.3);h.tr.frequency.setTargetAtTime(30+70*r,n,.2)}
+
 // ---------- asosiy sikl ----------
 let mmT=0,relT=0;
 function update(dt){const tm=performance.now()/1000;tlUpdate(dt);if(P.inv>0)P.inv-=dt;kbT-=dt;
@@ -5797,7 +5847,7 @@ function update(dt){const tm=performance.now()/1000;tlUpdate(dt);if(P.inv>0)P.in
  const v=P.veh;
  if(v){const kL=KB.a||KB.arrowleft,kR=KB.d||KB.arrowright,kU=KB.w||KB.arrowup,kD=KB.s||KB.arrowdown;
   if(v.t==='heli'){heliStep(v,dt,{jx:jx||(kR?1:0)-(kL?1:0),jy:jy||(kD?1:0)-(kU?1:0),up:K.up||KB[' '],dn:K.dn||KB.shift});setT('alt',Math.round(v.y-v.gy)+' m');
-   if(eg){eg.gain.value=.13*v.rpm;eo.frequency.value=8+v.rpm*14;eo2.frequency.value=4+v.rpm*7;ef.frequency.value=260;if(eo3)eo3.frequency.value=16+v.rpm*28;if(intG){intG.gain.value=0;skG.gain.value=0;rdG.gain.value=v.rpm*.05}}setT('sv',''+Math.round(v.v*3.6));setT('su','km/h • '+Math.round(v.y-v.gy)+' m')}
+   heliSnd13(v.rpm,camMode===2);if(eg){eg.gain.value=0;eo.frequency.value=8+v.rpm*14;eo2.frequency.value=4+v.rpm*7;ef.frequency.value=260;if(eo3)eo3.frequency.value=16+v.rpm*28;if(intG){intG.gain.value=0;skG.gain.value=0;rdG.gain.value=0}}setT('sv',''+Math.round(v.v*3.6));setT('su','km/h • '+Math.round(v.y-v.gy)+' m')}
   else{let t=CFG.mode==='pad'?padV:(K.r?1:0)-(K.l?1:0);if(kL||kR)t=(kR?1:0)-(kL?1:0);if(t<0)t*=1+CFG.bal;else if(t>0)t*=1-CFG.bal;P.sv+=(t-P.sv)*Math.min(1,dt*(t?CFG.spd:CFG.spd*1.5));
    let g=K.g,b=K.b;if(v.t!=='bike'&&(kU||kD)){if(kU){if(GR!=='D'&&v.v>-1)setG('D',1);g=1}if(kD){if(GR==='D'&&v.v>.6)b=1;else{if(GR!=='R'&&v.v<1)setG('R',1);g=1}}}
    if(MS&&MS.frz){g=0;b=1}driveStep(v,dt,{g,b,st:P.sv,gr:v.t==='bike'?'D':GR,hb:K.hb||KB[' ']});if(v.t==='bike'){humAnim(PH,dt,0);humPose(PH,{bike:v.crk})}redCheck(v);
