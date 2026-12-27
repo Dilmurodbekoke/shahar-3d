@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<title>SHAHAR 3D</title><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><script>(function(){var V="12.3";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0){location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}})()</script>
+<title>SHAHAR 3D</title><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><script>(function(){var V="12.4";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0){location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}})()</script>
 <meta name="claude:search" content="Mobil va kompyuter uchun 3D ochiq dunyo shahar o'yini. Katta shahar, svetoforlar, burilib yuradigan transport, zapravkalar va yoqilg'i, politsiya quvishi, vertolyot, mashina, yuk mashinasi va velosiped, taksi, yuk va kuryer ishlari.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="screen-orientation" content="landscape"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -4277,8 +4277,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <button class="big" id="mFree">DAVOM ETISH</button>
  <div class="grid"><button class="big g" id="jTaxi">🚕 TAKSI</button><button class="big g" id="jCargo">🚚 YUK</button><button class="big g" id="jCour">🚲 KURYER</button><button class="big g" id="mMis">🎯 MISSIYALAR</button><button class="big g" id="mGar">🚗 GARAJ</button><button class="big g" id="mDay">🎁 KUNLIK</button><button class="big g" id="mSet">⚙ SOZLAMA</button><button class="big g" id="mHome">🏠 BOSH MENYU</button></div>
  <button class="big g" id="mEnd" style="display:none">ISHNI TUGATISH</button><button class="big g" id="mRst" style="background:#3f1d1d">↻ QAYTA BOSHLASH</button></div></div>
-<div class="ps" id="set"><div class="card"><h1>SOZLAMALAR <small style="font-size:11px;color:#9ca3af">v12.3</small></h1>
- <div class="row">Politsiya sirenasi ovozi<select id="sSir"><option value="ru">O'zbek / Rossiya</option><option value="us">Amerika</option><option value="eu">Yevropa (ikki ohang)</option></select></div>
+<div class="ps" id="set"><div class="card"><h1>SOZLAMALAR <small style="font-size:11px;color:#9ca3af">v12.4</small></h1>
  <div class="row">Grafika sifati<select id="sQ"><option value="auto">Avto</option><option value="low">Past (tez)</option><option value="mid">O'rta</option><option value="high">Yuqori</option></select></div>
  <div class="row">Umumiy ovoz<input type="range" id="sVol" min="0" max="1" step=".05"></div>
  <div class="row">Musiqa ovozi<input type="range" id="sMus" min="0" max="1" step=".05"></div>
@@ -4294,7 +4293,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <small>Rul burilish kuchi: kichik son — sekinroq buriladi. Javob tezligi: katta son — rul tezroq aylanadi. Muvozanat: manfiy — chapga kuchliroq, musbat — o'ngga. Telefon qotsa grafikani "Past" qiling.<br>Kompyuter: W/S yoki ↑/↓ — gaz/tormoz (orqaga avtomatik), A/D — rul, E — minish/tushish, H — signal, L — fara, F — yoqilg'i, Space/Shift — vertolyotda yuqori/past, Shift — yugurish, Q — musht, X — otish, Space — qo'l tormozi (mashinada), M — xarita, Esc — menyu.</small>
  <button class="big" id="sClose">YOPISH</button></div></div>
 <div class="ps" id="res"><div class="card" id="resc" style="text-align:center"></div></div>
-<div class="ps" id="title"><div class="tbox"><div class="logo">SHAHAR <span>3D</span></div><div class="tsub">Ochiq dunyo • 11 xil mashina • 18 missiya • Garaj • v12.3</div><div class="tinfo"><span id="tlv">Daraja 1</span><span id="tcash">$0</span><span id="tcoin">🪙 0/40</span></div>
+<div class="ps" id="title"><div class="tbox"><div class="logo">SHAHAR <span>3D</span></div><div class="tsub">Ochiq dunyo • 11 xil mashina • 18 missiya • Garaj • v12.4</div><div class="tinfo"><span id="tlv">Daraja 1</span><span id="tcash">$0</span><span id="tcoin">🪙 0/40</span></div>
  <button class="big" id="tPlay" style="font-size:16px;padding:13px">▶ O'YNASH</button><div class="grid2"><button class="big g" id="tMis">🎯 MISSIYALAR</button><button class="big g" id="tGar">🚗 GARAJ</button><button class="big g" id="tDay">🎁 KUNLIK</button><button class="big g" id="tSet">⚙ SOZLAMA</button></div></div></div>
 <div class="ps" id="mlist"><div class="card wide"><h1>MISSIYALAR <small id="mlinfo" style="display:inline;font-size:11px"></small></h1><div class="mgrid" id="mlg"></div><button class="big g" id="mlClose">YOPISH</button></div></div>
 <div class="ps" id="brief"><div class="card" id="briefc"></div></div>
@@ -4310,7 +4309,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
 function boot(FER,HG){
 const $=id=>document.getElementById(id),R=Math.random,S=Math.sin,C=Math.cos,PI=Math.PI,cl=(a,b,c)=>Math.max(b,Math.min(c,a)),FW=h=>[S(h),C(h)],lerp=(a,b,t)=>a+(b-a)*t;
 let seed=20261220;const RS=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-let CFG={vol:.8,mus:.5,sens:1,cam:1,mode:'btn',music:'int',shadow:1,spd:5,bal:0,q:'auto',traf:40,sirT:'ru',fps:'off'};
+let CFG={vol:.8,mus:.5,sens:1,cam:1,mode:'btn',music:'int',shadow:1,spd:5,bal:0,q:'auto',traf:40,sirT:'eu',fps:'off'};
 try{Object.assign(CFG,JSON.parse(localStorage.getItem('shahar3d_cfg')))}catch(e){}
 const saveC=()=>{try{localStorage.setItem('shahar3d_cfg',JSON.stringify(CFG))}catch(e){}};
 // ---------- sahna ----------
@@ -5282,7 +5281,7 @@ $('bS').onclick=()=>{snd();if(state==='play')openMenu()};
 $('mSet').onclick=()=>$('set').classList.add('s');$('sClose').onclick=()=>$('set').classList.remove('s');
 const bindS=(id,k,f)=>{const e=$(id);if(e.type==='checkbox')e.checked=!!CFG[k];else e.value=CFG[k];e.oninput=e.onchange=()=>{CFG[k]=e.type==='checkbox'?e.checked:e.type==='range'?+e.value:e.value;saveC();f&&f()}};
 bindS('sVol','vol',()=>{if(mg)mg.gain.value=CFG.vol;if(aud)aud.volume=cl(CFG.mus*CFG.vol,0,1)});bindS('sMus','mus',()=>{if(mu)mu.gain.value=CFG.mus*.6;if(aud)aud.volume=cl(CFG.mus*CFG.vol,0,1)});
-bindS('sMusT','music',()=>{snd();startMusic()});bindS('sSens','sens');bindS('sSpd','spd');bindS('sBal','bal');bindS('sMode','mode',ui);bindS('sCam','cam');bindS('sTraf','traf',()=>toast('Keyingi ochilishda qo\'llanadi'));bindS('sFps','fps');bindS('sSir','sirT');
+bindS('sMusT','music',()=>{snd();startMusic()});bindS('sSens','sens');bindS('sSpd','spd');bindS('sBal','bal');bindS('sMode','mode',ui);bindS('sCam','cam');bindS('sTraf','traf',()=>toast('Keyingi ochilishda qo\'llanadi'));bindS('sFps','fps');
 bindS('sQ','q',()=>{QL=CFG.q==='low'?3:CFG.q==='mid'?1:CFG.q==='high'?0:(MOB?2:0);applyQ()});
 $('sFile').onchange=e=>{const f=e.target.files[0];if(!f)return;fileURL=URL.createObjectURL(f);CFG.music='file';$('sMusT').value='file';saveC();snd();startMusic();toast('Musiqa: '+f.name)};
 app.addEventListener('pointerdown',()=>snd());
@@ -5660,7 +5659,7 @@ SV.hbk='<circle cx="12" cy="12" r="6.2"/><path d="M12 8.6v4.2M12 15.3v.3"/><path
 SV.up='<path d="M12 4l7 8h-4v8H9v-8H5z"/>';SV.dn='<path d="M12 20l7-8h-4V4H9v8H5z"/>';
 $('gas').innerHTML=svg('gasP');$('brk').innerHTML=svg('brkP');$('hb').innerHTML=svg('hbk');$('hup').innerHTML=svg('up');$('hdn').innerHTML=svg('dn');$('bSir').innerHTML=svg('siren');$('bPl').innerHTML=svg('pl');
 function polBtns(){const v=P.veh;$('bSir').classList.toggle('on',!!(v&&v.sirOn));$('bPl').classList.toggle('on',!!(v&&v.lbOn))}
-$('bSir').addEventListener('pointerdown',e=>{e.preventDefault();snd();const v=P.veh;if(!v||v.t!=='police')return;v.sirMode=((v.sirMode||0)+1)%3;v.sirOn=v.sirMode>0;if(v.sirOn)v.lbOn=true;click(v.sirOn?700:300);if(v.sirMode)toast(v.sirMode===1?('Sirena: uzun ovoz, turi '+({ru:'O\'zbek/Rossiya',us:'Amerika',eu:'Yevropa'}[CFG.sirT]||'O\'zbek/Rossiya')+'. Yana bossangiz tez ovoz'):'Sirena: tez ovoz. Yana bossangiz o\'chadi',2200);if(v.sirMode===1&&!v.kTip){v.kTip=1;setTimeout(()=>toast('Chiroqlar yonganda signal tugmasi: politsiya kryak',2200),1400)};polBtns()});
+$('bSir').addEventListener('pointerdown',e=>{e.preventDefault();snd();const v=P.veh;if(!v||v.t!=='police')return;v.sirMode=v.sirMode?0:1;v.sirOn=v.sirMode>0;if(v.sirOn)v.lbOn=true;click(v.sirOn?700:300);toast(v.sirOn?'Sirena yoqildi':'Sirena o\'chdi',900);if(v.sirOn&&!v.kTip){v.kTip=1;setTimeout(()=>toast('Chiroqlar yonganda signal tugmasi: politsiya kryak',2200),1200)};polBtns()});
 $('bPl').addEventListener('pointerdown',e=>{e.preventDefault();snd();const v=P.veh;if(!v||v.t!=='police')return;v.lbOn=!v.lbOn;if(!v.lbOn){v.sirOn=false;v.sirMode=0}click(v.lbOn?650:320);polBtns()});
 function playerSiren(tm){const v=P.veh;if(!AC||!v||v.t!=='police'||!v.sirOn)return;siren9(true,0,tm,v.sirMode||1)}
 // ---------- kamera binolardan o'tib ketmasin ----------
@@ -5727,10 +5726,10 @@ function sweep10(ph,rise,k1,k2){if(ph<rise){const u=ph/rise;return 1-Math.pow(1-
 function siren10(on,d,t,mode,dop,pan,muf){if(!AC)return;if(!S10)sirenInit10();const n=AC.currentTime,s=S10;
  const vol=on?.16/(1+d/24)*(d>320?0:1):0;s.g.gain.setTargetAtTime(vol,n,on?.04:.12);if(s.wet)s.wet.gain.setTargetAtTime(on?Math.min(.6,.08+d/140):0,n,.1);
  if(!on)return;let fq;
- if(mode===2){const ph=(t/.3)%1;fq=700+850*sweep10(ph,.5,1.8,1.8)}
- else{const ty=CFG.sirT||'ru';if(ty==='eu'){fq=(t%1.3)<.65?466:622}else if(ty==='us'){const ph=(t/4.2)%1;fq=600+850*sweep10(ph,.45,2.2,2.4)}else{const ph=(t/2.6)%1;fq=620+880*sweep10(ph,.46,1.7,1.5)}}
+ // faqat Yevropa ikki ohangli sirenasi (foydalanuvchi tanlovi)
+ fq=(t%1.3)<.65?466:622;
  s.dop+=((dop||1)-s.dop)*.15;fq*=s.dop;
- s.o1.frequency.setTargetAtTime(fq,n,.006);s.o2.frequency.setTargetAtTime(fq*1.0042,n,.006);
+ if(Math.abs(fq-(s.fq||0))>.4){s.fq=fq;s.o1.frequency.setTargetAtTime(fq,n,.006);s.o2.frequency.setTargetAtTime(fq*1.0042,n,.006)}
  s.lp.frequency.setTargetAtTime(muf?2300:Math.max(2200,9500-d*45),n,.05);if(s.pan)s.pan.pan.setTargetAtTime(cl(pan||0,-.85,.85),n,.05)}
 // eng yaqin politsiya mashinasi: masofa, yaqinlashish tezligi (Doppler), chap yoki o'ngda
 function sirenTick11(anyChase,dt){const t=performance.now()/1000,v=P.veh;
