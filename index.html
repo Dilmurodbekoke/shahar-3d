@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<title>SHAHAR 3D</title>
+<title>SHAHAR 3D</title><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><script>(function(){var V="12.3";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0){location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}})()</script>
 <meta name="claude:search" content="Mobil va kompyuter uchun 3D ochiq dunyo shahar o'yini. Katta shahar, svetoforlar, burilib yuradigan transport, zapravkalar va yoqilg'i, politsiya quvishi, vertolyot, mashina, yuk mashinasi va velosiped, taksi, yuk va kuryer ishlari.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="screen-orientation" content="landscape"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -4277,7 +4277,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <button class="big" id="mFree">DAVOM ETISH</button>
  <div class="grid"><button class="big g" id="jTaxi">🚕 TAKSI</button><button class="big g" id="jCargo">🚚 YUK</button><button class="big g" id="jCour">🚲 KURYER</button><button class="big g" id="mMis">🎯 MISSIYALAR</button><button class="big g" id="mGar">🚗 GARAJ</button><button class="big g" id="mDay">🎁 KUNLIK</button><button class="big g" id="mSet">⚙ SOZLAMA</button><button class="big g" id="mHome">🏠 BOSH MENYU</button></div>
  <button class="big g" id="mEnd" style="display:none">ISHNI TUGATISH</button><button class="big g" id="mRst" style="background:#3f1d1d">↻ QAYTA BOSHLASH</button></div></div>
-<div class="ps" id="set"><div class="card"><h1>SOZLAMALAR <small style="font-size:11px;color:#9ca3af">v12.2</small></h1>
+<div class="ps" id="set"><div class="card"><h1>SOZLAMALAR <small style="font-size:11px;color:#9ca3af">v12.3</small></h1>
  <div class="row">Politsiya sirenasi ovozi<select id="sSir"><option value="ru">O'zbek / Rossiya</option><option value="us">Amerika</option><option value="eu">Yevropa (ikki ohang)</option></select></div>
  <div class="row">Grafika sifati<select id="sQ"><option value="auto">Avto</option><option value="low">Past (tez)</option><option value="mid">O'rta</option><option value="high">Yuqori</option></select></div>
  <div class="row">Umumiy ovoz<input type="range" id="sVol" min="0" max="1" step=".05"></div>
@@ -4294,7 +4294,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <small>Rul burilish kuchi: kichik son — sekinroq buriladi. Javob tezligi: katta son — rul tezroq aylanadi. Muvozanat: manfiy — chapga kuchliroq, musbat — o'ngga. Telefon qotsa grafikani "Past" qiling.<br>Kompyuter: W/S yoki ↑/↓ — gaz/tormoz (orqaga avtomatik), A/D — rul, E — minish/tushish, H — signal, L — fara, F — yoqilg'i, Space/Shift — vertolyotda yuqori/past, Shift — yugurish, Q — musht, X — otish, Space — qo'l tormozi (mashinada), M — xarita, Esc — menyu.</small>
  <button class="big" id="sClose">YOPISH</button></div></div>
 <div class="ps" id="res"><div class="card" id="resc" style="text-align:center"></div></div>
-<div class="ps" id="title"><div class="tbox"><div class="logo">SHAHAR <span>3D</span></div><div class="tsub">Ochiq dunyo • 11 xil mashina • 18 missiya • Garaj • v12.2</div><div class="tinfo"><span id="tlv">Daraja 1</span><span id="tcash">$0</span><span id="tcoin">🪙 0/40</span></div>
+<div class="ps" id="title"><div class="tbox"><div class="logo">SHAHAR <span>3D</span></div><div class="tsub">Ochiq dunyo • 11 xil mashina • 18 missiya • Garaj • v12.3</div><div class="tinfo"><span id="tlv">Daraja 1</span><span id="tcash">$0</span><span id="tcoin">🪙 0/40</span></div>
  <button class="big" id="tPlay" style="font-size:16px;padding:13px">▶ O'YNASH</button><div class="grid2"><button class="big g" id="tMis">🎯 MISSIYALAR</button><button class="big g" id="tGar">🚗 GARAJ</button><button class="big g" id="tDay">🎁 KUNLIK</button><button class="big g" id="tSet">⚙ SOZLAMA</button></div></div></div>
 <div class="ps" id="mlist"><div class="card wide"><h1>MISSIYALAR <small id="mlinfo" style="display:inline;font-size:11px"></small></h1><div class="mgrid" id="mlg"></div><button class="big g" id="mlClose">YOPISH</button></div></div>
 <div class="ps" id="brief"><div class="card" id="briefc"></div></div>
@@ -5660,7 +5660,7 @@ SV.hbk='<circle cx="12" cy="12" r="6.2"/><path d="M12 8.6v4.2M12 15.3v.3"/><path
 SV.up='<path d="M12 4l7 8h-4v8H9v-8H5z"/>';SV.dn='<path d="M12 20l7-8h-4V4H9v8H5z"/>';
 $('gas').innerHTML=svg('gasP');$('brk').innerHTML=svg('brkP');$('hb').innerHTML=svg('hbk');$('hup').innerHTML=svg('up');$('hdn').innerHTML=svg('dn');$('bSir').innerHTML=svg('siren');$('bPl').innerHTML=svg('pl');
 function polBtns(){const v=P.veh;$('bSir').classList.toggle('on',!!(v&&v.sirOn));$('bPl').classList.toggle('on',!!(v&&v.lbOn))}
-$('bSir').addEventListener('pointerdown',e=>{e.preventDefault();snd();const v=P.veh;if(!v||v.t!=='police')return;v.sirMode=((v.sirMode||0)+1)%3;v.sirOn=v.sirMode>0;if(v.sirOn)v.lbOn=true;click(v.sirOn?700:300);if(v.sirMode)toast(v.sirMode===1?'Sirena: uzun ovoz (yana bossangiz tez ovoz)':'Sirena: tez ovoz (yana bossangiz o\'chadi)',1800);if(v.sirMode===1&&!v.kTip){v.kTip=1;setTimeout(()=>toast('Chiroqlar yonganda signal tugmasi: politsiya kryak',2200),1400)};polBtns()});
+$('bSir').addEventListener('pointerdown',e=>{e.preventDefault();snd();const v=P.veh;if(!v||v.t!=='police')return;v.sirMode=((v.sirMode||0)+1)%3;v.sirOn=v.sirMode>0;if(v.sirOn)v.lbOn=true;click(v.sirOn?700:300);if(v.sirMode)toast(v.sirMode===1?('Sirena: uzun ovoz, turi '+({ru:'O\'zbek/Rossiya',us:'Amerika',eu:'Yevropa'}[CFG.sirT]||'O\'zbek/Rossiya')+'. Yana bossangiz tez ovoz'):'Sirena: tez ovoz. Yana bossangiz o\'chadi',2200);if(v.sirMode===1&&!v.kTip){v.kTip=1;setTimeout(()=>toast('Chiroqlar yonganda signal tugmasi: politsiya kryak',2200),1400)};polBtns()});
 $('bPl').addEventListener('pointerdown',e=>{e.preventDefault();snd();const v=P.veh;if(!v||v.t!=='police')return;v.lbOn=!v.lbOn;if(!v.lbOn){v.sirOn=false;v.sirMode=0}click(v.lbOn?650:320);polBtns()});
 function playerSiren(tm){const v=P.veh;if(!AC||!v||v.t!=='police'||!v.sirOn)return;siren9(true,0,tm,v.sirMode||1)}
 // ---------- kamera binolardan o'tib ketmasin ----------
