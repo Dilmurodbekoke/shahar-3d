@@ -4242,6 +4242,9 @@ small{color:#9aa4b2;font-size:11px;line-height:1.45;display:block}
 #gas:active,#gas.on{background:rgba(22,163,74,.95)}#brk:active,#brk.on{background:rgba(185,28,28,.95)}#hb.on{background:rgba(126,34,206,.95)}
 button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #v::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 58%,rgba(0,0,0,.32) 100%)}
+@media (orientation:portrait){#app{width:100vh;height:100vw;transform:translateX(100vw) rotate(90deg)}}
+.ps>.cx{position:absolute;top:8px;right:8px;z-index:30;width:46px;height:46px;border-radius:50%;border:2px solid #fbbf24;background:rgba(16,20,27,.95);color:#fff;font:900 22px system-ui;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.ps>.cx:active{background:#fbbf24;color:#111}
 #fpsC{left:50%;top:6px;transform:translateX(-50%);display:none;font:600 12px system-ui;color:#a7f3d0;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:8px;pointer-events:none}
 #vlook{left:0;top:13%;width:100%;height:58%;z-index:-1}#vlook{touch-action:none;-webkit-user-select:none;user-select:none}
 </style>
@@ -5025,7 +5028,7 @@ const ring=$('joy');let jid=null;
 function jmove(e){const c=gcen(ring),q=gp(e),mx=c.s*.36;let dx=q.x-c.x,dy=q.y-c.y;const l=Math.hypot(dx,dy);if(l>mx){dx*=mx/l;dy*=mx/l}$('knob').style.transform=`translate(${dx}px,${dy}px)`;jx=dx/mx;jy=dy/mx}
 ring.addEventListener('pointerdown',e=>{jid=e.pointerId;ring.setPointerCapture(jid);snd();jmove(e)});ring.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e)});
 const jend=e=>{if(e.pointerId===jid){jid=null;jx=jy=0;$('knob').style.transform=''}};ring.addEventListener('pointerup',jend);ring.addEventListener('pointercancel',jend);
-const lk=$('look');let lid=null,lx=0;lk.addEventListener('pointerdown',e=>{snd();lid=e.pointerId;lk.setPointerCapture(lid);lx=gp(e).x});lk.addEventListener('pointermove',e=>{if(e.pointerId===lid){const x=gp(e).x;P.cy-=(x-lx)*.008;lx=x;P.lookT=2}});lk.addEventListener('pointerup',()=>lid=null);lk.addEventListener('pointercancel',()=>lid=null);vlookInit11();
+const lk=$('look');let lid=null,lx=0;lk.addEventListener('pointerdown',e=>{snd();lid=e.pointerId;lk.setPointerCapture(lid);lx=gp(e).x});lk.addEventListener('pointermove',e=>{if(e.pointerId===lid){const x=gp(e).x;P.cy-=(x-lx)*.008;lx=x;P.lookT=2}});lk.addEventListener('pointerup',()=>lid=null);lk.addEventListener('pointercancel',()=>lid=null);vlookInit11();try{closeX12()}catch(e){}
 const wp=$('wp');let wid=null,wx0=0;wp.addEventListener('pointerdown',e=>{e.preventDefault();wid=e.pointerId;wp.setPointerCapture(wid);wx0=gp(e).x;snd()});
 wp.addEventListener('pointermove',e=>{if(e.pointerId===wid)padV=cl((gp(e).x-wx0)/80,-1,1)});['pointerup','pointercancel'].forEach(n=>wp.addEventListener(n,()=>{wid=null;padV=0}));
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(KB[k])return;KB[k]=1;kbT=3;snd();
@@ -5784,6 +5787,9 @@ function yield11(v,a,dt){const pv=P.veh;let want=0;
 // ---------- kamera daraxt barglari ichiga kirib qolmasin ----------
 var TREEG11;function treeAdd11(x,z,bot,r){if(!TREEG11)TREEG11=new Map();const k=Math.floor(x/12)+','+Math.floor(z/12);let a=TREEG11.get(k);if(!a)TREEG11.set(k,a=[]);a.push([x,z,bot,r])}
 function treeCam11(p,minY){if(!TREEG11)return;const cx=Math.floor(p.x/12),cz=Math.floor(p.z/12);let lim=1e9;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=TREEG11.get((cx+i)+','+(cz+j));if(!a)continue;for(const q of a){const d=Math.hypot(p.x-q[0],p.z-q[1]);if(d<q[3]&&p.y>q[2]-.35)lim=Math.min(lim,q[2]-.35-(1-d/q[3])*.3)}}if(lim<1e9)p.y=Math.max(minY,Math.min(p.y,lim))}
+// ---------- har bir oynada doim ko'rinadigan yopish (✕) tugmasi ----------
+function closeX12(){['set','mlist','gar','daily','menu'].forEach(id=>{const p=$(id);if(!p||p.querySelector('.cx'))return;const b=document.createElement('button');b.className='cx';b.setAttribute('aria-label','Yopish');b.textContent='✕';
+ b.addEventListener('click',ev=>{ev.stopPropagation();snd();const bs=[...p.querySelectorAll('.card button')];const f=t=>bs.find(x=>x.textContent.trim().toUpperCase().indexOf(t)===0);const c=f('YOPISH')||f('ORQAGA')||f('DAVOM');if(c)c.click();else p.classList.remove('s')});p.appendChild(b)})}
 
 // ---------- asosiy sikl ----------
 let mmT=0,relT=0;
