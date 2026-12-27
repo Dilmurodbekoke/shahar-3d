@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<title>SHAHAR 3D</title><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><script>(function(){var V="13";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0){location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}})()</script>
+<title>SHAHAR 3D</title><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><script>(function(){var V="14";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0){location.replace(location.pathname+"?v="+j.v)}}).catch(function(){})}catch(e){}})()</script>
 <meta name="claude:search" content="Mobil va kompyuter uchun 3D ochiq dunyo shahar o'yini. Katta shahar, svetoforlar, burilib yuradigan transport, zapravkalar va yoqilg'i, politsiya quvishi, vertolyot, mashina, yuk mashinasi va velosiped, taksi, yuk va kuryer ishlari.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="screen-orientation" content="landscape"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -4277,7 +4277,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <button class="big" id="mFree">DAVOM ETISH</button>
  <div class="grid"><button class="big g" id="jTaxi">🚕 TAKSI</button><button class="big g" id="jCargo">🚚 YUK</button><button class="big g" id="jCour">🚲 KURYER</button><button class="big g" id="mMis">🎯 MISSIYALAR</button><button class="big g" id="mGar">🚗 GARAJ</button><button class="big g" id="mDay">🎁 KUNLIK</button><button class="big g" id="mSet">⚙ SOZLAMA</button><button class="big g" id="mHome">🏠 BOSH MENYU</button></div>
  <button class="big g" id="mEnd" style="display:none">ISHNI TUGATISH</button><button class="big g" id="mRst" style="background:#3f1d1d">↻ QAYTA BOSHLASH</button></div></div>
-<div class="ps" id="set"><div class="card"><h1>SOZLAMALAR <small style="font-size:11px;color:#9ca3af">v13</small></h1>
+<div class="ps" id="set"><div class="card"><h1>SOZLAMALAR <small style="font-size:11px;color:#9ca3af">v14</small></h1>
  <div class="row">Grafika sifati<select id="sQ"><option value="auto">Avto</option><option value="low">Past (tez)</option><option value="mid">O'rta</option><option value="high">Yuqori</option></select></div>
  <div class="row">Umumiy ovoz<input type="range" id="sVol" min="0" max="1" step=".05"></div>
  <div class="row">Musiqa ovozi<input type="range" id="sMus" min="0" max="1" step=".05"></div>
@@ -4293,7 +4293,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <small>Rul burilish kuchi: kichik son — sekinroq buriladi. Javob tezligi: katta son — rul tezroq aylanadi. Muvozanat: manfiy — chapga kuchliroq, musbat — o'ngga. Telefon qotsa grafikani "Past" qiling.<br>Kompyuter: W/S yoki ↑/↓ — gaz/tormoz (orqaga avtomatik), A/D — rul, E — minish/tushish, H — signal, L — fara, F — yoqilg'i, Space/Shift — vertolyotda yuqori/past, Shift — yugurish, Q — musht, X — otish, Space — qo'l tormozi (mashinada), M — xarita, Esc — menyu.</small>
  <button class="big" id="sClose">YOPISH</button></div></div>
 <div class="ps" id="res"><div class="card" id="resc" style="text-align:center"></div></div>
-<div class="ps" id="title"><div class="tbox"><div class="logo">SHAHAR <span>3D</span></div><div class="tsub">Ochiq dunyo • 11 xil mashina • 18 missiya • Garaj • v13</div><div class="tinfo"><span id="tlv">Daraja 1</span><span id="tcash">$0</span><span id="tcoin">🪙 0/40</span></div>
+<div class="ps" id="title"><div class="tbox"><div class="logo">SHAHAR <span>3D</span></div><div class="tsub">Ochiq dunyo • 11 xil mashina • 18 missiya • Garaj • v14</div><div class="tinfo"><span id="tlv">Daraja 1</span><span id="tcash">$0</span><span id="tcoin">🪙 0/40</span></div>
  <button class="big" id="tPlay" style="font-size:16px;padding:13px">▶ O'YNASH</button><div class="grid2"><button class="big g" id="tMis">🎯 MISSIYALAR</button><button class="big g" id="tGar">🚗 GARAJ</button><button class="big g" id="tDay">🎁 KUNLIK</button><button class="big g" id="tSet">⚙ SOZLAMA</button></div></div></div>
 <div class="ps" id="mlist"><div class="card wide"><h1>MISSIYALAR <small id="mlinfo" style="display:inline;font-size:11px"></small></h1><div class="mgrid" id="mlg"></div><button class="big g" id="mlClose">YOPISH</button></div></div>
 <div class="ps" id="brief"><div class="card" id="briefc"></div></div>
@@ -4975,8 +4975,8 @@ function mkV(t,x,z,yaw,col,o){o=o||{};const m=new THREE.Group();scene.add(m);let
  if(t==='car'||t==='police'){ck=t==='police'?'police':o.kind&&PMD[o.kind]?o.kind:NPC_KINDS[R()*NPC_KINDS.length|0];if(o.npc&&ck!=='police')col=ck==='super'?[0xf59e0b,0xb91c1c,0xfacc15,0x16a34a][R()*4|0]:NPC_COL[R()*NPC_COL.length|0];hi=realCar(ck,col,{hero:!!o.kind});lo=realCarLo(ck,col)}else if(t==='truck'){hi=truck(col);lo=loTruck(col)}else if(t==='bike')hi=bike(col);else hi=heliModel(col);
  m.add(hi);if(lo){m.add(lo);lo.visible=false}
  const v={t,m,hi,lo,cur:hi,x,z,y:0,gy:groundY(x,z),yaw,v:0,sp:SPEC[t],ai:null,sv:0,sa:0,yr:0,pv:0,sy:0,sw:0,pitch:0,pw:0,roll:0,rw:0,br:0,cd:0,dr:0,dt:0,crk:0,hn:HNS[VH.length%5],fuel:o.fuel==null?.5+R()*.5:o.fuel,npc:!!o.npc,sig:0,vx:0,vz:0,vy:0,rpm:0,gr:'D',lat:0,kind:o.kind};
- if(ck){v.ck=ck;v.sp=Object.assign({},kindSpec(ck))}if(t!=='heli'){const dm=v.sp.dim||[1,2.3];v.bsx=dm[0]*2.94;v.bsz=dm[1]*2.42;v.bi=blobFree.length?blobFree.pop():BLOBN++}m.position.set(x,v.gy,z);m.rotation.y=yaw;VH.push(v);return v}
-function rmV(v){scene.remove(v.m);if(v.bi!=null){BLOBI.setMatrixAt(v.bi,blobMx.makeScale(0,0,0));BLOBI.instanceMatrix.needsUpdate=true;blobFree.push(v.bi);v.bi=null}const i=VH.indexOf(v);if(i>=0)VH.splice(i,1)}
+ if(ck){v.ck=ck;v.sp=Object.assign({},kindSpec(ck))}if(t!=='heli'){const dm=v.sp.dim||[1,2.3];v.bsx=dm[0]*2.94;v.bsz=dm[1]*2.42;v.bi=blobFree.length?blobFree.pop():BLOBN++}m.position.set(x,v.gy,z);m.rotation.y=yaw;VH.push(v);if(ck)addDrv14(v);return v}
+function rmV(v){{let o=ped.parent;while(o){if(o===v.m){pedToScene14();break}o=o.parent}}scene.remove(v.m);if(v.bi!=null){BLOBI.setMatrixAt(v.bi,blobMx.makeScale(0,0,0));BLOBI.instanceMatrix.needsUpdate=true;blobFree.push(v.bi);v.bi=null}const i=VH.indexOf(v);if(i>=0)VH.splice(i,1)}
 // ---------- yo'l grafi ----------
 const D4=[[0,1],[1,0],[0,-1],[-1,0]],inG=(i,j)=>i>=0&&j>=0&&i<NR&&j<NR,innerN=(i,j)=>i>0&&j>0&&i<NR-1&&j<NR-1;
 function segPos(a){const f=D4[a.d],x=RC[a.i]+f[0]*a.s-f[1]*a.lane,z=RC[a.j]+f[1]*a.s+f[0]*a.lane;return[x,z,Math.atan2(f[0],f[1])]}
@@ -5132,7 +5132,7 @@ function wantedStep(dt){const tgt=P.veh||P;const want=Math.min(W.stars,4);let ne
  if(W.stars>0){if(POL.length<want&&R()<dt*.6)spawnPolice();if(near>80){W.esc+=dt;if(W.esc>12){W.stars--;W.esc=0;toast(W.stars?'Yulduz kamaydi':'Qochib qutuldingiz!')}}else W.esc=0}
  for(let i=POL.length-1;i>=0;i--){const p=POL[i];if(p===P.veh)continue;if(W.stars===0&&Math.hypot(p.x-tgt.x,p.z-tgt.z)>170){rmV(p);POL.splice(i,1)}}
  $('stars').textContent=W.stars?'★'.repeat(W.stars)+'☆'.repeat(5-W.stars):'';$('stars').classList.toggle('fl',W.stars>0&&W.esc>0);
- const anyChase=W.stars>0&&POL.some(p=>p!==P.veh);sirenTick11(anyChase,dt);if(!P.veh||P.veh.t!=='heli')heliSnd13(0)}
+ const anyChase=W.stars>0&&POL.some(p=>p!==P.veh);sirenTick11(anyChase,dt);drvTick14(dt);if(!P.veh||P.veh.t!=='heli')heliSnd13(0)}
 // ---------- sog'liq va o'lim ----------
 function hurt(n,why){if(P.dead||P.inv>0)return;P.hp=Math.max(0,P.hp-n);shake=Math.max(shake,.25);if(P.hp<=0)die(why)}
 function die(why){if(MS){missionDeath(why);return}P.dead=true;state='dead';hornOff();engMute();$('dm').textContent=why||'';$('dead').classList.add('s');K.g=K.b=K.l=K.r=K.up=K.dn=0}
@@ -5175,17 +5175,18 @@ function doorPos(v){const l=[C(v.yaw),-S(v.yaw)],f=FW(v.yaw),ks=v.ck?kindSpec(v.
 function board(v){v.dt=0;if(v.t!=='bike'&&v.t!=='heli')setTimeout(()=>starter(v),420);if(v.t!=='bike')setTimeout(()=>doorSnd(0),180);P.veh=v;if(v.ai&&v.ai.slot)v.ai.slot.occ=null;v.ai=null;P.sv=0;P.cv=v.yaw;P.enter=null;
  if(POL.includes(v)||(v.t==='police'&&v.npc)){if(POL.includes(v))POL.splice(POL.indexOf(v),1);v.npc=false;addStar(2,'Politsiya mashinasini o\'g\'irladingiz!')}if(v.t==='police')toast('Sirena va chiroqlar: chapdagi tugmalar',2600);
  if(v.t==='bike'){scene.remove(ped);v.hi.add(ped);ped.visible=true;ped.position.set(0,PH.fb?.07:1.07-PH.hipsY,PH.fb?-.34:-.36);ped.rotation.set(0,0,0);humAnim(PH,0,0);humPose(PH,{bike:0})}
- else{ped.visible=false;GR='P';gUI();if(v.t==='heli'){v.rpm=Math.max(v.rpm,0);toast('▲ YUQORI tugmasi bilan ko\'tariling, joystik bilan uching',3500)}else toast(v.fuel<=0?'Yoqilg\'i tugagan! Zapravkaga boring':'Yurish uchun D ni bosing')}ui()}
-function startEnter(v){if(v.t==='bike'){click(500);board(v);return}if(v.ai){v.ai.hold=99}P.enter={v,ph:0,t:0};ui()}
+ else{if(!seatPed14(v))ped.visible=false;GR='P';gUI();if(v.t==='heli'){v.rpm=Math.max(v.rpm,0);toast('▲ YUQORI tugmasi bilan ko\'tariling, joystik bilan uching',3500)}else toast(v.fuel<=0?'Yoqilg\'i tugagan! Zapravkaga boring':'Yurish uchun D ni bosing')}ui()}
+function startEnter(v){if(v.t==='bike'){click(500);board(v);return}const jk=!!v.ai&&v.t!=='heli';if(v.ai){v.ai.hold=99}P.enter={v,ph:0,t:0,jack:jk};ui()}
 function enterStep(dt){const e=P.enter,v=e.v;e.t+=dt;
  if(e.ph===0){if(!e.wp)e.wp=enterPath(v);const wpt=e.wp.length?vWorld(v,e.wp[0][0],e.wp[0][1]):null,[tx,tz]=wpt||doorPos(v),dx=tx-P.x,dz=tz-P.z,d=Math.hypot(dx,dz);if(wpt&&(d<.3||e.t>4)){e.wp.shift();e.t=0}else if(!wpt&&(d<.12||e.t>4)){e.ph=1;e.t=0;v.dt=1;doorSnd(1)}else{const a=Math.atan2(dx,dz);P.yaw=turnTo(P.yaw,a,dt*9);const sp=wpt?2.6:Math.min(2.4,d*3+.6);P.x+=S(a)*Math.min(d,sp*dt);P.z+=C(a)*Math.min(d,sp*dt);P.spd=sp}pAnim(dt,P.spd)}
- else if(e.ph===1){P.spd=0;P.yaw=turnTo(P.yaw,v.yaw-PI/2,dt*8);pAnim(dt,0);if(e.t>.45){e.ph=2;e.t=0;e.sx=P.x;e.sz=P.z}}
- else{const[sx,sz]=seatPos(v),k=Math.min(1,e.t/.45);P.x=lerp(e.sx,sx,k);P.z=lerp(e.sz,sz,k);P.yaw=turnTo(P.yaw,v.yaw,dt*6);pAnim(dt,0);humPose(PH,{sit:k});if(k>=1){board(v);return}}
- ped.position.set(P.x,groundY(P.x,P.z)+(v.t==='truck'&&e.ph===2?e.t*2:0),P.z);ped.rotation.y=P.yaw}
+ else if(e.ph===1){P.spd=0;P.yaw=turnTo(P.yaw,v.yaw-PI/2,dt*8);pAnim(dt,0);if(e.t>.45){if(e.jack){e.ph=3;e.t=0;jdStart14(v);e.bx=P.x;e.bz=P.z}else{e.ph=2;e.t=0;e.sx=P.x;e.sz=P.z}}}
+ else if(e.ph===3){const s=cl(e.t/1.05,0,1),l=[C(v.yaw),-S(v.yaw)],f=FW(v.yaw),k=sm14(s/.45)*(1-sm14((s-.6)/.4));P.x=e.bx+l[0]*.55*k-f[0]*.35*k;P.z=e.bz+l[1]*.55*k-f[1]*.35*k;P.yaw=turnTo(P.yaw,v.yaw-PI/2,dt*8);pAnim(dt,0);pose14(PH,{reach:S(PI*cl(s/.7,0,1))});if(s>=1){e.ph=2;e.t=0;e.sx=P.x;e.sz=P.z}}
+ else{if(enterSeat14(e,v,dt))return;return}
+ ped.position.set(P.x,groundY(P.x,P.z),P.z);ped.rotation.y=P.yaw}
 function exitV(force){const v=P.veh;if(!v||P.exit)return;if(!force&&!(v.t==='heli'&&(v.y-v.gy>.4||v.v>2))&&Math.abs(v.v)<=3)v.erpm=0;if(!force&&v.t==='heli'&&(v.y-v.gy>.4||v.v>2)){toast('Avval yerga qo\'ning');return}if(!force&&Math.abs(v.v)>3){toast('Avval sekinlating');return}hornOff();engMute();
- if(v.t==='bike'){click(400);v.hi.remove(ped);scene.add(ped);const l=[C(v.yaw),-S(v.yaw)];P.x=v.x+l[0]*.8;P.z=v.z+l[1]*.8;P.yaw=P.cy=v.yaw;v.v=0;P.veh=null;ped.position.set(P.x,groundY(P.x,P.z),P.z);ui();return}
- const[sx,sz]=seatPos(v);P.x=sx;P.z=sz;P.yaw=v.yaw;P.veh=null;ped.visible=true;v.dt=1;doorSnd(1);P.exit={v,t:0};P.cy=v.yaw;ui()}
-function exitStep(dt){const e=P.exit,v=e.v;e.t+=dt;const[sx,sz]=seatPos(v),[dx,dz]=doorPos(v),k=cl(e.t/.6,0,1),k2=cl((e.t-.25)/.6,0,1);
+ if(v.t==='bike'){click(400);pedToScene14();const l=[C(v.yaw),-S(v.yaw)];P.x=v.x+l[0]*.8;P.z=v.z+l[1]*.8;P.yaw=P.cy=v.yaw;v.v=0;P.veh=null;ped.position.set(P.x,groundY(P.x,P.z),P.z);ui();return}
+ const[sx,sz]=seatPos(v);P.x=sx;P.z=sz;P.yaw=v.yaw;P.veh=null;pedToScene14();ped.visible=true;v.dt=1;doorSnd(1);P.exit={v,t:0};P.cy=v.yaw;ui()}
+function exitStep(dt){const e=P.exit,v=e.v;e.t+=dt;if(v.t!=='bike'){exitSeat14(e,v,dt);return}const[sx,sz]=seatPos(v),[dx,dz]=doorPos(v),k=cl(e.t/.6,0,1),k2=cl((e.t-.25)/.6,0,1);
  P.x=lerp(sx,dx,k);P.z=lerp(sz,dz,k);P.yaw=v.yaw-PI/2*k;pAnim(dt,0);humPose(PH,{sit:1-k2});
  if(e.t>.95&&v.dt){v.dt=0;setTimeout(()=>doorSnd(0),150)}if(e.t>1.25){P.exit=null;P.yaw=v.yaw;ui()}ped.position.set(P.x,groundY(P.x,P.z),P.z);ped.rotation.y=P.yaw}
 $('act').onclick=()=>{snd();if(state!=='play'||P.enter||P.exit)return;if(P.veh){exitV();return}const v=nearV();if(!v)return;
@@ -5412,7 +5413,7 @@ function putOnFoot(x,z,yaw){const v=P.veh;if(v){if(v.t==='bike'){v.hi.remove(ped
 function nearestRoad(x,z){x=cl(x,-HALF+8,HALF-8);z=cl(z,-HALF+8,HALF-8);const ix=Math.round((x+HALF)/SPC),iz=Math.round((z+HALF)/SPC),dx=Math.abs(x-RC[ix]),dz=Math.abs(z-RC[iz]),fix=w=>{const m=((w+HALF)%SPC+SPC)%SPC;return m<10?w+12:m>SPC-10?w-12:w};
  return dx<dz?[RC[ix]+2.2,fix(z),0]:[fix(x),RC[iz]-2.2,PI/2]}
 function heroToRoad(){if(P.veh===HERO&&!P.enter&&!P.exit){GR='D';gUI();return}const o=P.veh||P,r=nearestRoad(o.x,o.z);putInHero(r[0],r[1],r[2])}
-function setHeroCar(id){const o=HERO,inV=P.veh===o,n=mkV('car',o.x,o.z,o.yaw,carCol(id),{fuel:o.fuel,kind:id});n.sp=heroSpec(id);n.hp=o.kind===id?o.hp:100;n.kind=id;n.hero=1;n.hn=o.hn;n.ai=null;if(o.ai&&o.ai.slot)o.ai.slot.occ=null;rmV(o);HERO=n;if(inV)P.veh=n}
+function setHeroCar(id){const o=HERO,inV=P.veh===o,n=mkV('car',o.x,o.z,o.yaw,carCol(id),{fuel:o.fuel,kind:id});n.sp=heroSpec(id);n.hp=o.kind===id?o.hp:100;n.kind=id;n.hero=1;n.hn=o.hn;n.ai=null;if(o.ai&&o.ai.slot)o.ai.slot.occ=null;rmV(o);HERO=n;if(inV){P.veh=n;seatPed14(n)}}
 function mkCone(m,x,z){const g=new THREE.Group(),c=new THREE.Mesh(new THREE.ConeGeometry(.22,.62,12),MT(0xff6a00,.6));c.position.y=.31;const r=new THREE.Mesh(new THREE.CylinderGeometry(.15,.17,.1,12),MT(0xffffff,.5));r.position.y=.36;const b=new THREE.Mesh(new THREE.BoxGeometry(.46,.04,.46),MT(0x222222,.8));b.position.y=.02;g.add(c,r,b);g.traverse(o=>{if(o.isMesh)o.castShadow=true});
  const gy=groundY(x,z);g.position.set(x,gy,z);scene.add(g);m.objs.push(g);m.cones.push({g,x,z,gy,dn:0,t:0,vx:0,vz:0})}
 function setBay(x,z,yaw,w,l){while(bay.children.length)bay.remove(bay.children[0]);const f=new THREE.Mesh(new THREE.PlaneGeometry(w,l),new THREE.MeshBasicMaterial({color:0x2563eb,transparent:true,opacity:.5,depthWrite:false}));f.rotation.x=-PI/2;bay.add(f);
@@ -5839,6 +5840,69 @@ function heliSnd13(rpm,inside){if(!AC||!noiseB)return;if(rpm<=.01&&!HELI13)retur
  const r=Math.max(0,rpm);h.mgain.gain.setTargetAtTime(r>.01?(.1+.32*r)*(inside?.75:1):0,n,.15);
  h.lfo.frequency.setTargetAtTime(4+19*r,n,.2);h.bp.frequency.setTargetAtTime(380+260*r,n,.2);
  h.tu.frequency.setTargetAtTime(1800+1900*r,n,.3);h.tu2.frequency.setTargetAtTime(2700+2600*r,n,.3);h.tug.gain.setTargetAtTime(.022*r,n,.3);h.tr.frequency.setTargetAtTime(30+70*r,n,.2)}
+
+// ---------- v14: haqiqiydek minib tushish, mashina ichida haydovchi, haydovchini tushirish ----------
+var sm14=x=>{x=cl(x,0,1);return x*x*(3-2*x)};
+// mashina ichidagi haydovchi (yengil: bitta geometriya, bitta chizish)
+var DRVC14={};
+function drvGeo14(ck,vi){DRVC14=DRVC14||{};const key=ck+'_'+vi;if(DRVC14[key])return DRVC14[key];const p=PMD[ck],ks=kindSpec(ck),D=DCACHE[ck],cy=p.sill+.32,sx=ks.seat[0],sz=ks.seat[1];
+ const sw=D&&D.swp?D.swp:[sx,p.belt+.07,sz+.6],L=[],SK=[0xc99a72,0xb07d56,0xe0b48e,0x8d5a3b],TP=[0x2b3a55,0x1f2937,0x6b7280,0x7c5c3e,0x2f4f3f,0x5a2a2a,0xd6d3cc,0x3b4a7a,0xe5e7eb,0x14532d],BT=[0x22252b,0x2e3440,0x3b3024,0x4b5563,0x1f2a44],skin=LC(SK[vi%4]),top=LC(TP[(vi*3+1)%10]),bot=LC(BT[vi%5]),hair=LC(0x17120e);
+ const seg=(a,b,w,c)=>{const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dy,dz)||.01,q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(dx/len,dy/len,dz/len)),m=new THREE.Matrix4().compose(new THREE.Vector3((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2),q,new THREE.Vector3(1,1,1));L.push({g:new THREE.BoxGeometry(w,len,w*.9),c,m})};
+ const at=(g,c,x,y,z,rx)=>{const m=new THREE.Matrix4().makeRotationX(rx||0);m.setPosition(x,y,z);L.push({g,c,m})};
+ const hy=cy+.08;
+ at(new THREE.BoxGeometry(.37,.5,.21),top,sx,hy+.3,sz-.05,-.1);
+ at(new THREE.CylinderGeometry(.05,.055,.1,6),skin,sx,hy+.6,sz-.03);
+ at(new THREE.SphereGeometry(.102,10,8),skin,sx,hy+.73,sz-.01);
+ at(new THREE.SphereGeometry(.108,10,6,0,PI*2,0,PI*.5),hair,sx,hy+.75,sz-.025);
+ [-1,1].forEach(s=>{const sh=[sx+s*.19,hy+.5,sz-.05],hd=[sw[0]+s*.15,sw[1]+.01,sw[2]-.05],el=[(sh[0]+hd[0])/2+s*.05,Math.min(sh[1],hd[1])-.12,(sh[2]+hd[2])/2-.03];
+  seg(sh,el,.09,top);seg(el,hd,.075,skin);const hp=[sx+s*.1,hy+.02,sz-.02],kn=[sx+s*.12,hy+.05,sz+.42],ft=[sx+s*.12,hy-.38,sz+.52];seg(hp,kn,.14,bot);seg(kn,ft,.11,bot)});
+ return DRVC14[key]=mergeColored(L)}
+function addDrv14(v){if(!v.ck||!v.hi||!v.hi.userData||!v.hi.userData.body)return;try{const vi=(R()*20)|0,m=new THREE.Mesh(drvGeo14(v.ck,vi),CM.vcol);m.position.y=-.45;m.visible=false;v.hi.userData.body.add(m);v.drv=m}catch(e){}}
+function seatH14(v){return v.ck?PMD[v.ck].sill+.44:v.t==='truck'?1.5:v.t==='heli'?1.0:.6}
+function seatY14(v){return seatH14(v)-(PH.fb?.61:PH.hipsY)}
+// odam sozlamasi: ikkala oyoq alohida bukiladi, gavda egiladi, qo'llar oldinga
+function pose14(h,o){const kL=o.kL||0,kR=o.kR||0;if(h.fb){const u=h.u;u.hips.position.y=.96-.35*Math.max(kL,kR);[kL,kR].forEach((k,i)=>{u.legs[i].l.rotation.x=-1.2*k;u.legs[i].kn.rotation.x=1.3*k});u.up.rotation.x=(o.lean||0)*.5;if(o.arm)u.arms.forEach(a=>{a.a.rotation.x=-1.2*o.arm;a.el.rotation.x=-.3*o.arm});return}
+ const B=h.B;h.root.updateMatrixWorld(true);h.root.getWorldQuaternion(_rq);
+ if(o.lean)aim(B.Spine,B.Neck,0,1,o.lean,1);
+ [['Left',1,kL],['Right',-1,kR]].forEach(([s,sx,k])=>{if(k>0){aim(B[s+'UpLeg'],B[s+'Leg'],sx*.12,.06,1,k);aim(B[s+'Leg'],B[s+'Foot'],0,-.68,.74,k)}});
+ if(o.arm>0)[['Left',1],['Right',-1]].forEach(([s,sx])=>{aim(B[s+'Arm'],B[s+'ForeArm'],sx*.05,-.42,.9,o.arm);aim(B[s+'ForeArm'],B[s+'Hand'],-sx*.1,.14,1,o.arm)});
+ if(o.reach>0)[['Left',1],['Right',-1]].forEach(([s,sx])=>{aim(B[s+'Arm'],B[s+'ForeArm'],sx*.1,-.1,1,o.reach);aim(B[s+'ForeArm'],B[s+'Hand'],0,.05,1,o.reach)})}
+function pedToScene14(){if(ped.parent&&ped.parent!==scene){ped.parent.remove(ped);scene.add(ped)}}
+// o'yinchi mashina ichida o'tiradi (oynadan ko'rinadi)
+function seatPed14(v){if(!v.ck||!v.hi.userData.body)return false;const ks=kindSpec(v.ck);if(ped.parent)ped.parent.remove(ped);v.hi.userData.body.add(ped);ped.position.set(ks.seat[0],seatY14(v)-.45,ks.seat[1]);ped.rotation.set(0,0,0);ped.visible=camMode!==2;humAnim(PH,0,0);pose14(PH,{kL:1,kR:1,arm:1,lean:-.12});return true}
+function sitSnd14(v){if(!AC)return;const n=AC.currentTime;tone(62,n,.16,'sine',.22,mg);noiseHP(.06,420,.18,n+.02,'bandpass');noiseHP(.03,1800,.09,n+.05,'bandpass');if(v)v.rw=(v.rw||0)+.03}
+// mashinadan tushirilgan haydovchi
+var JDH14=null,JD14=null;
+function jdStart14(v){if(!JDH14){JDH14=createHuman('male',{top:TOPS[(R()*8)|0],bot:BOTS[(R()*5)|0],hat:HATS[(R()*4)|0]});scene.add(JDH14.root)}const[sx,sz]=seatPos(v),gy=groundY(sx,sz);JD14={v,st:'pull',t:0,x:sx,z:sz,y:gy+seatY14(v),yaw:v.yaw,sx,sz};JDH14.root.visible=true;v.jk=1}
+function jdStep14(dt){const J=JD14;if(!J)return;const h=JDH14,r=h.root,v=J.v;J.t+=dt;let spd=0,pose=null;
+ if(J.st==='pull'){const s=cl(J.t/.5,0,1),[dx,dz]=doorPos(v),k=sm14(s);J.x=lerp(J.sx,dx,k);J.z=lerp(J.sz,dz,k);J.y=lerp(groundY(J.sx,J.sz)+seatY14(v),groundY(dx,dz),sm14((s-.2)/.8));J.yaw=v.yaw+PI/2*k;pose={kL:1-sm14((s-.1)/.6),kR:1-sm14(s/.5),lean:.5*S(PI*s),reach:.6};r.rotation.set(0,J.yaw,0);if(s>=1){J.st='fall';J.t=0;J.fx=J.x;J.fz=J.z;noise(.25,600,.18)}}
+ else if(J.st==='fall'){const s=cl(J.t/.55,0,1),l=[C(v.yaw),-S(v.yaw)],f=FW(v.yaw),k=sm14(s);J.x=J.fx+l[0]*1.5*k+f[0]*.4*k;J.z=J.fz+l[1]*1.5*k+f[1]*.4*k;J.y=groundY(J.x,J.z);r.rotation.set(-PI/2*eob(s),J.yaw,0,'YXZ');if(s>=1){J.st='lie';J.t=0;fleeNear(J.x,J.z,25)}}
+ else if(J.st==='lie'){r.rotation.set(-PI/2,J.yaw,0,'YXZ');if(J.t>1.6){J.st='up';J.t=0}}
+ else if(J.st==='up'){const s=cl(J.t/.6,0,1);r.rotation.set(-PI/2*(1-sm14(s)),J.yaw,0,'YXZ');if(s>=1){J.st='run';J.t=0;J.yaw=v.yaw+PI/2+(R()-.5)}}
+ else{spd=4.6;const f=FW(J.yaw);J.x+=f[0]*spd*dt;J.z+=f[1]*spd*dt;J.y=groundY(J.x,J.z);r.rotation.set(0,J.yaw,0);if(J.t>5){r.visible=false;JD14=null;return}}
+ r.position.set(J.x,J.y+(J.st==='lie'||J.st==='fall'||J.st==='up'?.12*(J.st==='lie'?1:J.st==='fall'?eob(cl(J.t/.55,0,1)):1-sm14(J.t/.6)):0),J.z);humAnim(h,dt,spd);if(pose)pose14(h,pose)}
+// har kadrda: ko'chadagi mashinalarda haydovchi, o'yinchi o'rindiqda
+function drvTick14(dt){for(const v of VH){if(v.drv)v.drv.visible=(!!v.ai&&!v.jk)||(POL.includes(v)&&v!==P.veh)}
+ const v=P.veh;if(v&&v.ck&&!P.exit&&ped.parent===v.hi.userData.body){ped.visible=camMode!==2;humAnim(PH,dt,0);pose14(PH,{kL:1,kR:1,arm:1,lean:-.12})}
+ if(!v&&!P.enter&&!P.exit&&ped.parent!==scene){pedToScene14();ped.visible=true}
+ jdStep14(dt)}
+// minish: eshik oldida biroz egilib, avval o'ng oyog'ini qo'yib, keyin o'tiradi
+function enterSeat14(e,v,dt){const T=v.t==='truck'?1.5:1.2,s=cl(e.t/T,0,1),[sx,sz]=seatPos(v);
+ const kp=sm14((s-.12)/.72),ky=sm14((s-.2)/.6),kh=sm14((s-.12)/.62);
+ P.x=lerp(e.sx,sx,kp);P.z=lerp(e.sz,sz,kp);P.yaw=v.yaw-PI/2*(1-ky);pAnim(dt,0);
+ const gy=groundY(P.x,P.z),lean=(v.t==='truck'?.35:.75)*S(PI*cl(s/.9,0,1));
+ pose14(PH,{kR:sm14((s-.08)/.38),kL:sm14((s-.5)/.38),lean,arm:sm14((s-.8)/.2)});
+ ped.position.set(P.x,gy+seatY14(v)*kh,P.z);ped.rotation.y=P.yaw;
+ if(s>=1){sitSnd14(v);board(v);return true}return false}
+// tushish: eshik ochiladi, chap oyoq chiqadi, egilib turadi, chetga o'tadi
+function exitSeat14(e,v,dt){const T=1.35,s=cl(e.t/T,0,1),[sx,sz]=seatPos(v),[dx,dz]=doorPos(v);
+ const ky=sm14((s-.12)/.38),kp=sm14((s-.38)/.5),kh=1-sm14((s-.35)/.4);
+ P.x=lerp(sx,dx,kp);P.z=lerp(sz,dz,kp);P.yaw=v.yaw+PI/2*ky;pAnim(dt,0);
+ const gy=groundY(P.x,P.z),lean=.7*S(PI*cl((s-.25)/.6,0,1));
+ pose14(PH,{kL:1-sm14((s-.18)/.3),kR:1-sm14((s-.42)/.35),lean,arm:1-sm14(s/.2)});
+ ped.position.set(P.x,gy+seatY14(v)*kh,P.z);ped.rotation.y=P.yaw;
+ if(s>.82&&v.dt){v.dt=0;setTimeout(()=>doorSnd(0),120)}
+ if(e.t>T+.12){P.exit=null;P.cy=P.yaw;ui()}}
 
 // ---------- asosiy sikl ----------
 let mmT=0,relT=0;
