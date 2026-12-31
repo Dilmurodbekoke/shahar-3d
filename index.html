@@ -4291,7 +4291,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <button class="big" id="mFree">DAVOM ETISH</button>
  <div class="grid"><button class="big g" id="jTaxi">🚕 TAKSI</button><button class="big g" id="jCargo">🚚 YUK</button><button class="big g" id="jCour">🚲 KURYER</button><button class="big g" id="mMis">🎯 MISSIYALAR</button><button class="big g" id="mGar">🚗 GARAJ</button><button class="big g" id="mDay">🎁 KUNLIK</button><button class="big g" id="mSet">⚙ SOZLAMA</button><button class="big g" id="mHome">🏠 BOSH MENYU</button></div>
  <button class="big g" id="mEnd" style="display:none">ISHNI TUGATISH</button><button class="big g" id="mRst" style="background:#3f1d1d">↻ QAYTA BOSHLASH</button></div></div>
-<div class="ps" id="set"><div class="card"><h1>SOZLAMALAR <small style="font-size:11px;color:#9ca3af">v17</small></h1>
+<div class="ps" id="set"><div class="card"><h1>SOZLAMALAR <small style="font-size:11px;color:#9ca3af">v18</small></h1>
  <div class="row">Grafika sifati<select id="sQ"><option value="auto">Avto</option><option value="low">Past (tez)</option><option value="mid">O'rta</option><option value="high">Yuqori</option></select></div>
  <div class="row">Umumiy ovoz<input type="range" id="sVol" min="0" max="1" step=".05"></div>
  <div class="row">Musiqa ovozi<input type="range" id="sMus" min="0" max="1" step=".05"></div>
@@ -4307,7 +4307,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <small>Rul burilish kuchi: kichik son — sekinroq buriladi. Javob tezligi: katta son — rul tezroq aylanadi. Muvozanat: manfiy — chapga kuchliroq, musbat — o'ngga. Telefon qotsa grafikani "Past" qiling.<br>Kompyuter: W/S yoki ↑/↓ — gaz/tormoz (orqaga avtomatik), A/D — rul, E — minish/tushish, H — signal, L — fara, F — yoqilg'i, Space/Shift — vertolyotda yuqori/past, Shift — yugurish, Q — musht, X — otish, Space — qo'l tormozi (mashinada), M — xarita, Esc — menyu.</small>
  <button class="big" id="sClose">YOPISH</button></div></div>
 <div class="ps" id="res"><div class="card" id="resc" style="text-align:center"></div></div>
-<div class="ps" id="title"><div class="tbox"><div class="logo">SHAHAR <span>3D</span></div><div class="tsub">Ochiq dunyo • Haqiqiy Nexia 2 • 22 missiya • Do'konlar • v17</div><div class="tinfo"><span id="tlv">Daraja 1</span><span id="tcash">$0</span><span id="tcoin">🪙 0/40</span></div>
+<div class="ps" id="title"><div class="tbox"><div class="logo">SHAHAR <span>3D</span></div><div class="tsub">Ochiq dunyo • 14 xil mashina • Haqiqiy Nexia 2 • 22 missiya • v18</div><div class="tinfo"><span id="tlv">Daraja 1</span><span id="tcash">$0</span><span id="tcoin">🪙 0/40</span></div>
  <button class="big" id="tPlay" style="font-size:16px;padding:13px">▶ O'YNASH</button><div class="grid2"><button class="big g" id="tMis">🎯 MISSIYALAR</button><button class="big g" id="tGar">🚗 GARAJ</button><button class="big g" id="tDay">🎁 KUNLIK</button><button class="big g" id="tSet">⚙ SOZLAMA</button></div></div></div>
 <div class="ps" id="mlist"><div class="card wide"><h1>MISSIYALAR <small id="mlinfo" style="display:inline;font-size:11px"></small></h1><div class="mgrid" id="mlg"></div><button class="big g" id="mlClose">YOPISH</button></div></div>
 <div class="ps" id="brief"><div class="card" id="briefc"></div></div>
@@ -4596,6 +4596,9 @@ const PMD={
 PMD.cobalt={art:'cobalt',lh:.15,th:.16,L:4.48,W:1.735,H:1.51,sill:.25,belt:.95,hoodF:.8,hoodR:.97,trunk:1.03,tRw:.2,tRr:.335,tRf:.6,tWs:.765,tum:.8,fo:.9,wb:2.62,wr:.3,ww:.19,ef:.2,er:.1,rim:'alloy',lamp:'swept',grill:'wide'};
 PMD.tracker={art:'tracker',lh:.1,th:.13,L:4.27,W:1.79,H:1.65,sill:.4,belt:1.12,hoodF:.95,hoodR:1.1,trunk:1.22,tRw:.05,tRr:.2,tRf:.62,tWs:.79,tum:.82,fo:.85,wb:2.56,wr:.355,ww:.22,ef:.18,er:.06,rim:'alloy5',lamp:'swept',grill:'wide',hatch:1};
 PMD.super={art:'super',lh:.06,th:.06,L:4.5,W:2.0,H:1.15,sill:.15,belt:.78,hoodF:.6,hoodR:.78,trunk:.92,tRw:.2,tRr:.42,tRf:.6,tWs:.73,tum:.64,fo:1.0,wb:2.62,wr:.33,ww:.28,ef:.13,er:.1,rim:'alloy5',lamp:'swept',grill:'wide',sup:1};
+PMD.spark={art:'tracker',lh:.12,th:.14,L:3.64,W:1.6,H:1.52,sill:.3,belt:1.0,hoodF:.82,hoodR:.95,trunk:1.04,tRw:.04,tRr:.15,tRf:.64,tWs:.8,tum:.84,fo:.72,wb:2.375,wr:.28,ww:.17,ef:.2,er:.07,rim:'steel',lamp:'swept',grill:'wide'};
+PMD.nexia3={art:'lacetti',lh:.15,th:.15,L:4.31,W:1.71,H:1.505,sill:.25,belt:.95,hoodF:.8,hoodR:.96,trunk:1.0,tRw:.2,tRr:.34,tRf:.6,tWs:.77,tum:.79,fo:.86,wb:2.48,wr:.3,ww:.19,ef:.2,er:.1,rim:'alloy',lamp:'swept',grill:'split'};
+PMD.captiva={art:'tracker',lh:.12,th:.14,L:4.67,W:1.85,H:1.72,sill:.42,belt:1.15,hoodF:.98,hoodR:1.12,trunk:1.25,tRw:.04,tRr:.18,tRf:.64,tWs:.8,tum:.83,fo:.9,wb:2.71,wr:.37,ww:.23,ef:.18,er:.06,rim:'alloy5',lamp:'swept',grill:'wide'};
 PMD.police=Object.assign({},PMD.lacetti,{police:1});PMD.taxi=Object.assign({},PMD.nexia,{taxi:1});
 const KSPEC={};
 function kindSpec(k){if(KSPEC[k])return KSPEC[k];const p=PMD[k],hz=(p.tWs-.01)*p.L-p.L/2,seatZ=hz-.85;
@@ -4799,7 +4802,7 @@ function realCarLo(kind,col){const p=PMD[kind],B=bodyFor(kind,0),m=B.meta,pc=p.p
  const g=new THREE.Group();g.add(new THREE.Mesh(LOCACHE[key],CM.vcolLo));
  const gl=glows(g,{bw:.95,bh:.5,tx:m.hwR-.2,ty:m.topR-.13,tz:p.L/2+.04,rx:m.hwR-.36,ry:m.topR-.18,hx:m.hwF-.22,hy:m.topF-.08,hz:p.L/2+.05});
  g.userData={wm:[],sp:[],bl:blinkers(g,{fx:m.hwF-.07,fy:m.topF-.2,fz:p.L/2+.03,rx:m.hwR-.08,ry:m.topR-.13,rz:-p.L/2-.04}),pol:null,...gl,tl:()=>{},hl:()=>{}};return g}
-const NPC_KINDS=['cobalt','cobalt','cobalt','nexia','nexia','nexia','lacetti','lacetti','damas','damas','jiguli','onix','malibu','tracker','tracker','taxi','super'],NPC_COL=[0xf3f4f6,0xf3f4f6,0xf3f4f6,0xeceff1,0xc0c4c9,0x9ca3af,0x1f2937,0x0f172a,0x1e3a8a,0x7f1d1d,0x334155,0xe5e7eb];
+const NPC_KINDS=['cobalt','cobalt','cobalt','nexia','nexia','nexia','lacetti','lacetti','damas','damas','jiguli','onix','malibu','tracker','tracker','taxi','super','spark','spark','spark','nexia3','nexia3','captiva'],NPC_COL=[0xf3f4f6,0xf3f4f6,0xf3f4f6,0xeceff1,0xc0c4c9,0x9ca3af,0x1f2937,0x0f172a,0x1e3a8a,0x7f1d1d,0x334155,0xe5e7eb,0x5b6470,0x8a1c1c,0x0f3d2e,0xd6d3c4];
 
 function wheelAt(par,x,y,z,r,w,dual){const pv=new THREE.Group(),sp=new THREE.Group();pv.position.set(x,y,z);
  const t=new THREE.Mesh(new THREE.CylinderGeometry(r,r,w,24),M.tire);t.rotation.z=PI/2;t.castShadow=true;const rm=new THREE.Mesh(new THREE.CylinderGeometry(r*.6,r*.6,w+.02,16),M.rim);rm.rotation.z=PI/2;sp.add(t,rm);
@@ -4947,6 +4950,9 @@ const CARS={
  cobalt:{n:'Cobalt',lv:2,price:2500,top:46,acc:8.6,brk:20,grip:1.02,col:0xe5e7eb,d:"Ko'chalarning eng ko'p uchraydigan mashinasi. Keng va ishonchli."},
  tracker:{n:'Tracker',lv:5,price:9000,top:52,acc:10,brk:22,grip:1.08,col:0x7f1d1d,arm:1.25,d:"Baland krossover. Mustahkam kuzov, yaxshi ko'rinish."},
  malibu:{n:'Malibu',lv:6,price:11000,top:60,acc:12,brk:25,grip:1.15,col:0x15181c,sc:[1.03,1,1.08],d:"Biznes klass sedan. Tez va qulay."},
+ spark:{n:'Spark',lv:1,price:1200,top:41,acc:7.6,brk:18,grip:.98,col:0x0e7490,d:"Kichkina va chaqqon. Tor ko'chalarda qulay, yoqilg'ini kam yeydi."},
+ nexia3:{n:'Nexia 3',lv:2,price:3200,top:47,acc:8.9,brk:20,grip:1.03,col:0x9ca3af,d:"Yangi Nexia: yumshoq yuradi, tezlanishi Nexia 2 dan yaxshiroq."},
+ captiva:{n:'Captiva',lv:7,price:16000,top:58,acc:11,brk:24,grip:1.1,col:0x15181c,arm:1.35,d:"Katta krossover. Og'ir, mustahkam va kuchli."},
  super:{n:'Lambo',lv:8,price:30000,top:82,acc:16,brk:30,grip:1.3,col:0xf59e0b,d:"Superkar: shahar qiroli. Juda tez, past va keng."}};
 const CAR_IDS=Object.keys(CARS),PAINT=[0xe5e7eb,0x15181c,0x9ca3af,0x7f1d1d,0xb8161b,0x1e3a8a,0x0e7490,0x166534,0xd97706,0x6d28d9];
 const UPG=[{k:'e',n:'Dvigatel',d:'tezlik va tezlanish'},{k:'b',n:'Tormoz',d:"to'xtash masofasi"},{k:'t',n:'Shinalar',d:'burilish va ushlash'},{k:'a',n:'Kuzov',d:'urilishga chidamlilik'}];
@@ -5819,6 +5825,9 @@ const HORN13={
  malibu:{f:[392,494],w:'sawtooth',fc:1900,q:.8,g:.085,bz:.8},
  tracker:{f:[380,470],w:'sawtooth',fc:2100,q:1,g:.095,bz:1},
  taxi:{f:[440,530],w:'sawtooth',fc:2400,q:1.2,g:.09,bz:1.2},
+ spark:{f:[452,548],w:'sawtooth',fc:2600,q:1.3,g:.085,bz:1.3},
+ nexia3:{f:[415,505],w:'sawtooth',fc:2350,q:1.1,g:.09,bz:1.1},
+ captiva:{f:[372,462],w:'sawtooth',fc:2000,q:.9,g:.1,bz:1},
  super:{f:[370,466],w:'sawtooth',fc:2800,q:1.3,g:.1,bz:1.3},
  police:{f:[466,587],w:'sawtooth',fc:2400,q:1.2,g:.095,bz:1.2},
  truck:{f:[139,175,208],w:'sawtooth',fc:1100,q:.7,g:.12,bz:1.8,air:1}};
@@ -6197,6 +6206,9 @@ function nx17Prep(){if(NX17F)return NX17;NX17F=1;const G=window.__nx17;if(!G||!G
    const qi=q?q.clone().invert():null;R[grp]={c,q,parts:groups[grp].map(b=>{const P=new Float32Array(b.P),N=new Float32Array(b.N);for(let i=0;i<P.length;i+=3){v3.set(P[i]-c.x,P[i+1]-c.y,P[i+2]-c.z);n3.set(N[i],N[i+1],N[i+2]);if(qi){v3.applyQuaternion(qi);n3.applyQuaternion(qi)}P[i]=v3.x;P[i+1]=v3.y;P[i+2]=v3.z;N[i]=n3.x;N[i+1]=n3.y;N[i+2]=n3.z}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));if(b.role.startsWith('tex:'))g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(b.U),2));if(b.role==='vc')g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(b.C),3));
     g.computeBoundingSphere();return{role:b.role,g,n:P.length/9}})}}
+  // ko'chadagi Nexialar uchun: orqa qanotsiz (zavod) bagaj qopqog'i
+  if(R.boot){const c=R.boot.c;R.bootS={c,q:null,parts:R.boot.parts.map(p=>{const g0=p.g,a=g0.attributes.position.array,keep=[];for(let i=0;i<a.length;i+=9){if((a[i+1]+a[i+4]+a[i+7])/3+c.y<1.045)keep.push(i/9)}
+    const g=new THREE.BufferGeometry();for(const nm in g0.attributes){const at=g0.attributes[nm],sz=at.itemSize,src=at.array,dst=new Float32Array(keep.length*3*sz);keep.forEach((t,j)=>{for(let q=0;q<3*sz;q++)dst[j*3*sz+q]=src[t*3*sz+q]});g.setAttribute(nm,new THREE.BufferAttribute(dst,sz))}g.computeBoundingSphere();return{role:p.role,g,n:keep.length}})}}
   // chiroqlar o'rni (o'ng/chap markazlari)
   const lamp=role=>{const out={};['body','hood','boot'].forEach(gk=>{const G2=R[gk];if(!G2)return;G2.parts.forEach(p=>{if(p.role!==role)return;const a=p.g.attributes.position.array;for(let i=0;i<a.length;i+=3){const x=a[i]+G2.c.x,y=a[i+1]+G2.c.y,z=a[i+2]+G2.c.z,s=x>0?'L':'R';const o=out[s]||(out[s]={x:0,y:0,z:0,n:0,zmax:-9,zmin:9});o.x+=x;o.y+=y;o.z+=z;o.n++;o.zmax=Math.max(o.zmax,z);o.zmin=Math.min(o.zmin,z)}})});for(const s in out){const o=out[s];o.x/=o.n;o.y/=o.n;o.z/=o.n}return out};
   const HD=lamp('head'),TL=lamp('tail');
@@ -6219,7 +6231,7 @@ function nxCar17(col,o){const X=NX17,g=new THREE.Group(),pv=new THREE.Group();pv
  const matOf=r=>r==='paint'?paint:r==='head'?head:r==='tail'?tail:r==='tlens'?tlens:r==='glass'?X.M.glass:r==='vc'?X.M.vc:X.M[r]||X.M.vc;
  const full=!!(o&&o.hero);
  const add=(par,grp,shadow)=>{const G2=X.R[grp];if(!G2)return null;const h=new THREE.Group();h.position.copy(G2.c);if(G2.q)h.quaternion.copy(G2.q);G2.parts.forEach(p=>{const m=new THREE.Mesh(p.g,grp==='int'?X.M.vcInt:matOf(p.role));m.castShadow=!!shadow&&(p.role==='paint'||p.role==='vc');m.receiveShadow=false;h.add(m)});par.add(h);return h};
- add(BB,'body',true);add(BB,'int',false);add(BB,'hood',true);add(BB,'boot',true);
+ add(BB,'body',true);add(BB,'int',false);add(BB,'hood',true);add(BB,full||!X.R.bootS?'boot':'bootS',true);
  const D={};['dlf','drf','dlr','drr'].forEach(k=>{D[k]=add(BB,k,true)});
  let swp=null;const sw=X.R.steer;if(sw){swp=new THREE.Group();swp.position.copy(sw.c);swp.quaternion.copy(sw.q);const q=new THREE.Group();sw.parts.forEach(p=>q.add(new THREE.Mesh(p.g,X.M.vcInt)));swp.add(q);swp.userData.q=q;BB.add(swp)}
  // g'ildiraklar: kuzovdan tashqarida
@@ -6354,6 +6366,21 @@ function engSnd(v,g,dt){if(!eg)return 0;const E=E17&&E17.ok?E17:null;
 function npcSkidSnd(dt){if(!skG||P.veh)return;let best=0;for(const o of VH){if(!o.slip||o.slip<.3)continue;const d=Math.hypot(o.x-cam.position.x,o.z-cam.position.z);if(d<60)best=Math.max(best,o.slip*(1-d/60))}
  if(E17&&E17.ok){skG.gain.value=0;E17.sqv+=((best>.1?.08+.2*best:0)-E17.sqv)*Math.min(1,dt*10);E17.sqG.gain.value=E17.sqv;E17.absG.gain.value=0;E17.bhG.gain.value=0;return}
  skG.gain.value+=((best>.1?.05+.1*best:0)-skG.gain.value)*Math.min(1,dt*10)}
+
+// ---------- v18: kuchliroq va haqiqiyroq signal ----------
+// Ikki diskli signal (past va baland ohang), kuchliroq ovoz, shahar binolaridan qaytgan aks-sado.
+function horn13(v,vol,dur){if(!AC)return null;const p=hornProf13(v),n=AC.currentTime,out=AC.createGain(),ws=AC.createWaveShaper(),hp=AC.createBiquadFilter(),bp=AC.createBiquadFilter(),bp2=AC.createBiquadFilter(),lp=AC.createBiquadFilter();
+ ws.curve=hornCurve13();hp.type='highpass';hp.frequency.value=p.air?90:200;bp.type='peaking';bp.frequency.value=p.fc;bp.Q.value=p.q;bp.gain.value=10;bp2.type='peaking';bp2.frequency.value=p.air?420:p.f[0]*2;bp2.Q.value=2;bp2.gain.value=5;lp.type='lowpass';lp.frequency.value=p.air?3400:6000;
+ const pre=AC.createGain();pre.gain.value=p.bz*1.35;pre.connect(ws);ws.connect(hp);hp.connect(bp);bp.connect(bp2);bp2.connect(lp);lp.connect(out);out.connect(mg);
+ // aks-sado: ~0.12 s keyin binolardan qaytgan sust nusxa
+ const dl=AC.createDelay(.5),fb=AC.createGain(),ef=AC.createBiquadFilter(),eg=AC.createGain();dl.delayTime.value=.12;fb.gain.value=.24;ef.type='lowpass';ef.frequency.value=2200;eg.gain.value=.32;out.connect(dl);dl.connect(ef);ef.connect(fb);fb.connect(dl);ef.connect(eg);eg.connect(mg);
+ const G=p.g*2.1*(vol==null?1:vol);out.gain.setValueAtTime(0,n);out.gain.linearRampToValueAtTime(G,n+(p.air?.05:.01));
+ const os=p.f.map((f,i)=>{const o=AC.createOscillator(),og=AC.createGain();o.type=p.w;o.frequency.setValueAtTime(f*(p.air?.9:.95),n);o.frequency.exponentialRampToValueAtTime(f,n+(p.air?.12:.025));o.detune.value=(i%2?5:-4);og.gain.value=1/p.f.length;o.connect(og);og.connect(pre);o.start(n);return o});
+ const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=p.air?6:32;lg.gain.value=p.air?1.5:2.6;lfo.connect(lg);os.forEach(o=>lg.connect(o.frequency));lfo.start(n);
+ const h={stop13(){const t=AC.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(0,t+(p.air?.12:.04));os.concat([lfo]).forEach(o=>{try{o.stop(t+.2)}catch(e){}});setTimeout(()=>{try{out.disconnect();eg.disconnect();fb.disconnect()}catch(e){}},1200)}};
+ if(dur)setTimeout(()=>h.stop13(),dur*1000);return h}
+// tirbandlikda: oldingi mashina yashil chiroqda turib qolsa, orqadagilar qisqa-qisqa signal chaladi (o'yinchi oldida bo'lsa)
+function npcHorn(v,d){if(!AC||d>80)return;const k=1-d/80,two=R()<.45;horn13(v,.95*k,.26+R()*.2);if(two)setTimeout(()=>{if(AC)horn13(v,.95*k,.18+R()*.12)},380+R()*150)}
 
 // ---------- asosiy sikl ----------
 let mmT=0,relT=0;
