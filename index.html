@@ -6289,14 +6289,23 @@ function squeal17(sr){const R=rng17(91),N=Math.round(1.6*sr),X=Math.round(.05*sr
   y[n]=a*(.55*Math.sin(ph)+.22*Math.sin(ph2)+.09*Math.sin(ph*3.1))+1.6*bp(nz)*a+.9*bp2(nz)}
  const out=new Float32Array(N);for(let i=0;i<N;i++)out[i]=y[i];for(let i=0;i<X;i++){const w=i/X;out[i]=out[i]*w+y[N+i]*(1-w)}
  let m=0;for(let i=0;i<N;i++)m=Math.max(m,Math.abs(out[i]));for(let i=0;i<N;i++)out[i]*=.8/m;return out}
-// starter: elektromotor g'uvillashi, har siqishda sekinlashadi, oxirida motor o't oladi
-function starter17(sr){const R=rng17(33),T=Math.round(1.05*sr),y=new Float32Array(T),cr=230/60*2;let ph=0,ph2=0,phc=0;const lp=bq17('lp',1500,.7,sr),hp=bq17('hp',60,.7,sr);
- const cat=Math.round(.78*sr);
- for(let n=0;n<T;n++){const t=n/sr;phc+=2*Math.PI*cr/sr;const comp=.5+.5*Math.cos(phc),load=Math.pow(comp,3);const f=150*(1-.25*load)*(1+.08*Math.min(1,t/.2));ph+=2*Math.PI*f/sr;ph2+=2*Math.PI*f*6.2/sr;
-  let s=(.35*((ph/Math.PI)%2-1)+.15*Math.sin(ph2))*(.6+.4*(1-load))+.12*(R()*2-1)*load;s*=Math.min(1,t/.04);if(n>cat)s*=Math.max(0,1-(n-cat)/(.12*sr));y[n]=s}
- // o't olish: 6 ta kuchli yonish
- for(let k=0;k<7;k++){const t0=cat+k*sr*(.045-.003*k);const tau=.0011*sr;for(let m=0;m<.03*sr&&t0+m<T;m++){y[Math.floor(t0+m)]+=(1.2-.1*k)*(m/tau)*Math.exp(1-m/tau)+.3*(R()*2-1)*Math.exp(-m/(.003*sr))}}
- for(let n=0;n<T;n++)y[n]=Math.tanh(1.3*hp(lp(y[n])));let m=0;for(let n=0;n<T;n++)m=Math.max(m,Math.abs(y[n]));for(let n=0;n<T;n++)y[n]*=.7/m;return y}
+// starter (v17.2): toza ohang yo'q. Starter shesternyasi taraqlashi (tish zarblari shovqini), tirsakli val har
+// siqishda sekinlashadi: "rrr-rrr-rrr" ritmi. Oxirida 2-3 yonish, keyin o'yindagi motor ovozi davom etadi.
+function starter17(sr){const R=rng17(57),T=Math.round(.95*sr),y=new Float32Array(T),endC=Math.round(.72*sr);
+ const b1=bq17('bp',420,.9,sr),b2=bq17('bp',1150,1.1,sr),lo=bq17('lp',2600,.7,sr),hp=bq17('hp',70,.7,sr),body=bq17('pk',160,1.2,sr,6),huff=bq17('lp',220,.9,sr);
+ let th=.9,tph=0,tick=0,env=0;
+ for(let n=0;n<T;n++){const t=n/sr,spin=Math.min(1,t/.09),stop=n>endC?Math.max(0,1-(n-endC)/(.05*sr)):1;
+  const comp=Math.pow(Math.max(0,Math.sin(th*2)),2),rel=Math.pow(Math.max(0,-Math.sin(th*2)),1.5);
+  const crank=(205*spin)*(1-.38*comp+.22*rel)+8;th+=2*Math.PI*crank/60/sr;
+  // shesterna tishlari: tasodifiy kuchdagi qisqa zarblar (taraqlash), tezligi aylanishga bog'liq
+  tph+=crank*12/60*10/sr;let imp=0;if(tph>=1){tph-=1;imp=(.5+.5*R())*(.6+.8*comp)}tick=tick*.82+imp;
+  const nz=R()*2-1,lev=(.45+.75*comp)*spin*stop;env+=(lev-env)*.004;
+  let s=env*(.55*b1(nz*(.4+tick))+.35*b2(nz*tick)+.5*huff(nz)*(.3+comp));
+  y[n]=body(s)}
+ // o't olish: 3 ta yonish (keyin motor halqasi davom etadi)
+ for(let k=0;k<3;k++){const t0=endC-.03*sr+k*sr*(.06-.012*k),tau=.0012*sr,a=.9+.25*k;for(let m=0;m<.05*sr&&t0+m<T;m++){const i=Math.floor(t0+m);y[i]+=a*.55*(m/tau)*Math.exp(1-m/tau)+.18*a*(R()*2-1)*Math.exp(-m/(.004*sr))}}
+ for(let n=0;n<T;n++)y[n]=Math.tanh(1.5*hp(lo(y[n])));let m=0;for(let n=0;n<T;n++)m=Math.max(m,Math.abs(y[n]));for(let n=0;n<T;n++)y[n]*=.7/m;
+ for(let n=0;n<Math.round(.012*sr);n++)y[n]*=n/(.012*sr);for(let n=Math.round(.85*sr);n<T;n++)y[n]*=Math.max(0,1-(n-.85*sr)/(.1*sr));return y}
 // tayyor halqalar to'plami
 const ERPM17=[850,1600,2700,4000,5600];
 function engBank17(sr){const B={on:[],off:[]};ERPM17.forEach((r,i)=>{B.on.push(engLoop17(r,1,sr,11+i));B.off.push(engLoop17(r,.12,sr,31+i))});B.sq=squeal17(sr);B.st=starter17(sr);return B}
@@ -6316,12 +6325,12 @@ function initEng17(){if(E17||!AC)return;E17={ok:0};const sr=22050,B={on:[],off:[
  setTimeout(run,30)}
 function e17set(p,v,tc){p.setTargetAtTime(v,AC.currentTime,tc||.04)}
 function engMute(){if(eg)eg.gain.value=0;if(intG){intG.gain.value=0;skG.gain.value=0;rdG.gain.value=0}if(E17&&E17.ok){e17set(E17.M.gain,0,.03);e17set(E17.sqG.gain,0,.03);e17set(E17.bhG.gain,0,.03)}}
-function starter(v){if(!AC||v.t==='bike'||v.t==='heli')return;if(E17&&E17.ok){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=E17.stB;g.gain.value=.55;s.connect(g);g.connect(mg);s.start(AC.currentTime+.1);v.starting=.95;v.erpm=0;return}
+function starter(v){if(!AC||v.t==='bike'||v.t==='heli')return;if(E17&&E17.ok){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=E17.stB;g.gain.value=.55;s.connect(g);g.connect(mg);s.start(AC.currentTime+.05);v.starting=.74;v.erpm=0;return}
  const n=AC.currentTime,o=AC.createOscillator(),lfo=AC.createOscillator(),lg=AC.createGain(),g=AC.createGain(),f=AC.createBiquadFilter();
  o.type='sawtooth';o.frequency.value=95;lfo.type='square';lfo.frequency.value=11;lg.gain.value=.05;f.type='lowpass';f.frequency.value=900;g.gain.value=.07;lfo.connect(lg);lg.connect(g.gain);o.connect(f);f.connect(g);g.connect(mg);
  o.start(n+.15);lfo.start(n+.15);o.stop(n+.85);lfo.stop(n+.85);g.gain.setValueAtTime(.07,n+.75);g.gain.linearRampToValueAtTime(0,n+.85);v.starting=.85;v.erpm=0}
 function engSnd(v,g,dt){if(!eg)return 0;const E=E17&&E17.ok?E17:null;
- if(v.starting>0){v.starting-=dt;eg.gain.value=0;if(intG)intG.gain.value=0;if(E)e17set(E.M.gain,0,.02);if(v.starting<=0)v.erpm=1700;return 1}const s=v.sp,sp=Math.abs(v.v)/s.top,tr=v.t==='truck',k=v.ck||'';
+ if(v.starting>0){v.starting-=dt;eg.gain.value=0;if(intG)intG.gain.value=0;if(E)e17set(E.M.gain,0,.02);if(v.starting<=0)v.erpm=E?1350:1700;return 1}const s=v.sp,sp=Math.abs(v.v)/s.top,tr=v.t==='truck',k=v.ck||'';
  if(v.gear==null)v.gear=1;let gi=v.gear;if(GR!=='D')gi=1;else{while(gi<5&&sp>GEARS[gi]*.97)gi++;while(gi>1&&sp<GEARS[gi-1]*.78)gi--}
  if(gi!==v.gear){if(gi>v.gear){v.shf=.2;if(E)noiseHP(.05,170,.07,0,'lowpass')}v.gear=gi}
  const lo=GEARS[gi-1],hi=GEARS[gi],fr=cl((sp-lo*.78)/(hi-lo*.78),0,1),idle=GR==='N'||GR==='P'||(sp<.012&&!g);
