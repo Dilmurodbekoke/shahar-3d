@@ -1,4 +1,4 @@
-# SHAHAR 3D v8: litsenziyalar va mualliflar (credits)
+# SHAHAR 3D v19: litsenziyalar va mualliflar (credits)
 
 O'yindagi har bir qism qayerdan olingani va pullik ilovada ishlatish mumkinligi.
 
@@ -12,14 +12,25 @@ O'yindagi har bir qism qayerdan olingani va pullik ilovada ishlatish mumkinligi.
 | Barcha ovozlar (motor, tormoz chiyillashi, sirena, signal, musiqa) | O'yin kodida Web Audio bilan sintez qilingan, ovoz fayli yo'q | O'zimizniki | Mumkin |
 | Ayol odam modeli (HF) | Mixamo (Adobe), "Ch03" | Mixamo shartlari: o'yinlarda bepul, model faylini alohida tarqatish mumkin emas | Mumkin (o'yin ichida) |
 | Yurish/yugurish animatsiyalari (HA) | three.js misolidagi Soldier.glb (Mixamo animatsiyalari) | Mixamo shartlari | Mumkin (o'yin ichida) |
-| Erkak odam modeli (HM) | Ready Player Me avatari | Odatda CC BY-NC 4.0 (tijoriy emas) | **XAVFLI.** Pullik yoki reklamali ilovadan oldin almashtirish kerak. Yechim: Mixamo'dan bepul erkak personaj (Adobe akkaunti bilan) yoki o'zimiz yasagan odam |
+| Erkak odam modeli (HM, v19 dan) | "Paul - LOD Man character", Egunoff (https://sketchfab.com/egunoff). O'yin skeleti nomlari berilgan, kiyim teksturasi och rangga o'tkazilgan | CC-BY-4.0 | Mumkin, muallif nomi yozilishi kerak |
+| Chevrolet Spark modeli (v19) | "Chevrolet Spark", Ddiaz Design (https://sketchfab.com/ddiaz-design) | CC-BY-NC-SA-4.0 | **Faqat bepul o'yinda.** Pullik yoki reklamali ilovada ishlatib bo'lmaydi |
+| Gentra modeli (v19) | uzb_rx7 (Sketchfab) | CC-BY-4.0 | Mumkin, muallif nomi bilan |
+| Damas modeli (v19) | own.guest (Sketchfab) | CC-BY-4.0 | Mumkin, muallif nomi bilan |
+| Politsiya mashinasi (v19) | Honda Civic politsiya modeli, tarenrafebuwy (Sketchfab). Yozuvlari POLITSIYA va 102 ga almashtirilgan | CC-BY-4.0 | Mumkin, muallif nomi bilan |
+| Ferrari SF90 modeli (v19) | Ddiaz Design (https://sketchfab.com/ddiaz-design) | CC-BY-4.0 | Model mumkin, lekin Ferrari nomi va belgisi savdo belgisi (pastda) |
+| Kupe modeli (v19) | "2006 Chevrolet Cobalt LT", Ddiaz Design (https://sketchfab.com/ddiaz-design). O'yinda "Kupe" deb nomlangan | CC-BY-4.0 | Mumkin, muallif nomi bilan |
+| Enduro velosiped (v19) | "Enduro bicycle DH", Res1n (https://sketchfab.com/Res1n) | CC-BY-4.0 | Mumkin, muallif nomi bilan |
+| Merlin Mk2 vertolyoti (v19) | "Merlin MK2 Helicopter", sudreyskr (https://sketchfab.com/sudreyskr) | CC-BY-4.0 | Mumkin, muallif nomi bilan |
+| Vertolyot maydonchasi (v19) | "Heliport helicopter", adventurer (https://sketchfab.com/ahmagh2e) | CC-BY-4.0 | Mumkin, muallif nomi bilan |
+| Qishki kiyimdagi ayol (v19) | "Winter Phone Check", Grauwolf (https://sketchfab.com/Grauwolf) | CC-BY-4.0 | Mumkin, muallif nomi bilan |
 
 ## Play Market uchun ehtiyot bo'lish kerak bo'lgan joylar
 
-1. **Mashina nomlari.** Nexia, Lacetti, Malibu, Onix, Damas (GM/Chevrolet/Daewoo) va Jiguli (AvtoVAZ) savdo belgilari. Kuzov shakli o'xshash bo'lishi muammo emas, lekin nomlar va logotiplar Google Play'da shikoyat yoki rad etishga sabab bo'lishi mumkin. Logotip qo'yilmagan. Do'konga qo'yishdan oldin garajdagi nomlarni o'zgartirish tavsiya qilinadi (masalan "Neksi", "Laset", "Damaschi").
-2. **Erkak odam modeli** (yuqorida).
+1. **Mashina nomlari.** Ferrari, Nexia, Lacetti, Malibu, Onix, Damas (GM/Chevrolet/Daewoo) va Jiguli (AvtoVAZ) savdo belgilari. Kuzov shakli o'xshash bo'lishi muammo emas, lekin nomlar va logotiplar Google Play'da shikoyat yoki rad etishga sabab bo'lishi mumkin. Logotip qo'yilmagan. Do'konga qo'yishdan oldin garajdagi nomlarni o'zgartirish tavsiya qilinadi (masalan "Neksi", "Laset", "Damaschi").
+2. **Spark modeli** faqat tijoriy bo'lmagan o'yinda ishlatiladi (yuqorida). Erkak odam modeli v19 da CC-BY modelga almashtirildi.
 3. **three.js MIT matni** ilova ichida (Sozlamalar > Haqida) ko'rsatilishi kerak.
 
 ## O'zgartirishlar
+- v19 (2026-12-31): foydalanuvchi yuborgan Sketchfab modellari qo'shildi (yuqoridagi jadvalda mualliflari). Modellar soddalashtirilgan va siqilgan (meshopt, webp). Hammasi CC-BY: o'yinda yoki shu faylda muallif nomini ko'rsatish shart.
 - v17 (2026-12-31): yaqindagi Nexialar uchun egasi bergan Nexia 2 .glb modeli qo'shildi. Motor ovozi endi har bir silindr yonishidan yasaladi (hali ham fayl yo'q).
 - v8 (2026-12-26): Ferrari modeli olib tashlandi (savdo belgisi va 3.5 MB hajm). Barcha mashinalar o'yin kodida yasaladi.
