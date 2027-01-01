@@ -1,4 +1,4 @@
-# SHAHAR 3D v19: litsenziyalar va mualliflar (credits)
+# SHAHAR 3D v20: litsenziyalar va mualliflar (credits)
 
 O'yindagi har bir qism qayerdan olingani va pullik ilovada ishlatish mumkinligi.
 
@@ -31,6 +31,7 @@ O'yindagi har bir qism qayerdan olingani va pullik ilovada ishlatish mumkinligi.
 3. **three.js MIT matni** ilova ichida (Sozlamalar > Haqida) ko'rsatilishi kerak.
 
 ## O'zgartirishlar
+- v20 (2027-01-01): yangi model yo'q; Damas g'ildiragi, signallar va har mashinaning boshqaruvi tuzatildi (mualliflar o'zgarmadi).
 - v19 (2026-12-31): foydalanuvchi yuborgan Sketchfab modellari qo'shildi (yuqoridagi jadvalda mualliflari). Modellar soddalashtirilgan va siqilgan (meshopt, webp). Hammasi CC-BY: o'yinda yoki shu faylda muallif nomini ko'rsatish shart.
 - v17 (2026-12-31): yaqindagi Nexialar uchun egasi bergan Nexia 2 .glb modeli qo'shildi. Motor ovozi endi har bir silindr yonishidan yasaladi (hali ham fayl yo'q).
 - v8 (2026-12-26): Ferrari modeli olib tashlandi (savdo belgisi va 3.5 MB hajm). Barcha mashinalar o'yin kodida yasaladi.
