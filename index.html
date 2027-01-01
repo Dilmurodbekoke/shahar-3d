@@ -4291,7 +4291,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <button class="big" id="mFree">DAVOM ETISH</button>
  <div class="grid"><button class="big g" id="jTaxi">🚕 TAKSI</button><button class="big g" id="jCargo">🚚 YUK</button><button class="big g" id="jCour">🚲 KURYER</button><button class="big g" id="jDam">🚐 DAMAS YUK</button><button class="big g" id="jRace">🏁 KO'CHA POYGASI</button><button class="big g" id="mMis">🎯 MISSIYALAR</button><button class="big g" id="mGar">🚗 GARAJ</button><button class="big g" id="mDay">🎁 KUNLIK</button><button class="big g" id="mSet">⚙ SOZLAMA</button><button class="big g" id="mHome">🏠 BOSH MENYU</button></div>
  <button class="big g" id="mEnd" style="display:none">ISHNI TUGATISH</button><button class="big g" id="mRst" style="background:#3f1d1d">↻ QAYTA BOSHLASH</button></div></div>
-<div class="ps" id="set"><div class="card"><h1>SOZLAMALAR <small style="font-size:11px;color:#9ca3af">v27</small></h1>
+<div class="ps" id="set"><div class="card"><h1>SOZLAMALAR <small style="font-size:11px;color:#9ca3af">v28</small></h1>
  <div class="row">Grafika sifati<select id="sQ"><option value="auto">Avto</option><option value="low">Past (tez)</option><option value="mid">O'rta</option><option value="high">Yuqori</option></select></div>
  <div class="row">Umumiy ovoz<input type="range" id="sVol" min="0" max="1" step=".05"></div>
  <div class="row">Musiqa ovozi<input type="range" id="sMus" min="0" max="1" step=".05"></div>
@@ -4307,7 +4307,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
  <small>Rul burilish kuchi: kichik son — sekinroq buriladi. Javob tezligi: katta son — rul tezroq aylanadi. Muvozanat: manfiy — chapga kuchliroq, musbat — o'ngga. Telefon qotsa grafikani "Past" qiling.<br>Kompyuter: W/S yoki ↑/↓ — gaz/tormoz (orqaga avtomatik), A/D — rul, E — minish/tushish, H — signal, L — fara, F — yoqilg'i, Space/Shift — vertolyotda yuqori/past, Shift — yugurish, Q — musht, X — otish, Space — qo'l tormozi (mashinada), M — xarita, Esc — menyu.</small>
  <button class="big" id="sClose">YOPISH</button></div></div>
 <div class="ps" id="res"><div class="card" id="resc" style="text-align:center"></div></div>
-<div class="ps" id="title"><div class="tbox"><div class="logo">SHAHAR <span>3D</span></div><div class="tsub">Ochiq dunyo • 7 ta haqiqiy mashina, vertolyot va velosiped • Naymancha va Kumushkent xaritasi, haqiqiy uylar • v27</div><div class="tinfo"><span id="tlv">Daraja 1</span><span id="tcash">$0</span><span id="tcoin">🪙 0/40</span></div>
+<div class="ps" id="title"><div class="tbox"><div class="logo">SHAHAR <span>3D</span></div><div class="tsub">Ochiq dunyo • 7 ta haqiqiy mashina, vertolyot va velosiped • Naymancha va Kumushkent xaritasi, haqiqiy uylar • v28</div><div class="tinfo"><span id="tlv">Daraja 1</span><span id="tcash">$0</span><span id="tcoin">🪙 0/40</span></div>
  <button class="big" id="tPlay" style="font-size:16px;padding:13px">▶ O'YNASH</button><div class="grid2"><button class="big g" id="tMis">🎯 MISSIYALAR</button><button class="big g" id="tGar">🚗 GARAJ</button><button class="big g" id="tDay">🎁 KUNLIK</button><button class="big g" id="tSet">⚙ SOZLAMA</button></div></div></div>
 <div class="ps" id="mlist"><div class="card wide"><h1>MISSIYALAR <small id="mlinfo" style="display:inline;font-size:11px"></small></h1><div class="mgrid" id="mlg"></div><button class="big g" id="mlClose">YOPISH</button></div></div>
 <div class="ps" id="brief"><div class="card" id="briefc"></div></div>
@@ -7850,7 +7850,7 @@ function flush24(){const H=H24;if(!H)return;const T=tx24(),T2=tx25(),T3=tx26(),M
 // 6) Boshqa qishloqlar (Kumushkent, Qorateri, Qiyot va h.k.): OSM'da "turar joy" deb belgilangan hududlarda ko'cha bo'yiga uylar.
 //    Aniq joylashuvi yo'q (faqat Naymancha sun'iy yo'ldosh rasmidan), shuning uchun o'yin o'zi joylashtiradi. Yaqin atrofdagina yasaladi, uzoqlashsangiz olib tashlanadi.
 var VIL27=null,CK27;
-function ck24(x,z,m){const H=b24(),S=CK27||300,k=Math.floor(x/S)+'_'+Math.floor(z/S);let c=H.ch[k];if(!c)c=H.ch[k]={};let b=c[m];if(!b)b=c[m]={P:[],N:[],U:[],C:[]};return b}
+function ck24(x,z,m){const H=b24(),S=CK27||600,k=Math.floor(x/S)+'_'+Math.floor(z/S);let c=H.ch[k];if(!c)c=H.ch[k]={};let b=c[m];if(!b)b=c[m]={P:[],N:[],U:[],C:[]};return b}
 function vil27Init(){const D=window.OSM22;if(!D||!G22)return;const pip=(x,z,p)=>{let c=false;const n=p.length>>1;for(let i=0,j=n-1;i<n;j=i++){const x1=p[2*i],z1=p[2*i+1],x2=p[2*j],z2=p[2*j+1];if((z1>z)!==(z2>z)&&x<(x2-x1)*(z-z1)/(z2-z1)+x1)c=!c}return c};
  const bb=p=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(let i=0;i<p.length;i+=2){a=Math.min(a,p[i]);b=Math.max(b,p[i]);c=Math.min(c,p[i+1]);d=Math.max(d,p[i+1])}return[a,b,c,d]};
  const RES=D.A.filter(a=>a[0]==='residential'&&a[1]!=='Naymancha').map(a=>({p:a[2],b:bb(a[2])})),BAN=D.A.filter(a=>a[0]!=='residential').map(a=>({p:a[2],b:bb(a[2])}));
@@ -7906,7 +7906,7 @@ function menu27(){const T=$('title');if(!T||T.dataset.v27)return;T.dataset.v27=1
  .m27a{width:38px;flex:none;padding:8px 0;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#1e293b;color:#fff;font:900 14px sans-serif}
  .m27n{flex:1;text-align:center;font:900 13px sans-serif;color:#fff;letter-spacing:0}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}.grid3 .big{margin-top:0;padding:9px 4px;font-size:12px}
  #set.lite .row.full27,#set.lite small.full27{display:none}#help27 .card{font-size:13px;line-height:1.5}#help27 b{color:#fbbf24}`;document.head.appendChild(st);
- const sub=box.querySelector('.tsub');if(sub)sub.textContent=(OSM22?'Oqdaryo: Naymancha, Kumushkent va 15 ta qishloq':'Katta shahar: Registon, Shohi Zinda, vertolyot')+' • 7 ta haqiqiy mashina • v27';
+ const sub=box.querySelector('.tsub');if(sub)sub.textContent=(OSM22?'Oqdaryo: Naymancha, Kumushkent va 15 ta qishloq':'Katta shahar: Registon, Shohi Zinda, vertolyot')+' • 7 ta haqiqiy mashina • v28';
  const info=box.querySelector('.tinfo');const mr=document.createElement('div');mr.className='m27r';mr.innerHTML='<b>XARITA</b><button class="m27c" data-m="osm">🏡 Naymancha</button><button class="m27c" data-m="city">🏙 Shahar</button>';
  const cr=document.createElement('div');cr.className='m27r';cr.innerHTML='<b>MASHINA</b><button class="m27a" data-d="-1">◀</button><span class="m27n" id="m27car"></span><button class="m27a" data-d="1">▶</button>';
  info.after(mr);mr.after(cr);
@@ -7918,7 +7918,7 @@ function menu27(){const T=$('title');if(!T||T.dataset.v27)return;T.dataset.v27=1
  const g2=box.querySelector('.grid2');if(g2){g2.className='grid3';const tg=$('tGar');if(tg)tg.textContent='🔧 GARAJ / TUNING';const hb=document.createElement('button');hb.className='big g';hb.id='tHelp';hb.textContent='🎮 BOSHQARUV';hb.onclick=()=>{snd();help27()};g2.appendChild(hb);
   const jb=document.createElement('button');jb.className='big g';jb.id='tJobs';jb.textContent='💼 ISHLAR';jb.onclick=()=>{snd();playFree();setTimeout(()=>{try{openMenu()}catch(e){}},60)};g2.appendChild(jb)}
  // sozlamalar: o'yin vaqtida faqat keraklilari
- ['sQ','sMusT','sFile','sFps','sTraf','sBal','sSpd'].forEach(id=>{const e=$(id);const r=e&&e.closest('.row');if(r)r.classList.add('full27')});const sm=$('set').querySelector('small');if(sm)sm.classList.add('full27');
+ ['sMusT','sFile','sFps','sTraf','sBal','sSpd'].forEach(id=>{const e=$(id);const r=e&&e.closest('.row');if(r)r.classList.add('full27')});const sm=$('set').querySelector('small');if(sm)sm.classList.add('full27');
  const ms=$('mSet');if(ms)ms.onclick=()=>{snd();$('set').classList.add('lite','s')};const ts=$('tSet');if(ts)ts.onclick=()=>{snd();$('set').classList.remove('lite');$('set').classList.add('s')};
  const ot=showTitle;showTitle=function(){ot.apply(this,arguments);try{carName()}catch(e){}}}
 var HELP27;function help27(){if(!HELP27){HELP27=document.createElement('div');HELP27.className='ps';HELP27.id='help27';HELP27.innerHTML=`<div class="card"><h1>BOSHQARUV</h1>
@@ -8047,6 +8047,48 @@ function kin27(v,g){const q=[],f=[Math.sin(v.yaw),Math.cos(v.yaw)],gx=(g.out[0]+
  const P=(a,b,c,d,t)=>{const t2=t*t,t3=t2*t;return[0,1].map(k=>.5*((2*b[k])+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t2+(-a[k]+3*b[k]-3*c[k]+d[k])*t3))};
  for(let i=0;i<C.length-1;i++){const a=C[Math.max(0,i-1)],b=C[i],c=C[i+1],d=C[Math.min(C.length-1,i+2)];for(let t=0;t<1;t+=.08)q.push(P(a,b,c,d,t))}q.push(C[C.length-1]);
  const cum=[0];for(let i=1;i<q.length;i++)cum.push(cum[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]));return{pts:q,cum,L:cum[cum.length-1],s:0,sp:Math.abs(v.v)}}
+// ===== v28: telefon uchun barqarorlik =====
+// ilova yopilganda yoki boshqa ilovaga o'tilganda: ovoz to'xtaydi, o'yin pauzaga tushadi
+var HID28=0;
+function hide28(){if(HID28)return;HID28=1;try{if(typeof hornOff==='function')hornOff();if(typeof engMute==='function')engMute()}catch(e){}
+ try{if(AC&&AC.state==='running')AC.suspend()}catch(e){}try{if(typeof aud!=='undefined'&&aud&&!aud.paused){aud.pause();aud._p28=1}}catch(e){}
+ try{if(state==='play'&&typeof openMenu==='function')openMenu()}catch(e){}try{if(typeof flushSave==='function')flushSave()}catch(e){}}
+function show28(){if(!HID28)return;HID28=0;try{if(AC&&AC.state==='suspended'&&state!=='play')AC.resume()}catch(e){}try{if(typeof aud!=='undefined'&&aud&&aud._p28){aud._p28=0;aud.play().catch(()=>{})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hide28();else show28()});
+window.addEventListener('pagehide',hide28);window.addEventListener('blur',()=>{if(document.hidden)hide28()});
+// avtomatik grafika: bitta qisqa qotish (masalan qishloq yuklanishi) sifatni tushirib yubormasin; 4 marta ketma-ket sekin bo'lsa (6 soniya) bir pog'ona pasayadi
+var AQ28={slow:0,n:0};
+function aq28(fps){if(fps<30&&DRS<=.7)AQ28.slow++;else AQ28.slow=0;if(AQ28.slow>=4&&QL<3&&AQ28.n<2){AQ28.slow=0;AQ28.n++;QL++;DRS=.9;try{applyQ()}catch(e){}try{AMB.splice([22,20,16,12][QL]||12)}catch(e){}toast('⚙️ Grafika telefoningizga moslandi',2200)}}
+// yashirin tangalar: katta shahar va Naymancha xaritasi natijasi alohida saqlanadi (avval aralashib ketardi)
+var NAYC28=null;
+(function(){if(OSM22)return;NAYC28=SAVE.coins||'';SAVE.coins=SAVE.coinsC||'';FC.forEach((c,i)=>{c.got=SAVE.coins[i]==='1';if(c.got&&c.m)c.m.visible=false})})();
+function flushSave(){if(!saveDirty)return;saveDirty=0;let c=null;if(NAYC28!==null){c=SAVE.coins;SAVE.coinsC=c;SAVE.coins=NAYC28}try{localStorage.setItem(SKEY,JSON.stringify(SAVE))}catch(e){}if(c!==null)SAVE.coins=c}
+// ko'cha mashinalari: chorrahada ikki mashina bir-birini kutib qolsa, 6 soniyadan keyin biri o'tib ketadi
+(function(){if(typeof jBusy22!=='function')return;const jb=jBusy22;jBusy22=function(v,a){if(a.jf28>0){a.jf28--;return false}const r=jb.apply(this,arguments);
+ if(r&&Math.abs(v.v)<.3){a.jw28=(a.jw28||0)+1;if(a.jw28>24){a.jw28=0;a.jf28=16;return false}}else if(!r)a.jw28=0;return r}})();
+// uzoq (18 s) qimirlamay qolgan ko'cha mashinasi: o'yinchi ko'rmaydigan joyda bo'lsa boshqa yo'lga ko'chiriladi
+var RM28=[];
+(function(){const ns=npcStep;npcStep=function(v,dt){const r=ns.apply(this,arguments);const a=v.ai;if(!OSM22||!a||!v.npc||v.fam23||v.t==='police')return r;
+ if(Math.abs(v.v)<.3&&!(a.hold>0)&&!(TLE22&&TLE22[a.e]&&a.mode==='seg'&&G22.E[a.e].len-a.s<14))a.stk28=(a.stk28||0)+dt;else a.stk28=0;
+ if(a.stk28>18){a.stk28=12;const o=P.veh||P,far=Math.hypot(v.x-o.x,v.z-o.z);let scr=true;try{scr=onScr23(v)}catch(e){}if(far>60||(!scr&&far>25))RM28.push(v);else{a.ign=3}}return r}})();
+function rm28Tick(){if(!RM28.length)return;const L=RM28.splice(0);for(const v of L){if(VH.indexOf(v)<0||P.veh===v||(P.enter&&P.enter.v===v)||(typeof JD14!=='undefined'&&JD14&&JD14.v===v))continue;if(typeof SR21!=='undefined'&&SR21&&SR21.v===v)continue;if(MS&&MS.vehs&&MS.vehs.indexOf(v)>=0)continue;try{if(v.ai&&v.ai.slot)v.ai.slot.occ=null;if(v.ai)v.ai.stk28=0;spawnNPC(v,90,230)}catch(e){}}}
+(function(){const tu=tlUpdate;tlUpdate=function(){const r=tu.apply(this,arguments);try{rm28Tick()}catch(e){}return r}})();
+// yangi spidometr: mashinada tezlik strelkasi va aylanish (obarot) yoyi, raqam ichida
+var GAU28=null,GT28=0;
+function gau28Tick(dt){const sp=$('spd');if(!sp)return;const v=P.veh,car=!!(v&&v.t!=='bike'&&v.t!=='heli'&&state==='play');
+ if(!GAU28){try{GAU28=document.createElement('canvas');GAU28.id='gau28';GAU28.width=168;GAU28.height=92;GAU28.style.cssText='display:none;width:100%;height:auto;margin:-1px auto 0';sp.insertBefore(GAU28,sp.firstChild)}catch(e){GAU28=0}}
+ if(!GAU28)return;const on=car&&GH>=300;if(GAU28._on!==on){GAU28._on=on;GAU28.style.display=on?'block':'none';const b=$('sv');if(b)b.style.display=on?'none':''}if(!on)return;
+ GT28-=dt;if(GT28>0)return;GT28=1/15;const g=GAU28.getContext('2d');if(!g)return;const W=168,cx=84,cy=84,R=72,PI1=Math.PI;g.clearRect(0,0,W,92);
+ const top=Math.max(30,((v.sp&&v.sp.top)||40)*3.6),kmh=Math.abs(v.v)*3.6,f=Math.min(1,kmh/top);g.lineCap='round';
+ g.lineWidth=9;g.strokeStyle='rgba(255,255,255,.13)';g.beginPath();g.arc(cx,cy,R,PI1,2*PI1);g.stroke();
+ const gr=g.createLinearGradient(12,0,156,0);gr.addColorStop(0,'#22c55e');gr.addColorStop(.55,'#facc15');gr.addColorStop(1,'#ef4444');g.strokeStyle=gr;if(f>.005){g.beginPath();g.arc(cx,cy,R,PI1,PI1+PI1*f);g.stroke()}
+ g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.55)';for(let i=0;i<=10;i++){const a=PI1+PI1*i/10,c=Math.cos(a),s=Math.sin(a),l=i%5?13:18;g.beginPath();g.moveTo(cx+c*(R-9),cy+s*(R-9));g.lineTo(cx+c*(R-l),cy+s*(R-l));g.stroke()}
+ const er=v.erpm!=null?v.erpm:800+f*4800,rpm=Math.min(1,Math.max(0,(er-600)/6000));g.lineWidth=4;g.strokeStyle=rpm>.82?'#ef4444':'#60a5fa';g.beginPath();g.arc(cx,cy,R-25,PI1,PI1+PI1*Math.max(.01,rpm));g.stroke();
+ const an=PI1+PI1*f;g.lineWidth=3;g.strokeStyle='#fde68a';g.beginPath();g.moveTo(cx+Math.cos(an)*10,cy+Math.sin(an)*10);g.lineTo(cx+Math.cos(an)*(R-5),cy+Math.sin(an)*(R-5));g.stroke();
+ g.fillStyle='#fde68a';g.font='900 30px Arial, sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.fillText(String(Math.round(kmh)),cx,cy-6)}
+(function(){const tu=tlUpdate;tlUpdate=function(dt){const r=tu.apply(this,arguments);try{gau28Tick(typeof dt==='number'?dt:1/30)}catch(e){}return r}})();
+// yengil kino ko'rinishi: ekran chetlari biroz qoraygan (vinyetka), tugmalarga ta'sir qilmaydi
+(function(){try{const vv=$('v');if(!vv||!vv.parentNode)return;const d=document.createElement('div');d.id='vig28';d.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 58%,rgba(0,0,0,.26) 100%)';vv.parentNode.insertBefore(d,vv.nextSibling)}catch(e){}})();
 
 // ---------- asosiy sikl ----------
 let mmT=0,relT=0;
@@ -8073,11 +8115,11 @@ let last=performance.now();
 function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-last)/1000);last=ts;
  if(state==='play')update(dt);else if(state==='title'||state==='garage')idleTick(dt);else if(state==='shop')shopTick16(dt);
  if(state==='shop'&&SH16)ren.render(SH16.scene,SH16.cam);else ren.render(scene,cam);fpsTick11(dt);
- if(CFG.q==='auto'&&state==='play'){fpsN++;fpsT+=dt;if(fpsT>=1.5){const fps=fpsN/fpsT;fpsN=0;fpsT=0;let nd=DRS;if(fps<46)nd=Math.max(.7,DRS-(fps<32?.12:.06));else if(fps>55)nd=Math.min(1,DRS+.05);if(nd!==DRS){DRS=nd;ren.setPixelRatio(PRB*DRS);ren.setSize(GW,GH)}if(fps<30&&DRS<=.7&&QL<3){QL++;DRS=.9;applyQ()}}}}
+ if(CFG.q==='auto'&&state==='play'){fpsN++;fpsT+=dt;if(fpsT>=1.5){const fps=fpsN/fpsT;fpsN=0;fpsT=0;let nd=DRS;if(fps<46)nd=Math.max(.7,DRS-(fps<32?.12:.06));else if(fps>55)nd=Math.min(1,DRS+.05);if(nd!==DRS){DRS=nd;ren.setPixelRatio(PRB*DRS);ren.setSize(GW,GH)}aq28(fps)}}}
 // ---------- boshlash ----------
 setTL(tlState());{const hr=new Date().getHours();if(hr>=19||hr<6)setNight(1,1)}ui();gUI();
 $('loading').style.display='none';dailyInit();hudLv();showTitle();
-window.__t={update,P,VH,get HERO(){return HERO},K,KB,W,POL,AMB,STATIONS,state:()=>state,setState:s=>state=s,startMission,hurt,hit,vHit,MISS,SAVE,get MS(){return MS},fire,openGarage,closeGarage,showTitle,playFree,openMList,openDaily,endMission,driveStep,startJob,JB:()=>JB,CASH:()=>CASH,board,exitV,nearV,setG,setNight,startEnter,tlState,pedJ:(x,y)=>{jx=x;jy=y},act:()=>$('act').onclick(),DOOROK,BLK,addStar,restart,spawnPolice,doPunch,QL:()=>QL,get E17(){return E17},get NX17(){return NX17},get RC19(){return RC19},rcPrep19,get SR21(){return SR21},get JB21(){return JB},get CASH21(){return CASH},get HERO21(){return HERO},srStart21,srFind21,startJob,ypx21,tune21,tun21Click,paint21,fT21,heroSpec,addCash,BLK21:()=>BLK,v21Step,wheels21,endJob,HS23:()=>HS23,V25R:()=>V25R,GT25:()=>GT25,SIG25,sigSet25,fam23Tick,COPS27:()=>COPS27,BUST27,busted27,polStep,fol22,ui27Fix,VIL27:()=>VIL27,vil27Tick,CARS,NPC_KINDS,hiOpen23,shopClose16,state:()=>state,get G22(){return G22},near22,path22,spawnNPC,trav22,rndStop,LBL22:()=>LBL22,TL22:()=>TL22,FC,MTY,mapC,nxUse17,nx17Prep,get KS(){return KSPEC},get JD(){return JD14},jdStart14,shopOpen16,shopClose16,shopBuy16,SHOP15,get SH16(){return SH16},ren,setMood15,setWet15,RAD15,MOOD:()=>MOOD15,scene,mkV,PMD,CARS,ped,setHeroCar,get HUM(){return HUM},createHuman,AMB,startEnter,WET:()=>WET15,NM15,cam,get MS(){return MS},DR};
+window.__t={update,P,VH,get HERO(){return HERO},K,KB,W,POL,AMB,STATIONS,state:()=>state,setState:s=>state=s,startMission,hurt,hit,vHit,MISS,SAVE,get MS(){return MS},fire,openGarage,closeGarage,showTitle,playFree,openMList,openDaily,endMission,driveStep,startJob,JB:()=>JB,CASH:()=>CASH,board,exitV,nearV,setG,setNight,startEnter,tlState,pedJ:(x,y)=>{jx=x;jy=y},act:()=>$('act').onclick(),DOOROK,BLK,addStar,restart,spawnPolice,doPunch,QL:()=>QL,get E17(){return E17},get NX17(){return NX17},get RC19(){return RC19},rcPrep19,get SR21(){return SR21},get JB21(){return JB},get CASH21(){return CASH},get HERO21(){return HERO},srStart21,srFind21,startJob,ypx21,tune21,tun21Click,paint21,fT21,heroSpec,addCash,BLK21:()=>BLK,v21Step,wheels21,endJob,HS23:()=>HS23,V25R:()=>V25R,GT25:()=>GT25,SIG25,sigSet25,fam23Tick,COPS27:()=>COPS27,BUST27,busted27,polStep,fol22,ui27Fix,VIL27:()=>VIL27,vil27Tick,CARS,NPC_KINDS,hiOpen23,shopClose16,hide28,show28,FC,SAVE28:()=>SAVE,flushSave,NAYC28:()=>NAYC28,AC28:()=>AC,GAU28:()=>GAU28,state:()=>state,get G22(){return G22},near22,path22,spawnNPC,trav22,rndStop,LBL22:()=>LBL22,TL22:()=>TL22,FC,MTY,mapC,nxUse17,nx17Prep,get KS(){return KSPEC},get JD(){return JD14},jdStart14,shopOpen16,shopClose16,shopBuy16,SHOP15,get SH16(){return SH16},ren,setMood15,setWet15,RAD15,MOOD:()=>MOOD15,scene,mkV,PMD,CARS,ped,setHeroCar,get HUM(){return HUM},createHuman,AMB,startEnter,WET:()=>WET15,NM15,cam,get MS(){return MS},DR};
 requestAnimationFrame(loop);
 }
 
