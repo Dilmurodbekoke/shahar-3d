@@ -1,4 +1,4 @@
-# SHAHAR 3D v21: litsenziyalar va mualliflar (credits)
+# SHAHAR 3D v22: litsenziyalar va mualliflar (credits)
 
 O'yindagi har bir qism qayerdan olingani va pullik ilovada ishlatish mumkinligi.
 
@@ -9,6 +9,7 @@ O'yindagi har bir qism qayerdan olingani va pullik ilovada ishlatish mumkinligi.
 | Barcha mashinalar (Nexia, Lacetti, Malibu, Onix, Jiguli, Damas, politsiya, taksi) | O'yin kodida yasalgan (carGen.js), tashqi model yo'q | O'zimizniki | Mumkin |
 | Yaqindan ko'rinadigan Nexia 2 modeli (v17) | Egasi taqdim etgan .glb (GTA SA uchun yasalgan mod; asl nomerida "ItsDiyor" yozuvi bor edi, muallif shu bo'lishi mumkin). O'yin uchun soddalashtirilgan, motor qismlari olib tashlangan | Ruxsat noma'lum | **Ehtiyot bo'ling.** Muallifdan ruxsat olish yoki o'z modelingizga almashtirish kerak |
 | Shahar, binolar, daraxtlar, yo'llar | O'yin kodida yasalgan | O'zimizniki | Mumkin |
+| Naymancha va Kumushkent xaritasi (v22): yo'llar, mahalla chegaralari, qabristonlar, ariq/daryo, binolar va joy nomlari | © OpenStreetMap contributors (https://www.openstreetmap.org/copyright). Egasi yuklab bergan map.osm faylidan o'yin uchun ajratilgan | ODbL 1.0 (Open Database License) | Mumkin. O'yinda "© OpenStreetMap contributors" yozuvi ko'rinib turishi kerak (o'yinda bor). Xarita ma'lumotining o'zgartirilgan nusxasi tarqatilsa, u ham ODbL ostida bo'ladi |
 | Barcha ovozlar (motor, tormoz chiyillashi, sirena, signal, musiqa) | O'yin kodida Web Audio bilan sintez qilingan, ovoz fayli yo'q | O'zimizniki | Mumkin |
 | Ayol odam modeli (HF) | Mixamo (Adobe), "Ch03" | Mixamo shartlari: o'yinlarda bepul, model faylini alohida tarqatish mumkin emas | Mumkin (o'yin ichida) |
 | Yurish/yugurish animatsiyalari (HA) | three.js misolidagi Soldier.glb (Mixamo animatsiyalari) | Mixamo shartlari | Mumkin (o'yin ichida) |
@@ -31,6 +32,7 @@ O'yindagi har bir qism qayerdan olingani va pullik ilovada ishlatish mumkinligi.
 3. **three.js MIT matni** ilova ichida (Sozlamalar > Haqida) ko'rsatilishi kerak.
 
 ## O'zgartirishlar
+- v22 (2027-01-01): o'yin xaritasi OpenStreetMap ma'lumotidan: Oqdaryo tumani, Naymancha, Kumushkent, Nayman, Qiyot va atrofidagi 4 ta maktab (taxminan 7,3×7,5 km). Maktablar yonidagi svetoforlar, zebra, maktab devori, o't va yo'l teksturalari o'yin kodida yasalgan. Yangi model yo'q.
 - v21 (2027-01-01): yangi model yo'q; Registon va Shohi Zinda o'yin kodida yasalgan (tashqi fayl yo'q), tuning, metan, YPX jarimasi, Damas ishi va ko'cha poygasi qo'shildi.
 - v20 (2027-01-01): yangi model yo'q; Damas g'ildiragi, signallar va har mashinaning boshqaruvi tuzatildi (mualliflar o'zgarmadi).
 - v19 (2026-12-31): foydalanuvchi yuborgan Sketchfab modellari qo'shildi (yuqoridagi jadvalda mualliflari). Modellar soddalashtirilgan va siqilgan (meshopt, webp). Hammasi CC-BY: o'yinda yoki shu faylda muallif nomini ko'rsatish shart.
