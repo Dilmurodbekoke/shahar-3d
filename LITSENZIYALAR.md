@@ -28,6 +28,8 @@ O'yindagi har bir qism qayerdan olingani va pullik ilovada ishlatish mumkinligi.
 
 ## Play Market uchun ehtiyot bo'lish kerak bo'lgan joylar
 
+**Bepul (reklamasiz, xaridsiz) o'yin uchun ham hal qilish kerak:** Nexia 2 modeli muallifidan ruxsat yoki boshqa model; Google rasmidan chizilgan Naymancha uylari (Google shartlari bunday foydalanishga ruxsat bermaydi: o'rniga OpenStreetMap'da chizilgan uylar yoki o'yin o'zi joylashtirgan uylar); mashina nomlari (savdo belgilari); xaritadagi UYIM belgisi (shaxsiy joy). Spark modeli reklamasiz bepul o'yinda ishlatilishi mumkin.
+
 1. **Mashina nomlari.** Ferrari, Nexia, Lacetti, Malibu, Onix, Damas (GM/Chevrolet/Daewoo) va Jiguli (AvtoVAZ) savdo belgilari. Kuzov shakli o'xshash bo'lishi muammo emas, lekin nomlar va logotiplar Google Play'da shikoyat yoki rad etishga sabab bo'lishi mumkin. Logotip qo'yilmagan. Do'konga qo'yishdan oldin garajdagi nomlarni o'zgartirish tavsiya qilinadi (masalan "Neksi", "Laset", "Damaschi").
 2. **Spark modeli** faqat tijoriy bo'lmagan o'yinda ishlatiladi (yuqorida). Erkak odam modeli v19 da CC-BY modelga almashtirildi.
 3. **three.js MIT matni** ilova ichida (Sozlamalar > Haqida) ko'rsatilishi kerak.
@@ -38,6 +40,7 @@ O'yindagi har bir qism qayerdan olingani va pullik ilovada ishlatish mumkinligi.
 - v24 (2027-01-01): uylar qishloq uyidek qayta yasaldi (suvoq va g'isht devor, shifer tom, ayvon, derazalar, darvoza, hovli devori, mevali daraxtlar), hammasi o'yin kodida. Har uy tomining rangi egasi yuborgan sun'iy yo'ldosh rasmidan olingan, rasmlarning o'zi o'yinda yo'q. Yangi model yo'q.
 - v25 (2027-01-01): boy, o'rtacha va kambag'al uylar, hovlidagi mashinalar, yo'lakcha va darvozalar, zapravka binolari, M37 o'rtasidagi beton to'siq va chiroq ustunlari, povorotnik va avariyka, hammasi o'yin kodida. M37 ning ikki qatnov qismi bir-biridan biroz uzoqlashtirildi va 11 ta burilib qaytish joyi qo'shildi; sun'iy yo'ldosh rasmiga to'g'ri kelmagan 6 ta ko'cha bo'lagi olib tashlandi (xarita ma'lumoti OpenStreetMap asosida, ODbL). Yangi model yo'q.
 - v26 (2027-01-01): darvoza faqat oldida 3 soniya kutganda ochiladi, uylarga tom chetidagi taxta, deraza tokchasi va panjarasi, antenna, konditsioner, hovlida tandir va tok so'ri qo'shildi, xatolar tuzatildi. Hammasi o'yin kodida, yangi model yo'q.
+- v27 (2027-01-02): yangi model yo'q. Boshqa 15 qishloqdagi uylar, yo'l va ariq bo'yidagi daraxtlar, ekin maydonlari, betonka teksturasi, tungi osmon, politsiyachi, qishloq ovozlari va bosh menyu o'yin kodida yasalgan. Naymancha uylari o'sha sun'iy yo'ldosh rasmidan olingan shakllar asosida (katta qo'shilib ketganlari bo'lingan). O'yin ichida Sozlamalar > Mualliflar oynasi qo'shildi.
 - v21 (2027-01-01): yangi model yo'q; Registon va Shohi Zinda o'yin kodida yasalgan (tashqi fayl yo'q), tuning, metan, YPX jarimasi, Damas ishi va ko'cha poygasi qo'shildi.
 - v20 (2027-01-01): yangi model yo'q; Damas g'ildiragi, signallar va har mashinaning boshqaruvi tuzatildi (mualliflar o'zgarmadi).
 - v19 (2026-12-31): foydalanuvchi yuborgan Sketchfab modellari qo'shildi (yuqoridagi jadvalda mualliflari). Modellar soddalashtirilgan va siqilgan (meshopt, webp). Hammasi CC-BY: o'yinda yoki shu faylda muallif nomini ko'rsatish shart.
