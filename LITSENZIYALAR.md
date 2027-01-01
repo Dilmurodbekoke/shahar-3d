@@ -35,6 +35,7 @@ O'yindagi har bir qism qayerdan olingani va pullik ilovada ishlatish mumkinligi.
 ## O'zgartirishlar
 - v22 (2027-01-01): o'yin xaritasi OpenStreetMap ma'lumotidan: Oqdaryo tumani, Naymancha, Kumushkent, Nayman, Qiyot va atrofidagi 4 ta maktab (taxminan 7,3×7,5 km). Maktablar yonidagi svetoforlar, zebra, maktab devori, o't va yo'l teksturalari o'yin kodida yasalgan. Yangi model yo'q.
 - v23 (2027-01-01): Naymancha ko'chalari va uylari (597 ta) egasi yuborgan sun'iy yo'ldosh rasmlaridan chizib olindi, rasmlarning o'zi o'yinda yo'q. Oilalar, ularning mashinalari va uy ichi o'yin kodida yasalgan. Ko'chada faqat egasi yuborgan modellar qoldi; kodda yasalgan boshqa mashinalar olib tashlandi. Yangi model yo'q.
+- v24 (2027-01-01): uylar qishloq uyidek qayta yasaldi (suvoq va g'isht devor, shifer tom, ayvon, derazalar, darvoza, hovli devori, mevali daraxtlar), hammasi o'yin kodida. Har uy tomining rangi egasi yuborgan sun'iy yo'ldosh rasmidan olingan, rasmlarning o'zi o'yinda yo'q. Yangi model yo'q.
 - v21 (2027-01-01): yangi model yo'q; Registon va Shohi Zinda o'yin kodida yasalgan (tashqi fayl yo'q), tuning, metan, YPX jarimasi, Damas ishi va ko'cha poygasi qo'shildi.
 - v20 (2027-01-01): yangi model yo'q; Damas g'ildiragi, signallar va har mashinaning boshqaruvi tuzatildi (mualliflar o'zgarmadi).
 - v19 (2026-12-31): foydalanuvchi yuborgan Sketchfab modellari qo'shildi (yuqoridagi jadvalda mualliflari). Modellar soddalashtirilgan va siqilgan (meshopt, webp). Hammasi CC-BY: o'yinda yoki shu faylda muallif nomini ko'rsatish shart.
