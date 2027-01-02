@@ -4305,7 +4305,7 @@ button,.pad,#joy,#look,#wp{touch-action:none;-webkit-user-select:none;user-selec
 <body>
 <div id="app">
 <div id="v"></div><div id="flash15"></div><div id="toast"></div>
-<div id="loading"><div class="lbg"></div><div class="lglow"></div><div class="lbox"><div class="llogo">SHAHAR <span>3D</span></div><div class="lsub">Naymancha • Oqdaryo • Samarqand</div><div class="lroad"><i><b></b></i></div><small id="ltip">Yuklanmoqda...</small></div><div class="lfoot">Bepul o&#39;yin • v30</div></div><script>(function(){var T=["Maslahat: darvoza oldida 3 soniya kutsangiz, o\u0027zi ochiladi","Maslahat: Z va X tugmalari povorotnik, V avariyka","Maslahat: bosh menyuda xaritani tanlang: Naymancha yoki katta shahar","Maslahat: qishloqda 40 ta yashirin oltin tanga bor"],i=0,iv=setInterval(function(){var e=document.getElementById("ltip"),l=document.getElementById("loading");if(!e||!l||l.style.display==="none"){clearInterval(iv);return}if(e.style.color)return;e.textContent=T[i++%T.length]},2600)})()</script>
+<div id="loading"><div class="lbg"></div><div class="lglow"></div><div class="lbox"><div class="llogo">SHAHAR <span>3D</span></div><div class="lsub">Naymancha • Oqdaryo • Samarqand</div><div class="lroad"><i><b></b></i></div><small id="ltip">Yuklanmoqda...</small></div><div class="lfoot">Bepul o&#39;yin • v30.1</div></div><script>(function(){var T=["Maslahat: darvoza oldida 3 soniya kutsangiz, o\u0027zi ochiladi","Maslahat: Z va X tugmalari povorotnik, V avariyka","Maslahat: bosh menyuda xaritani tanlang: Naymancha yoki katta shahar","Maslahat: qishloqda 40 ta yashirin oltin tanga bor"],i=0,iv=setInterval(function(){var e=document.getElementById("ltip"),l=document.getElementById("loading");if(!e||!l||l.style.display==="none"){clearInterval(iv);return}if(e.style.color)return;e.textContent=T[i++%T.length]},2600)})()</script>
 <div class="ov" id="hud">
  <div class="p" id="stat"><div id="cash">$0</div><div id="lvl">Lv <b id="lvn">1</b><i><u id="lvb"></u></i></div><div id="hpw"><div id="hpb"></div></div><div id="stars"></div></div>
  <canvas class="p" id="mini" width="200" height="200"></canvas><div class="p" id="mt"></div><div class="p" id="mhud"><div id="mtt"></div><div id="mtm"></div><div id="msub"></div><div id="mbarw"><div id="mbar"></div></div></div><div class="p" id="cd"></div><div class="p" id="drift"></div><div class="p" id="nm15"></div><div class="p" id="rad15"></div>
@@ -8365,7 +8365,7 @@ function wall29(F0,F1,B1,B0,gT,gW,wm,wc,tall,fs){inj30();const W0=cl24(wc),CAP=c
 // Naymancha hovlilari: lot29 dagi fam25 ning v30 nusxasi (fasadli uylar, plitkali maydoncha, ustunlar, o'z uyingiz darvozasi)
 function fam25(){if(typeof HS23==='undefined'||!HS23||!YD24)return 0;const D=o22();if(!D||!D.H)return 0;let sd=2718;const RR=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};const KP=[],GL=[],WHY={nolot:0,car:0,nocar:0,walls:0};
  const LT=[];D.H.forEach(h=>{if(!h[4])return;const f=h[0];let cx=0,cz=0;const n=f.length>>1;for(let i=0;i<f.length;i+=2){cx+=f[i];cz+=f[i+1]}LT.push({x:cx/n,z:cz/n,L:h[4]})});
- const pend=[];
+ TR30=[]; const pend=[];
  for(const h of HS23){let y=null,bd=5;for(const r of YD24){const d=Math.hypot(r.px-h.x,r.pz-h.z);if(d<bd){bd=d;y=r}}h.rec=y;h.gate=null;let lt=null;bd=4;for(const q of LT){const d=Math.hypot(q.x-h.x,q.z-h.z);if(d<bd){bd=d;lt=q}}
   if(!y||!lt){WHY.nolot++;h.nocar=true;continue}const L=lt.L;let F0=[L[0],L[1]],F1=[L[2],L[3]],B1=[L[4],L[5]],B0=[L[6],L[7]],Q=lotLocal29(F0,F1,B0),OWN=null;
   if(h.own){try{OWN=own30(h,y,Q);F0=OWN.F0;F1=OWN.F1;B1=OWN.B1;B0=OWN.B0;Q=lotLocal29(F0,F1,B0)}catch(e){console.log('own30',e);OWN=null}}
@@ -8380,9 +8380,9 @@ function fam25(){if(typeof HS23==='undefined'||!HS23||!YD24)return 0;const D=o22
   const dx=G[0]-rp[0],dz=G[1]-rp[1],dl=Math.hypot(dx,dz)||1,A=E?[rp[0]+dx/dl*(E.w/2),rp[1]+dz/dl*(E.w/2)]:Q.P(gt,-2.4);
   const fs=fs30(gt*3.1+Q.Wl*7.7+F0[0]*.01,!!h.own);fs.gh=2.92;h.fs30=fs;if(OWN)fs.skipFront=1;
   const ua=Math.max(.6,Math.min(4,-Q.T(A[0],A[1])[1]));
-  if(!nocar){const S=Q.P(gt,us);h.yard=[S[0],S[1],fy];h.road=E?[rp[0]+dx/dl*(E.w/4),rp[1]+dz/dl*(E.w/4)]:[G[0]-Q.ux*3,G[1]-Q.uz*3];WHY.car++;
+  if(!nocar){const S=OWN?OWN30.hall:Q.P(gt,us);h.yard=[S[0],S[1],fy];h.road=E?[rp[0]+dx/dl*(E.w/4),rp[1]+dz/dl*(E.w/4)]:[G[0]-Q.ux*3,G[1]-Q.uz*3];WHY.car++;
    const Bp=Q.P(gt,us+2.6),mx=(G[0]+Bp[0])/2,mz=(G[1]+Bp[1])/2,len=Math.hypot(Bp[0]-G[0],Bp[1]-G[1]),th=Math.atan2(Bp[1]-G[1],Bp[0]-G[0]),g0=gy25(mx,mz);
-   box24('tr',mx,mz,th,len/2,1.45,g0+.01,g0+.07,cl24([0x8c877d,0x85807a,0x918b80][RR()*3|0]));for(let t=-ua;t<=us+2.6;t+=2){const p=Q.P(gt,t);KP.push(p)}}
+   {const dc=cl24([0x8c877d,0x85807a,0x918b80][RR()*3|0]);if(!OWN)box24('tr',mx,mz,th,len/2,1.45,g0+.01,g0+.07,dc)}for(let t=-ua;t<=us+2.6;t+=2){const p=Q.P(gt,t);KP.push(p)}}
   else{WHY.nocar++;for(let t=-ua;t<=1.5;t+=1.5)KP.push(Q.P(gt,t))}
   // darvoza oldidagi plitka maydoncha
   {const Pa=Q.P(gt,-ua/2),g0=gy25(Pa[0],Pa[1]),tc=h.own?0xc98f76:[0xc98f76,0xb3aca2,0xa9836b,0x9d9c98,0xbfa58a][RR()*5|0];box24('wb',Pa[0],Pa[1],Math.atan2(Q.tz,Q.tx),2.7,ua/2,g0+.02,g0+.09,cl24(tc),2.2)}
@@ -8392,13 +8392,13 @@ function fam25(){if(typeof HS23==='undefined'||!HS23||!YD24)return 0;const D=o22
    const Pt=Q.P(gt,uc),g0=gy25(Pt[0],Pt[1]);box24('wp',Pt[0],Pt[1],r,2.8,.08,g0+2.95,g0+3.05,cl24(0xf1e4c8),1.2)}
   h.gate={x:G[0],z:G[1],tx:Q.tx,tz:Q.tz,ux:-Q.ux,uz:-Q.uz,a:0,i:GL.length,own:!!h.own};GL.push(h.gate);pend.push([h,y,F0,F1,B1,B0,gt]);h.lot29=[F0,F1,B1,B0];
   // darvoza yonidagi plitkali ustunlar (fasad ichida)
-  const sty=wallStyle29(y.cls,RR());h.wsty=sty;[-1.98,1.98].forEach(o=>{const px=G[0]+Q.tx*o,pz=G[1]+Q.tz*o,g0=gy25(px,pz);box24('wb',px,pz,Math.atan2(Q.tz,Q.tx),.2,.2,g0,g0+2.98,cl24(h.own?0xe9e3d6:0xd9d2c4),1.2);addCol({t:'p',p:[[px-.24,pz-.24],[px+.24,pz-.24],[px+.24,pz+.24],[px-.24,pz+.24]],x:px,z:pz,r:.36,h:2.6,y0:0})})}
- TR30=[];pend.sort((a,b)=>(b[0].own?1:0)-(a[0].own?1:0));for(const[h,y,F0,F1,B1,B0,gt]of pend){WHY.walls+=wall29(F0,F1,B1,B0,gt,3.9,h.wsty[0],h.wsty[1],0,h.fs30)}if(OWN30)OWN30.strips.forEach((q,k)=>{WHY.walls+=wall29(q[0],q[1],q[2],q[3],null,3.9,'wp',0xe8e2d6,0,fs30(q[0][0]*.7+k*5.3,false))});
+  const sty=wallStyle29(y.cls,RR());h.wsty=OWN?['wx',0xcbb38c]:sty;[-1.98,1.98].forEach(o=>{const px=G[0]+Q.tx*o,pz=G[1]+Q.tz*o,g0=gy25(px,pz);box24('wb',px,pz,Math.atan2(Q.tz,Q.tx),.2,.2,g0,g0+2.98,cl24(h.own?0xe9e3d6:0xd9d2c4),1.2);addCol({t:'p',p:[[px-.24,pz-.24],[px+.24,pz-.24],[px+.24,pz+.24],[px-.24,pz+.24]],x:px,z:pz,r:.36,h:2.6,y0:0})})}
+ pend.sort((a,b)=>(b[0].own?1:0)-(a[0].own?1:0));for(const[h,y,F0,F1,B1,B0,gt]of pend){WHY.walls+=wall29(F0,F1,B1,B0,gt,3.9,h.wsty[0],h.wsty[1],h.own?2.6:0,h.fs30)}if(OWN30)OWN30.strips.forEach((q,k)=>{WHY.walls+=wall29(q[0],q[1],q[2],q[3],null,3.9,'wp',0xe8e2d6,0,fs30(q[0][0]*.7+k*5.3,false))});
  if(GL.length){const T=tx24(),g=new THREE.PlaneGeometry(1.72,2.8);g.translate(.86,1.5,0);const g2=g.clone(),uv=g.attributes.uv,cel=at24(3);for(let i=0;i<uv.count;i++){uv.setXY(i,uv.getX(i)<.5?cel[0][0]:cel[1][0],uv.getY(i)<.5?cel[0][1]:cel[2][1])}
   GI25=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({map:T.atlas,side:THREE.DoubleSide,roughness:.45,metalness:.3}),GL.length*2);const GC=[0x2f6b4f,0x3b5b8c,0x6b4a2f,0x8a8f94,0x1f4e79,0x7a2e2e,0x475569,0x5a3a22,0x9a9ea3];
   OG30=new THREE.InstancedMesh(g2,new THREE.MeshStandardMaterial({map:tx30().og,side:THREE.DoubleSide,roughness:.5,metalness:.15}),2);OG30.castShadow=true;{const M=new THREE.Matrix4().makeScale(0,0,0);OG30.setMatrixAt(0,M);OG30.setMatrixAt(1,M)}try{fixInst27(OG30)}catch(e){OG30.frustumCulled=false}scene.add(OG30);
   GL.forEach((q,i)=>{const col=new THREE.Color(GC[(i*7+3)%GC.length]).convertSRGBToLinear();GI25.setColorAt(i*2,col);GI25.setColorAt(i*2+1,col);if(q.own){q.open=1;q.a=1.45}gate25set(q);og30(q)});GI25.castShadow=true;if(GI25.instanceColor)GI25.instanceColor.needsUpdate=true;scene.add(GI25)}
- GT25=GL;try{yard25(KP)}catch(e){console.log('yard29',e)}try{WHY.garden=garden29(pend,KP)}catch(e){console.log('garden29',e)}try{WHY.street=trees30()}catch(e){console.log('trees30',e)}TR30=null;inj30();if(!(typeof M27!=='undefined'&&M27&&M27.fc))fl30();FAM29=WHY;return WHY}
+ GT25=GL;try{yard25(KP)}catch(e){console.log('yard29',e)}try{WHY.garden=garden29(pend.filter(p=>!p[0].own),KP)}catch(e){console.log('garden29',e)}try{WHY.street=trees30()}catch(e){console.log('trees30',e)}TR30=null;inj30();if(!(typeof M27!=='undefined'&&M27&&M27.fc))fl30();FAM29=WHY;return WHY}
 // o'z uyingiz darvozasi: alohida naqshli tabaqalar
 function og30(q){if(q&&q.own&&OG30&&GI25){const M=new THREE.Matrix4(),Z=new THREE.Matrix4().makeScale(0,0,0);for(let j=0;j<2;j++){GI25.getMatrixAt(q.i*2+j,M);if(M.elements[0]===0&&M.elements[5]===0&&M.elements[10]===0)continue;OG30.setMatrixAt(j,M);GI25.setMatrixAt(q.i*2+j,Z)}OG30.instanceMatrix.needsUpdate=true;GI25.instanceMatrix.needsUpdate=true}}
 (function(){const o=gate25set;gate25set=function(q){o(q);if(q&&q.own&&OG30&&GI25){const M=new THREE.Matrix4(),Z=new THREE.Matrix4().makeScale(0,0,0);for(let j=0;j<2;j++){GI25.getMatrixAt(q.i*2+j,M);if(M.elements[0]===0&&M.elements[5]===0&&M.elements[10]===0)continue;OG30.setMatrixAt(j,M);GI25.setMatrixAt(q.i*2+j,Z)}OG30.instanceMatrix.needsUpdate=true;GI25.instanceMatrix.needsUpdate=true}}})();
@@ -8431,9 +8431,8 @@ function own30(h,y,Q0){const tm=Q0.T(h.x,h.z)[0],WL=Math.min(20,Q0.Wl),tN=Math.m
  {const c=Q.P((HT0+HT1)/2,HD/2);box24('tr',c[0],c[1],r,(HT1-HT0)/2+.55,HD/2+.55,g0+H-.06,g0+H,cl24(0xe9e4da))}
  for(const tc of[HT0+2.1,HT0+5.4,HT1-5.4,HT1-2.1]){win(tc,-.016,-1,1.0,2.4,1.3,0);const s=Q.P(tc,-.06);box24('tr',s[0],s[1],r,.76,.06,g0+.93,g0+.99,SIL)}
  for(const tc of[HT0+2.2,HT1-2.2,HT0+8.2])win(tc,HD+.016,1,1.0,2.4,1.3,0);win(HT0+5.2,HD+.016,1,.12,2.3,1.1,2);win(HT1-5.2,HD+.016,1,.12,2.3,1.1,2);
- // ayvon (hovli tomonda): supa, ustunlar, tom
- {const c=Q.P((HT0+HT1)/2,HD+1.05);box24('tr',c[0],c[1],r,(HT1-HT0)/2-.3,1.05,g0,g0+.16,cl24(0xcfc8ba));box24('rf',c[0],c[1],r,(HT1-HT0)/2,1.25,g0+2.82,g0+2.92,RC,2.2);box24('tr',c[0],c[1],r,(HT1-HT0)/2,1.25,g0+2.76,g0+2.82,cl24(0xd8c8a8));
-  for(let t=HT0+.6;t<=HT1-.5;t+=(HT1-HT0-1.1)/4){const p=Q.P(t,HD+2.0);box24('wp',p[0],p[1],r,.1,.1,g0+.16,g0+2.78,cl24(0xf1e4c8),1.2);addCol({t:'p',p:[[p[0]-.12,p[1]-.12],[p[0]+.12,p[1]-.12],[p[0]+.12,p[1]+.12],[p[0]-.12,p[1]+.12]],x:p[0],z:p[1],r:.18,h:2.8,y0:0})}}
+ // hovli tomonda beton yo'lak (videoda ayvon ustunlari yo'q)
+ {const c=Q.P((HT0+HT1)/2,HD+1.0);box24('tr',c[0],c[1],r,(HT1-HT0)/2+.2,1.0,g0+.01,g0+.08,cl24(0x9c978d))}
  // darvoza ustidagi tom (darvozaxona) va tepa
  {const c=Q.P(GT,.17);box24('fc',c[0],c[1],r,2.17,.17,g0+2.92,g0+H,FC,3.3);const c2=Q.P(GT,(HD-.55+.2)/2);box24('rf',c2[0],c2[1],r,2.3,(HD+.75)/2,g0+H,g0+H+.1,RC,2.2);box24('tr',c2[0],c2[1],r,2.3,(HD+.75)/2,g0+H-.06,g0+H,cl24(0xe9e4da));
   const cf=Q.P(.15,.17);box24('fc',cf[0],cf[1],r,.28,.17,g0,g0+H,FC,3.3);col(-.13,.43,0,.34,H)}
@@ -8441,14 +8440,61 @@ function own30(h,y,Q0){const tm=Q0.T(h.x,h.z)[0],WL=Math.min(20,Q0.Wl),tN=Math.m
  {const t0=.2,t1=3.4,u0=8,u1=DD-.2,c=Q.P((t0+t1)/2,(u0+u1)/2);box24('fc',c[0],c[1],r,(t1-t0)/2,(u1-u0)/2,g0,g0+2.85,cl24(0xeee6d6),3.3);col(t0,t1,u0,u1,3.2);
   const cr=Q.P((t0+t1)/2+.25,(u0+u1)/2);box24('rf',cr[0],cr[1],r,(t1-t0)/2+.55,(u1-u0)/2+.3,g0+2.85,g0+2.97,cl24(0xa9aeb2),2.2);box24('tr',cr[0],cr[1],r,(t1-t0)/2+.55,(u1-u0)/2+.3,g0+2.8,g0+2.85,cl24(0xe2dccf));
   let k=0;for(let u=u0+1.6;u<u1-1;u+=2.9,k++){if(k%2===0)winT(u,t1+.016,1,.1,2.2,1.0,2);else winT(u,t1+.016,1,1.0,2.3,1.2,0)}}
+ hall30(Q,r,g0,GT,HD,H,HT0,WL,DD,FC);
  // hovli: beton yo'lak, yashil bog' (ekin), plitka
- {const c=Q.P(GT,4.2);box24('tr',c[0],c[1],r,2.0,4.2,g0+.01,g0+.06,cl24(0x9a958b));const c2=Q.P((HT0+HT1)/2,HD+2.6);box24('tr',c2[0],c2[1],r,(HT1-HT0)/2,.5,g0+.01,g0+.05,cl24(0xa39d92));
-  const gt0=3.9,gt1=WL-.6,gu0=HD+3.4,gu1=DD-.6,cg=Q.P((gt0+gt1)/2,(gu0+gu1)/2);box24('tr',cg[0],cg[1],r,(gt1-gt0)/2,(gu1-gu0)/2,g0+.01,g0+.045,cl24(0x34501f));
-  for(let u=gu0+.8;u<gu1-.4;u+=1.3){const cr=Q.P((gt0+gt1)/2+.6,u);box24('lv',cr[0],cr[1],r,(gt1-gt0)/2-1.2,.2,g0+.03,g0+.3,cl24(0x8fb85a),.7)}}
+ {const c=Q.P(GT,7.2);box24('tr',c[0],c[1],r,1.0,1.2,g0+.01,g0+.08,cl24(0x9a958b));const c2=Q.P((HT0+HT1)/2,HD+2.6);box24('tr',c2[0],c2[1],r,(HT1-HT0)/2,.5,g0+.01,g0+.05,cl24(0xa39d92));
+  const gt0=3.9,gt1=WL-.6,gu0=HD+3.4,gu1=DD-.6,cg=Q.P((gt0+gt1)/2,(gu0+gu1)/2);box24('tr',cg[0],cg[1],r,(gt1-gt0)/2,(gu1-gu0)/2,g0+.01,g0+.045,cl24(0x4a3c2a));
+  for(const u of[gu0+1.2,gu0+2.2,gu0+3.2]){const cr=Q.P((gt0+gt1)/2+.6,u);box24('lv',cr[0],cr[1],r,(gt1-gt0)/2-1.2,.25,g0+.03,g0+.16,cl24(0x6f9a45),.6)}}
+ if(TR30){for(const[a,u]of[[5.2,DD-6],[WL-7.5,HD+6.5]]){const p=Q.P(a,u);TR30.push([p[0],p[1],.9,.3]);col(a-.15,a+.15,u-.15,u+.15,3,0)}}
  hedge30(Q,-.1,WL,GT,{front:'hedge',trees:false});
  // uy yozuvi (rec) endi old uy
  const sg=Math.sign(-Q.tz*Q.ux+Q.tx*Q.uz)||1;y.cx=C0[0];y.cz=C0[1];y.th=r;y.L=HT1-HT0;y.W=HD;y.sg=sg;y.vf=sg*HD/2;y.du=0;h.door=Q.P((HT0+HT1)/2,HD+.7);
- OWN30={strips,Q,tN,WL,DD};return{F0,F1,B1,B0,gt:GT}}
+ const pk=Q.P(GT+5.7,-2.65);OWN30={strips,Q,tN,WL,DD,park:[pk[0],pk[1],Math.atan2(Q.tx,Q.tz)],hall:Q.P(GT,2.6)};return{F0,F1,B1,B0,gt:GT}}
+
+// darvoza ichidagi oynali dahliz va orqa hovli (Dilmurod yuborgan videodan)
+function hall30(Q,r,g0,GT,HD,H,HT0,WL,DD,FC){const WHT=cl24(0xffffff),FR=cl24(0x5a3a26);
+ const col=(t0,t1,u0,u1,hh,w)=>{const p=[Q.P(t0,u0),Q.P(t1,u0),Q.P(t1,u1),Q.P(t0,u1)],c=Q.P((t0+t1)/2,(u0+u1)/2),o={t:'p',p,x:c[0],z:c[1],r:Math.hypot(t1-t0,u1-u0)/2+.1,h:hh,y0:0};if(w)o.w29=1;addCol(o)};
+ const bx=(m,t0,t1,u0,u1,y0,y1,c,ts)=>{const C=Q.P((t0+t1)/2,(u0+u1)/2);box24(m,C[0],C[1],r,(t1-t0)/2,(u1-u0)/2,g0+y0,g0+y1,cl24(c),ts)};
+ const qT=(tt,u0,u1,y0,y1,cell,sg,col)=>{const a=Q.P(tt,u0),b=Q.P(tt,u1),k=ck24(a[0],a[1],'at');quadF30(k,[a[0],g0+y0,a[1]],[b[0],g0+y0,b[1]],[b[0],g0+y1,b[1]],[a[0],g0+y1,a[1]],at24(cell),col||WHT,Q.tx*sg,Q.tz*sg)};
+ const qU=(uu,t0,t1,y0,y1,cell,sg,col)=>{const a=Q.P(t0,uu),b=Q.P(t1,uu),k=ck24(a[0],a[1],'at');quadF30(k,[a[0],g0+y0,a[1]],[b[0],g0+y0,b[1]],[b[0],g0+y1,b[1]],[a[0],g0+y1,a[1]],at24(cell),col||WHT,Q.ux*sg,Q.uz*sg)};
+ const T0=GT-2.15,T1=GT+2.15;
+ // pol: plitka
+ bx('wb',T0,T1,.34,HD,.02,.1,0xc99a80,1.6);
+ // shimol devori (dahliz ichki devori)
+ bx('fc',T0-.35,T0,.34,HD,0,H,0xf3e9d8,3.3);col(T0-.35,T0,.34,HD,H,1);
+ // orqa tomon: oynali devor, o'rtada oynali eshik (ochiq)
+ const gl=[[T0,GT-.85],[GT+.85,T1]];for(const[a,b]of gl){bx('tr',a,b,HD-.08,HD+.04,0,.55,0x5a3a26);bx('tr',a,b,HD-.08,HD+.04,H-.15,H,0x5a3a26);for(let t=a;t<b-.05;t+=(b-a)/2){qU(HD-.1,t+.03,t+(b-a)/2-.03,.55,H-.15,0,-1,cl24(0xe8d9c8));qU(HD+.06,t+.03,t+(b-a)/2-.03,.55,H-.15,0,1,cl24(0xe8d9c8))}col(a,b,HD-.1,HD+.06,H,1)}
+ bx('tr',GT-.9,GT-.82,HD-.08,HD+.04,0,H,0x5a3a26);bx('tr',GT+.82,GT+.9,HD-.08,HD+.04,0,H,0x5a3a26);bx('tr',GT-.85,GT+.85,HD-.08,HD+.04,2.3,H,0x5a3a26);
+ // ochiq oynali eshik tabaqalari
+ for(const sgn of[-1,1]){const t=GT+sgn*.82;const a=Q.P(t,HD),b=Q.P(t,HD+.8),k=ck24(a[0],a[1],'at');quadF30(k,[a[0],g0+.05,a[1]],[b[0],g0+.05,b[1]],[b[0],g0+2.28,b[1]],[a[0],g0+2.28,a[1]],at24(1),WHT,Q.tx*sgn,Q.tz*sgn)}
+ // janub devorida (old uy) oq ikki tabaqali eshik va gilamli zinapoya
+ bx('tr',T1-.05,T1,2.9,4.3,.56,2.75,0xf4f2ee);bx('tr',T1-.07,T1-.04,3.58,3.62,.56,2.75,0xdedad2);qT(T1-.072,3.0,3.5,1.5,2.6,0,-1,cl24(0xffffff));qT(T1-.072,3.7,4.2,1.5,2.6,0,-1,cl24(0xffffff));bx('tr',T1-.1,T1-.05,3.45,3.52,1.3,1.42,0xc9a64a);bx('tr',T1-.9,T1,2.7,4.5,0,.28,0xd9d2c4);bx('tr',T1-.9,T1-.02,2.75,4.45,.28,.31,0x5a1418);bx('tr',T1-.55,T1,2.7,4.5,.28,.55,0xd9d2c4);bx('tr',T1-.55,T1-.02,2.75,4.45,.55,.58,0x5a1418);col(T1-.9,T1,2.7,4.5,.6,0);
+ // so'ri, dasturxon, gullar
+ bx('tr',T0+.1,T0+1.5,3.7,5.6,0,.45,0x8a5a32);bx('tr',T0+.1,T0+1.5,3.7,5.6,.45,.5,0x9c3b4a);bx('tr',T0+.45,T0+1.15,4.2,5.1,.5,.82,0x6b4020);bx('tr',T0+.4,T0+1.2,4.15,5.15,.82,.86,0xb7a6d6);
+ bx('tr',T0+.1,T0+.2,3.7,5.6,.5,.9,0x8a5a32);bx('tr',T0+.1,T0+1.5,5.5,5.6,.5,.9,0x8a5a32);col(T0+.1,T0+1.5,3.7,5.6,.9,0);
+ for(const[t,u,hh]of[[T1-.35,HD-.45,1.5],[T0+.3,.9,1.2],[T1-.35,1.2,1.3],[T0+.35,HD-.35,1.0]]){bx('tr',t-.18,t+.18,u-.18,u+.18,0,.32,0xb55a3c);bx('lv',t-.42,t+.42,u-.42,u+.42,.3,hh,0x4f8a3a,.8)}
+ // --- orqa hovli: paxsa devor yonida molxona, o'tin uyumi, aravacha
+ const S0=WL-5.2,S1=WL-.35,U0=DD-4.4,U1=DD-.35;
+ bx('wx',S0,S0+.3,U0,U1,0,2.4,0xc7b088);bx('wx',S0,S1,U1-.3,U1,0,2.4,0xc7b088);bx('rf',S0-.3,S1+.2,U0-.6,U1+.2,2.4,2.5,0x55504a,2.2);col(S0,S0+.3,U0,U1,2.5,1);
+ {const pc=Q.P((S0+S1)/2,U0-.3),ph=gy25(pc[0],pc[1]);for(const o of[-1.9,1.9]){const p=Q.P((S0+S1)/2+o,U0-.5);box24('tr',p[0],p[1],r,.07,.07,g0,g0+2.45,cl24(0x6b5a44))}}
+ bx('tr',S0-4.2,S0-.4,DD-1.5,DD-.4,0,.9,0x6e5138);bx('lv',S0-4.4,S0-.3,DD-1.7,DD-.35,.2,1.25,0x8a6a45,.7);col(S0-4.4,S0-.3,DD-1.7,DD-.35,1.2,0);
+ bx('tr',S0-5.5,S0-4.5,DD-2.6,DD-1.8,.35,.75,0x3f6a45);
+ // oq eshikli kichik xona (hojatxona/hammom) va qo'l yuvgich
+ const K0=WL*.42,K1=K0+2.4,V0=DD-2.6,V1=DD-.35;bx('wb',K0,K1,V0,V1,0,2.3,0xb9b2a6,1.6);bx('rf',K0-.2,K1+.2,V0-.3,V1+.1,2.3,2.38,0x77736c,2.2);col(K0,K1,V0,V1,2.4,1);
+ qU(V0-.012,K0+.75,K0+1.65,.05,2.0,2,-1,cl24(0xf6f4ef));bx('tr',K0+.5,K1-.2,V0-.9,V0,0,.15,0xcfc8ba);
+ {const t=K0-.6;bx('tr',t-.08,t+.08,V0-.25,V0-.1,0,.8,0xf2f2f2);bx('tr',t-.3,t+.3,V0-.45,V0-.05,.8,.95,0xf8f8f8)}
+ // orqa darvoza (paxsa devorda, jigarrang temir)
+ {const B0=WL*.18,B1=B0+3.4;qU(DD-.16,B0,B1,.05,2.35,3,-1,cl24(0x5a2e22));bx('wx',B0-.3,B0,DD-.5,DD,0,2.7,0xc7b088);bx('wx',B1,B1+.3,DD-.5,DD,0,2.7,0xc7b088)}
+ // kir yoyadigan arqon va gaz ballon
+ {const a=HT0+2,b=HT0+9,u=HD+5.2;bx('tr',a-.05,a+.05,u-.05,u+.05,0,2.1,0x8a7a62);bx('tr',b-.05,b+.05,u-.05,u+.05,0,2.1,0x8a7a62);bx('tr',a,b,u-.01,u+.01,2.0,2.02,0xdddddd);
+  bx('tr',a+1.5,a+2.5,u-.02,u+.02,1.3,2.0,0xc8826e);bx('tr',a+3.5,a+4.2,u-.02,u+.02,1.5,2.0,0x2e3440);col(a-.1,a+.1,u-.1,u+.1,2.1,0);col(b-.1,b+.1,u-.1,u+.1,2.1,0)}
+ {const p=HT0+1.2;bx('tr',p-.12,p+.12,HD+2.55,HD+2.79,0,.5,0x1f7fb0)}
+}
+// o'yin boshida mashinangiz darvoza yonida, ko'chada turadi (videoda darvozadan keyin dahliz)
+function own30post(){if(!OWN30||!OWN30.park||!HS23)return;const own=HS23.find(h=>h.own);if(!own)return;const k=OWN30.park;own.yard=[k[0],k[1],k[2]];
+ if(HERO&&!HERO.ai&&Math.hypot(HERO.x-OWN30.hall[0],HERO.z-OWN30.hall[1])<6){HERO.x=k[0];HERO.z=k[1];HERO.yaw=k[2];HERO.v=0;HERO.m.position.set(HERO.x,HERO.gy,HERO.z);HERO.m.rotation.y=HERO.yaw}
+ if(typeof V29R!=='undefined'&&V29R)V29R.hero=[Math.round(HERO.x),Math.round(HERO.z)]}
+try{own30post()}catch(e){console.log('own30post',e)}
 // ===== v30: yangi bosh menyu va o'yin oldidan mashina tanlash =====
 var T30=null,CS30=null,CSI30=0;
 function title30(){const T=$('title');if(!T||T30)return;const box=T.querySelector('.tbox');if(box)box.style.display='none';
