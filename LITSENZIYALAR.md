@@ -49,3 +49,4 @@ O'yindagi har bir qism qayerdan olingani va pullik ilovada ishlatish mumkinligi.
 - v19 (2026-12-31): foydalanuvchi yuborgan Sketchfab modellari qo'shildi (yuqoridagi jadvalda mualliflari). Modellar soddalashtirilgan va siqilgan (meshopt, webp). Hammasi CC-BY: o'yinda yoki shu faylda muallif nomini ko'rsatish shart.
 - v17 (2026-12-31): yaqindagi Nexialar uchun egasi bergan Nexia 2 .glb modeli qo'shildi. Motor ovozi endi har bir silindr yonishidan yasaladi (hali ham fayl yo'q).
 - v8 (2026-12-26): Ferrari modeli olib tashlandi (savdo belgisi va 3.5 MB hajm). Barcha mashinalar o'yin kodida yasaladi.
+- v31 (2027-01-02): Naymancha ko'chalari egasi yuborgan Google xaritasi skrinshotlari bo'yicha to'g'rilandi (skrinshotlarning o'zi o'yinga qo'shilmagan, faqat ko'cha chiziqlari o'lchab olingan). Yo'l belgilari o'yin kodida chizilgan.
